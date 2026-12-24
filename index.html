@@ -32,6 +32,12 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:8px 14px;border
 </head>
 <body>
 
+<section id="gsel" hidden><div class="hw">
+<h1>دومينو</h1><p class="sub">تلعب إيه النهارده؟</p>
+<button class="gc" data-g="ar"><svg id="gA" viewBox="-4.300 -1.300 8.600 2.600" aria-hidden="true"></svg>عربي<small>طرفين، واللي يخلّص ياخد نقط الباقيين</small></button>
+<button class="gc" data-g="us"><svg id="gU" viewBox="-3 -3.200 6 6.400" aria-hidden="true"></svg>أمريكاني<small>أربع أطراف، وكل خمسة بنقطة</small></button>
+</div></section>
+
 <section id="home">
 <style>
 #home{min-height:100dvh;display:grid;place-items:center;padding:20px 16px max(24px,env(safe-area-inset-bottom))}
@@ -58,6 +64,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 <div class="hw">
 <svg id="hero" viewBox="0 0 13 6" aria-hidden="true"></svg>
 <h1>دومينو</h1>
+<button class="btn alt" id="gName"></button>
 <p class="sub">٤ شُركا، أو ٣، أو واحد لواحد</p>
 <button class="btn us big" id="bBack" hidden>ارجع للعبتك<small id="backTxt"></small></button>
 <div>
@@ -72,7 +79,13 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 </div>
 <p class="note" id="onNote">بنجهّز اللعب أونلاين…</p>
 <button class="btn alt" id="hLook">شكل الترابيزة والورق</button>
-<details><summary>قواعد اللعب</summary><ul>
+<details><summary>قواعد اللعب</summary><ul id="rUs" hidden>
+<li>أول دبل ينزل بيتركّب عليه من الأربع جهات: يمين وشمال الأول، وبعدهم فوق وتحت.</li>
+<li>بعد كل حتة بنجمع الأطراف المفتوحة، والدبل بيتحسب بالوشين. لو المجموع بيقبل على ٥ تاخد نقطة عن كل خمسة: العشرين بـ٤.</li>
+<li>آخر الإيد، كل واحد فاضل معاه ورق يتخصم منه نقطة عن كل خمسة: الـ١٨ تتخصم ٣. والنقط ممكن تنزل تحت الصفر.</li>
+<li>الدور بيتحسم بعد الخصم. لو اتنين وصلوا، الأعلى يكسب، ولو اتساووا نلعب إيد كمان.</li>
+<li>عدد اللاعيبة والسحب والقفلة والوقت زي العربي.</li>
+</ul><ul id="rAr">
 <li>أربعة: كل واحد ٧ حتت ومفيش سحب، وكل اتنين قصاد بعض شركا.</li>
 <li>تلاتة: كل واحد لنفسه. يا إما ٧ لكل واحد و٧ للسحب، يا إما بنشيل بياض-بياض وكل واحد ياخد ٩ من غير سحب.</li>
 <li>اتنين: ٧ لكل واحد و١٤ للسحب.</li>
@@ -201,6 +214,10 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 @keyframes pop{from{transform:scale(.5);opacity:0}}
 .float{position:absolute;z-index:3;inset-inline:0;margin:auto;width:max-content;max-width:94%}
 #bHintTxt{bottom:8px;pointer-events:none;font-weight:800;font-size:14px;background:var(--gold);color:#1b130c;padding:4px 12px;border-radius:99px}
+.sc b{direction:ltr}#cnt{position:absolute;z-index:2;left:8px;bottom:8px;background:rgba(0,0,0,.55);border-radius:99px;padding:3px 12px;font-weight:800;font-size:14px;pointer-events:none}
+#gain{top:34%;font-family:Lalezar,Cairo;font-size:84px;line-height:1;direction:ltr;color:var(--c);-webkit-text-stroke:6px #160c05;paint-order:stroke;pointer-events:none;animation:gain 1.7s both}@keyframes gain{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.15);opacity:1}70%{transform:none;opacity:1}100%{transform:translateY(-60px);opacity:0}}
+#gsel{min-height:100dvh;display:grid;place-items:center;padding:24px 16px}#gsel h1{font-size:60px;color:var(--gold)}
+.gc{width:100%;display:grid;gap:6px;justify-items:center;padding:16px;border-radius:22px;background:var(--panel);box-shadow:inset 0 0 0 2px rgba(247,241,227,.2);font-weight:800;font-size:26px;line-height:1.2}.gc small{font-size:14px;font-weight:600;color:var(--mute)}.gc svg{width:min(220px,70%);height:130px}.gc:active{box-shadow:inset 0 0 0 3px var(--gold)}
 #pickBox{bottom:12px;width:min(340px,92%);background:#2d1a0c;border-radius:20px;padding:14px;display:grid;gap:10px;text-align:center;box-shadow:0 0 0 2px var(--gold),0 14px 34px rgba(0,0,0,.6)}
 #pickBox p{margin:0;font-weight:800;font-size:17px;line-height:1.35}
 #pickBox p small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
@@ -229,7 +246,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 .ov{position:fixed;inset:0;background:rgba(12,7,3,.66);display:grid;place-items:center;padding:16px;z-index:10}
 .card{background:#2d1a0c;border-radius:24px;padding:22px 18px;width:min(430px,100%);display:grid;gap:12px;text-align:center;box-shadow:0 0 0 2px #7a4c27,0 20px 50px rgba(0,0,0,.55);max-height:92dvh;overflow:auto;animation:pop .3s}
 .card h2{font-size:38px;color:var(--gold)}
-.pts{font-family:Lalezar,Cairo;font-size:54px;line-height:1;color:var(--c)}
+.pts{direction:ltr;font-family:Lalezar,Cairo;font-size:54px;line-height:1;color:var(--c)}
 .mh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:14px;text-align:start;padding:6px 10px;border-radius:12px;background:rgba(0,0,0,.22)}
 .mini{display:flex;gap:3px;flex-wrap:wrap;justify-content:end;color:var(--mute)}
 .mini svg{width:34px;height:17px}
@@ -275,6 +292,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 <div class="table"><div class="rk" id="rk2"></div><div class="rk" id="rk1"></div><div class="rk" id="rk3"></div><button class="pile" id="pile" hidden></button><svg id="board" preserveAspectRatio="xMidYMid meet" aria-label="الترابيزة"></svg></div>
 <div class="pl" id="pl2"></div><div class="pl" id="pl1"></div><div class="pl" id="pl3"></div>
 <div class="say" id="sy0" hidden></div><div class="say" id="sy1" hidden></div><div class="say" id="sy2" hidden></div><div class="say" id="sy3" hidden></div>
+<div id="cnt" hidden></div><div class="float" id="gain" hidden></div>
 <div class="float" id="bHintTxt" hidden>اختار تحطها فين</div>
 <div class="float" id="pickBox" hidden></div>
 <div class="float" id="drawBox" hidden><span>مفيش معاك حتة تركب</span><button class="btn" id="bDraw"></button></div>
@@ -366,8 +384,8 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=12,NEEDAPK=10;
-const NEWS=["العب أونلاين مع ٢ أو ٣ أو ٤: اختار العدد وإحنا ندوّر لك","القفلة بقت صح: لو مفيش ورقة تركب خلاص، محدش يسحب والأخف يكسب","بعد كل تحديث هتشوف هنا إيه الجديد"];
+const APPV=13,NEEDAPK=10;
+const NEWS=["لعبة جديدة: دومينو أمريكاني! اختار عربي أو أمريكاني أول ما تفتح","الأمريكاني: أربع أطراف، وكل خمسة في المجموع بنقطة","كل إعدادات العربي موجودة في الأمريكاني"];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
 const T=[];for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)T.push([a,b]);
@@ -381,24 +399,28 @@ const PHR=['تمام','اقفلها عليهم','افتحلي اللعب','ما�
 const APP='https://claude.ai/artifact/JPeG1Aw9dN6pa7kQZ4rRgD';
 const WAIT=20000,QWAIT=10000;
 const OPTS=[
+ ['game','اللعبة',[['ar','عربي'],['us','أمريكاني']]],
  ['players','عدد اللاعيبة',[[4,'٤ (شركا)'],[3,'٣ (كل واحد لنفسه)'],[2,'٢ (واحد لواحد)']]],
  ['three','توزيع الـ٣ لاعيبة',[['draw','٧ لكل واحد و٧ للسحب'],['no00','من غير بياض-بياض، ٩ لكل واحد']]],
  ['target','الدور لحد',[[101,'101'],[150,'150'],[210,'210'],[250,'250'],[310,'310']]],
+ ['ust','الدور لحد',[[21,'21'],[31,'31'],[41,'41'],[61,'61'],[101,'101']]],
  ['time','وقت كل لاعب',[[10,'10 ثواني'],[20,'20 ثانية'],[30,'30 ثانية'],[60,'دقيقة'],[0,'مفتوح']]],
  ['auto','لو الوقت خلص',[['rand','يتلعب عشوائي'],['best','البوت يختارله']]],
  ['start','مين يبدأ بعد المكسب',[['agree','الشركا يتفقوا'],['winner','اللي خلّص ورقه']]],
  ['score','النقط',[['all','ورق التلاتة'],['opp','ورق الخصوم بس']]],
+ ['ded','الخصم آخر الإيد',[['all','كل اللي معاه ورق'],['opp','الخصوم بس']]],
  ['lvl','مستوى الروبوتات',[['easy','سهل'],['mid','متوسط'],['pro','محترف']]],
  ['spd','سرعة الروبوتات',[['slow','هادية'],['mid','عادية'],['fast','سريعة']]],
  ['sig','الإشارات للشريك',[[1,'مسموحة'],[0,'ممنوعة']]],
  ['chat','الشات',[[1,'مفتوح'],[0,'مقفول']]],
  ['hint','زرار الاقتراح',[[1,'شغال'],[0,'مقفول']]]];
-const DEF={players:4,three:'draw',target:101,time:20,auto:'rand',start:'agree',score:'all',lvl:'pro',spd:'mid',sig:1,chat:1,hint:1};
+const DEF={game:'ar',ust:41,ded:'all',players:4,three:'draw',target:101,time:20,auto:'rand',start:'agree',score:'all',lvl:'pro',spd:'mid',sig:1,chat:1,hint:1};
 const PICKT=20;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const np=()=>S?S.seats.length:4,all=()=>Array.from({length:np()},(_,i)=>i);
 const tm=s=>np()===4?s%2:s;                                             // 4 play as two pairs, 2 or 3 play each for himself
+const dbl=i=>T[i][0]===T[i][1];
 const sum=h=>h.reduce((a,i)=>a+T[i][0]+T[i][1],0);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const cfg=(()=>{let c={};try{c=JSON.parse(store.get('dom-cfg')||'{}')}catch(e){}const r={...DEF};for(const[k,,o]of OPTS)if(o.some(x=>x[0]===c[k]))r[k]=c[k];return r})();
@@ -417,41 +439,55 @@ function tile(a,b,x,y,hz,cls=''){
 $('hero').innerHTML=[[6,6,1.2,1.6,-18],[5,6,3.4,1.2,-8],[3,5,5.7,1.6,4],[1,3,7.9,1.3,12],[0,1,10,1.8,22]].map(([a,b,x,y,r])=>`<g transform="rotate(${r} ${x+.5} ${y+1})"><g transform="translate(${x} ${y}) scale(1.35)">${tile(a,b,0,0,false)}</g></g>`).join('');
 $('spin').innerHTML=[[6,4],[3,5],[1,2],[0,6]].map(([a,b],i)=>`<g>${tile(a,b,1+i*2.2,2,false)}</g>`).join('');
 
-function layout(c,o,M){
+function layout(c,o,M,X){
   if(!c.length)return{L:[],E:{R:[.6,0],L:[-.6,0]}};
-  const isD=i=>T[c[i][0]][0]===T[c[i][0]][1],out=[],E={};
-  const put=(i,x,y,hz,a,b)=>out.push({id:c[i][0],x,y,hz,a,b,w:hz?2:1,h:hz?1:2});
-  const d0=isD(o);
-  if(d0)put(o,-.5,-1,false,c[o][1],c[o][2]);else put(o,-1,-.5,true,c[o][1],c[o][2]);
-  for(const g of[1,-1]){
-    let x=g*(d0?.5:1),y=0,dir=g,lastD=d0;
-    const idx=[];if(g===1)for(let i=o+1;i<c.length;i++)idx.push(i);else for(let i=o-1;i>=0;i--)idx.push(i);
-    for(const i of idx){
-      const dd=isD(i),ww=dd?1:2;
-      const ov=g===1?c[i][1]:c[i][2],tv=g===1?c[i][2]:c[i][1];
-      if(dir===1?x+ww>M/2:x-ww<-M/2){
-        const cx=dir===1?x-1:x,off=lastD?1:.5;
-        if(g===1){const top=y+off;put(i,cx,top,false,ov,tv);y=top+1.5}
-        else{const bot=y-off;put(i,cx,bot-2,false,tv,ov);y=bot-1.5}
+  const out=[],E={},h=M/2,d0=dbl(c[o][0]);
+  const put=(id,x,y,hz,a,b)=>out.push({id,x,y,hz,a,b,w:hz?2:1,h:hz?1:2});
+  // rows between lo and hi, folding downwards (vy 1) or upwards (-1)
+  const run=(l,x,y,dir,vy,lastD,lo,hi)=>{
+    for(const[id,ov,tv]of l){
+      const dd=dbl(id),ww=dd?1:2;
+      if(dir===1?x+ww>hi:x-ww<lo){
+        const cx=dir===1?x-1:x,e=y+vy*(lastD?1:.5);
+        put(id,cx,vy>0?e:e-2,false,vy>0?ov:tv,vy>0?tv:ov);y=e+vy*1.5;
         x=dir===1?cx:cx+1;dir=-dir;lastD=false;continue;
       }
-      if(dd)put(i,dir===1?x:x-1,y-1,false,ov,ov);
-      else put(i,dir===1?x:x-2,y-.5,true,dir===1?ov:tv,dir===1?tv:ov);
+      if(dd)put(id,dir===1?x:x-1,y-1,false,ov,ov);
+      else put(id,dir===1?x:x-2,y-.5,true,dir===1?ov:tv,dir===1?tv:ov);
       x+=dir*ww;lastD=dd;
     }
-    E[g===1?'R':'L']=[x+dir*.6,y];
-  }
+    return[x+dir*.6,y];
+  };
+  const arm=(l,vy)=>{
+    let y=vy;
+    for(let i=0;i<l.length;i++){
+      const[id,ov,tv]=l[i],dd=dbl(id);
+      if(!dd&&Math.abs(y)>3.9)return run(l.slice(i),vy*.5,y+vy*.5,-vy,vy,false,vy>0?-h:-.6,vy>0?.6:h);
+      if(dd)put(id,-1,vy>0?y:y-1,true,ov,ov);else put(id,-.5,vy>0?y:y-2,false,vy>0?ov:tv,vy>0?tv:ov);
+      y+=vy*(dd?1:2);
+    }
+    return[0,y+vy*.6];
+  };
+  if(d0)put(c[o][0],-.5,-1,false,c[o][1],c[o][2]);else put(c[o][0],-1,-.5,true,c[o][1],c[o][2]);
+  const s0=d0?.5:1;
+  E.R=run(c.slice(o+1),s0,0,1,1,d0,X?1.1:-h,h);
+  E.L=run(c.slice(0,o).reverse().map(([id,a,b])=>[id,b,a]),-s0,0,-1,-1,d0,-h,X?-1.1:h);
+  if(X){E.U=arm(X.up,-1);E.D=arm(X.dn,1)}
   return{L:out,E};
 }
 
 /* ---------- engine ---------- */
-function fresh(seats,c,pub){return{v:0,gen:0,cfg:c,stock:[],fid:-1,vote:[null,null,null,null],lead:-1,seats,hands:[[],[],[],[]],chain:[],lc:0,turn:0,tt:0,score:seats.length===4?[0,0]:seats.map(()=>0),target:c.target,phase:'lobby',hn:0,last:-1,first:false,miss:[0,0,0,0],like:[0,1,2,3].map(()=>[0,0,0,0,0,0,0]),sig:[null,null,null,null],ev:null,res:null,pub:!!pub,autoAt:pub?Date.now()+WAIT:0}}
+/* American game: the first double (the spinner, S.sp) also grows up and down once both its sides are covered.
+   After each tile the open ends are counted: every five is a point. Tiles left in hand cost a point per five. */
+const US=()=>S.cfg.game==='us',tgt=c=>c.game==='us'?c.ust:c.target;
+const laid=()=>S.chain.length+S.up.length+S.dn.length;
+function fresh(seats,c,pub){return{v:0,gen:0,cfg:c,stock:[],fid:-1,vote:[null,null,null,null],lead:-1,seats,hands:[[],[],[],[]],chain:[],lc:0,turn:0,tt:0,score:seats.length===4?[0,0]:seats.map(()=>0),up:[],dn:[],sp:-1,hg:[],target:tgt(c),phase:'lobby',hn:0,last:-1,first:false,miss:[0,0,0,0],like:[0,1,2,3].map(()=>[0,0,0,0,0,0,0]),sig:[null,null,null,null],ev:null,res:null,pub:!!pub,autoAt:pub?Date.now()+WAIT:0}}
 function deal(){
   const agree=np()===4&&S.last>=0&&S.res&&S.res.w>=0&&S.cfg.start==='agree';
   const n=np(),no00=n===3&&S.cfg.three==='no00',each=no00?9:7;
   const d=[...T.keys()].filter(i=>!no00||i!==0);for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}
   S.hands=all().map(s=>d.slice(s*each,s*each+each).sort((x,y)=>x-y));S.stock=d.slice(n*each);
-  S.chain=[];S.lc=0;S.miss=[0,0,0,0];S.res=null;S.ev=null;S.hn++;S.sig=[null,null,null,null];S.autoAt=0;S.like=[0,1,2,3].map(()=>[0,0,0,0,0,0,0]);
+  S.chain=[];S.up=[];S.dn=[];S.sp=-1;S.hg=S.score.map(()=>0);S.lc=0;S.miss=[0,0,0,0];S.res=null;S.ev=null;S.hn++;S.sig=[null,null,null,null];S.autoAt=0;S.like=[0,1,2,3].map(()=>[0,0,0,0,0,0,0]);
   if(S.last<0){// opener: the highest double anyone holds (6-6 when all tiles are dealt), else the heaviest tile
     const w=i=>T[i][0]+T[i][1]+(T[i][0]===T[i][1]?100:0);S.fid=S.hands.flat().sort((x,y)=>w(y)-w(x))[0];
     S.turn=S.hands.findIndex(h=>h.includes(S.fid));S.first=true}else{S.turn=S.last;S.first=false}
@@ -466,12 +502,30 @@ function vote(s,w){
 }
 function begin(w){S.turn=w;S.phase='play';S.lead=-1;S.tt=Date.now();S.ev={t:'b',s:w,k:S.v};bump()}
 const power=s=>Math.max(...S.hands[s].map(i=>{const[a,b]=T[i];return(a===b?3:0)+(a+b)/6+2*S.hands[s].filter(j=>j!==i&&(T[j].includes(a)||T[j].includes(b))).length}));
-const ends=()=>{const c=S.chain;return c.length?[c[0][1],c[c.length-1][2]]:null};
+/* open ends of a board: side -> v, the number to match, and p, the pips it adds to the count */
+function open(B=S){
+  const c=B.chain,o={};if(!c.length)return o;
+  const z=c[c.length-1],p=(id,v)=>dbl(id)?2*v:v;
+  o.L={v:c[0][1],p:c.length===1&&dbl(z[0])?0:p(c[0][0],c[0][1])};o.R={v:z[2],p:p(z[0],z[2])};
+  if(B.sp>=0){const k=c.findIndex(t=>t[0]===B.sp);
+    for(const[d,l]of[['U',B.up],['D',B.dn]]){const t=l[l.length-1];if(t)o[d]={v:t[2],p:p(t[0],t[2])};else if(k>0&&k<c.length-1)o[d]={v:c[k][1],p:0}}}
+  return o;
+}
+const count=B=>Object.values(open(B)).reduce((a,x)=>a+x.p,0);
+function placed(B,id,d){                                                   // the board after a move
+  const[a,b]=T[id],o=open(B)[d],n={chain:B.chain,up:B.up,dn:B.dn,sp:US()&&B.sp<0&&a===b?id:B.sp};
+  if(!o){n.chain=[[id,a,b]];return n}
+  const t=[id,o.v,a===o.v?b:a];
+  if(d==='R')n.chain=[...B.chain,t];else if(d==='L')n.chain=[[id,t[2],t[1]],...B.chain];else if(d==='U')n.up=[...B.up,t];else n.dn=[...B.dn,t];
+  return n;
+}
+const ends=()=>{const l=Object.values(open()).map(x=>x.v);return l.length?l:null};
+const mask=e=>e.reduce((m,v)=>m|1<<v,0);
 function legal(s){
   const h=S.hands[s]||[],e=ends();
   if(!e)return(S.first?h.filter(i=>i===S.fid):h).map(id=>({id,side:'R'}));
-  const[L,R]=e,out=[];
-  for(const id of h){const[a,b]=T[id];if(a===R||b===R)out.push({id,side:'R'});if(L!==R&&(a===L||b===L))out.push({id,side:'L'})}
+  const o=open(),out=[],same={L:o.L.v===o.R.v&&(!US()||S.chain.length===1),D:!S.up.length&&!S.dn.length};
+  for(const id of h)for(const d of['R','L','U','D'])if(o[d]&&!same[d]&&T[id].includes(o[d].v))out.push({id,side:d});
   return out;
 }
 // locked = no tile left in any hand or in the pile fits either end, so nobody draws for nothing
@@ -479,7 +533,7 @@ const blocked=()=>{const e=ends();return!!e&&all().every(s=>!legal(s).length)&&!
 const mustDraw=s=>S.phase==='play'&&S.turn===s&&S.stock.length>0&&!legal(s).length;
 function draw(s){
   if(!mustDraw(s))return;
-  const e=ends();S.miss[s]=(1<<e[0])|(1<<e[1]);
+  const e=ends();S.miss[s]=mask(e);
   S.hands[s].push(S.stock.pop());S.ev={t:'d',s,k:S.v};S.tt=Date.now();
   if(blocked())endHand(-1);
   bump();
@@ -488,18 +542,17 @@ function play(s,id,side){
   if(S.phase!=='play'||S.turn!==s||!legal(s).some(m=>m.id===id&&m.side===side))return;
   const[a,b]=T[id],e=ends();
   S.hands[s]=S.hands[s].filter(i=>i!==id);
-  if(!e)S.chain=[[id,a,b]];
-  else if(side==='R'){const R=e[1];S.chain.push([id,R,a===R?b:a])}
-  else{const L=e[0];S.chain.unshift([id,a===L?b:a,L]);S.lc++}
-  const lk=S.like[s];if(!e){lk[a]+=.5;lk[b]+=.5}else{const ne=side==='R'?S.chain[S.chain.length-1][2]:S.chain[0][1];lk[ne]+=1}if(a===b)lk[a]+=.5;
-  S.first=false;S.ev={t:'p',s,id,k:S.v};S.tt=Date.now();
+  Object.assign(S,placed(S,id,side));if(e&&side==='L')S.lc++;
+  const lk=S.like[s];if(!e){lk[a]+=.5;lk[b]+=.5}else lk[open()[side].v]+=1;if(a===b)lk[a]+=.5;
+  let pts=0;if(US()){const n=count(S);if(n%5===0){pts=n/5;S.score[tm(s)]+=pts;S.hg[tm(s)]+=pts}}
+  S.first=false;S.ev={t:'p',s,id,pts,k:S.v};S.tt=Date.now();
   if(!S.hands[s].length)endHand(s);
   else{S.turn=(s+1)%np();if(blocked())endHand(-1)}
   bump();
 }
 function pass(s){
   if(S.phase!=='play'||S.turn!==s||legal(s).length||S.stock.length)return;
-  const e=ends();if(e)S.miss[s]|=(1<<e[0])|(1<<e[1]);
+  const e=ends();if(e)S.miss[s]|=mask(e);
   S.ev={t:'x',s,k:S.v};S.turn=(s+1)%np();S.tt=Date.now();bump();
 }
 function endHand(w){
@@ -507,9 +560,15 @@ function endHand(w){
   let wt=-1,pts=0,blk=w<0;
   if(blk){const mn=Math.min(...ps),low=all().filter(i=>ps[i]===mn);
     if(low.every(i=>tm(i)===tm(low[0])))w=low.length===1?low[0]:(low.includes(S.turn)?S.turn:low[0]);}
-  if(w>=0){wt=tm(w);pts=ps.reduce((a,v,i)=>i===w||(S.cfg.score==='opp'&&tm(i)===wt)?a:a+v,0);S.score[wt]+=pts;S.last=w}else S.last=S.turn;
-  S.res={w,wt,pts,ps,blk};
-  S.phase=wt>=0&&S.score[wt]>=S.target?'over':'end';
+  if(w>=0){wt=tm(w);S.last=w}else S.last=S.turn;
+  let gw=-1,ded=null,net=null;
+  if(US()){
+    ded=ps.map((v,i)=>S.cfg.ded==='opp'&&i!==w&&tm(i)===wt?0:Math.floor(v/5));
+    ded.forEach((d,i)=>{S.score[tm(i)]-=d;S.hg[tm(i)]-=d});net=S.hg;
+    const mx=Math.max(...S.score);if(mx>=S.target&&S.score.filter(x=>x===mx).length===1)gw=S.score.indexOf(mx);
+  }else if(w>=0){pts=ps.reduce((a,v,i)=>i===w||(S.cfg.score==='opp'&&tm(i)===wt)?a:a+v,0);S.score[wt]+=pts;if(S.score[wt]>=S.target)gw=wt}
+  S.res={w,wt,pts,ps,blk,ded,net,gw};
+  S.phase=gw>=0?'over':'end';
 }
 function nextHand(){if(S.phase==='over'){S.score=S.score.map(()=>0);S.last=-1;S.hn=0}deal();bump()}
 const anyOf=ms=>ms[Math.random()*ms.length|0];
@@ -521,9 +580,10 @@ function choose(s,lvl='pro'){
   let best=null,bs=-1e9;
   for(const m of ms){
     const[a,b]=T[m.id],rest=S.hands[s].filter(i=>i!==m.id);
-    const ne=!e?[a,b]:m.side==='R'?[e[0],a===e[1]?b:a]:[a===e[0]?b:a,e[1]];
+    const B=placed(S,m.id,m.side),ne=Object.values(open(B)).map(x=>x.v),cn=US()?count(B):1;
     let sc=(a+b)*1.1+(a===b?5:0)+Math.random()*(lvl==='mid'?12:.8);
-    if(!rest.length)sc+=999;
+    if(cn%5===0)sc+=cn/5*9;
+    if(!rest.length)sc+=US()?25:999;
     const urgentP=pL<=2?2:1,urgentO=oL<=2?2:1;
     for(const v of ne){
       sc+=2*rest.filter(i=>T[i][0]===v||T[i][1]===v).length;      // keep my own numbers alive
@@ -560,22 +620,22 @@ function schedule(){
   }
   const s=S.turn,st=S.seats[s];
   if(mustDraw(s)){
-    const wait=st.k==='b'?800*sp+(st.away?Math.max(0,hold-Date.now()):0):S.auto===S.hn+'-'+s+'-'+S.chain.length?600:S.cfg.time?T0(S.cfg.time):0;
-    if(wait)timer=setTimeout(live(()=>{S.auto=S.hn+'-'+s+'-'+S.chain.length;draw(s)}),wait);
+    const wait=st.k==='b'?800*sp+(st.away?Math.max(0,hold-Date.now()):0):S.auto===S.hn+'-'+s+'-'+laid()?600:S.cfg.time?T0(S.cfg.time):0;
+    if(wait)timer=setTimeout(live(()=>{S.auto=S.hn+'-'+s+'-'+laid();draw(s)}),wait);
     return;
   }
   const go=c=>c?play(s,c.id,c.side):pass(s);
   if(st.k==='b')timer=setTimeout(live(()=>go(choose(s,S.cfg.lvl))),(1700+Math.random()*900)*sp+(st.away?Math.max(0,hold-Date.now()):0));
   else if(!legal(s).length)timer=setTimeout(live(()=>pass(s)),2200);
-  else if(S.auto===S.hn+'-'+s+'-'+S.chain.length||S.cfg.time)timer=setTimeout(live(()=>go(S.cfg.auto==='best'?choose(s):anyOf(legal(s)))),S.auto===S.hn+'-'+s+'-'+S.chain.length?700:T0(S.cfg.time));
+  else if(S.auto===S.hn+'-'+s+'-'+laid()||S.cfg.time)timer=setTimeout(live(()=>go(S.cfg.auto==='best'?choose(s):anyOf(legal(s)))),S.auto===S.hn+'-'+s+'-'+laid()?700:T0(S.cfg.time));
 }
 function bump(){S.v++;save();publish();render();schedule()}
 function publish(){if(role==='host'&&nr){S.now=Date.now();nr.presence({role:'host',st:S,cid:CID}).catch(()=>{})}advertise()}
 function advertise(){
   if(P2P){if(lobbyPeer&&!(role==='host'&&S&&S.pub&&S.phase==='lobby'&&S.seats.some(x=>x.k==='b')))dropLobby();return}
   if(!room)return;
-  if(role==='host'&&S&&S.pub)room.presence({q:null,tbl:{c:code,n:np(),f:S.phase==='lobby'?S.seats.filter(x=>x.k==='b').length:0,ph:S.phase==='lobby'?'l':'p'}}).catch(()=>{});
-  else room.presence({tbl:null,q:mm?mm.t:null,qn:pubN,nm:myName()}).catch(()=>{});
+  if(role==='host'&&S&&S.pub)room.presence({q:null,tbl:{c:code,n:np()+(US()?10:0),f:S.phase==='lobby'?S.seats.filter(x=>x.k==='b').length:0,ph:S.phase==='lobby'?'l':'p'}}).catch(()=>{});
+  else room.presence({tbl:null,q:mm?mm.t:null,qn:pubK(),nm:myName()}).catch(()=>{});
 }
 
 /* ---------- sound ---------- */
@@ -655,7 +715,7 @@ function sendChat(x){
 function lockChat(on){if(role==='host'){S.cfg.chat=on;bump()}else if(nr)nr.presence({cx:{k:Date.now(),on}}).catch(()=>{})}
 
 /* ---------- UI ---------- */
-function show(id){for(const s of['home','search','lobby','game'])$(s).hidden=s!==id;if(id!=='game'&&id!=='lobby')$('chat').hidden=true;if(id!=='game'){$('quit').hidden=true;$('opts').hidden=$('opts').hidden||id!=='lobby';$('modal').hidden=true;$('sheet').hidden=true}}
+function show(id){for(const s of['gsel','home','search','lobby','game'])$(s).hidden=s!==id;if(id!=='game'&&id!=='lobby')$('chat').hidden=true;if(id!=='game'){$('quit').hidden=true;$('opts').hidden=$('opts').hidden||id!=='lobby';$('modal').hidden=true;$('sheet').hidden=true}}
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,3200)}
 const myName=()=>($('nm').value.trim()||'لاعب').slice(0,14);
 const vs=()=>spect?0:me;
@@ -670,7 +730,7 @@ function render(){
   if(S.phase==='lobby'){show('lobby');renderLobby();return}
   show('game');
   const V=vs(),us=tm(V);
-  const cell=(l,v,c)=>`<div class="sc" style="--c:${c}"><div><span>${l}</span><b>${v}</b></div><div class="bar"><i style="width:${Math.min(100,v/S.target*100)}%"></i></div></div>`,tg=`<div class="tgt">لحد<b>${S.target}</b></div>`;
+  const cell=(l,v,c)=>`<div class="sc" style="--c:${c}"><div><span>${l}</span><b>${v}</b></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,v/S.target*100))}%"></i></div></div>`,tg=`<div class="tgt">لحد<b>${S.target}</b></div>`;
   const oth=[1,2,3].map(seatAt).filter(x=>x>=0),four=np()===4;
   $('score').style.gridTemplateColumns=np()===3?'auto 1fr 1fr 1fr':'1fr auto 1fr';$('score').classList.toggle('s3',np()===3);
   $('score').innerHTML=four?cell('إحنا',S.score[us],'var(--us)')+tg+cell('هم',S.score[1-us],'var(--them)')
@@ -689,7 +749,7 @@ function render(){
     el.innerHTML=pos===2?`${av}<div style="display:grid;justify-items:start">${info}${timerBar(s)}</div>${ps}${sg}`:`${av}${info}${timerBar(s)}${ps}${sg}`;
   }
   $('myAv').textContent=spect?'؟':[...myName()][0];
-  if(S.ev&&S.ev.t==='p'&&S.ev.k+'-'+S.hn!==lastEv){lastEv=S.ev.k+'-'+S.hn;drawBoard(true);snd(300+Math.random()*80)}else drawBoard(false);
+  if(S.ev&&S.ev.t==='p'&&S.ev.k+'-'+S.hn!==lastEv){lastEv=S.ev.k+'-'+S.hn;drawBoard(true);snd(300+Math.random()*80);if(S.ev.pts)gain(S.ev)}else drawBoard(false);
   renderHand();renderMsg();renderPick();renderModal();
 }
 const opName=()=>N[T[S.fid][1]]+'-'+N[T[S.fid][0]];
@@ -699,6 +759,8 @@ function drawPile(){
   $('drawBox').hidden=!my;$('bDraw').textContent='اسحب حتة · باقي '+n;
 }
 function doDraw(){if(spect||!S||!mustDraw(me))return;if(role==='guest'){if(!nr){toast('النت فاصل، بنرجّعك');return}$('drawBox').hidden=true;nr.presence({dr:{k:Date.now(),n:S.stock.length,hn:S.hn}}).catch(()=>{})}else draw(me)}
+function gain(v){const e=$('gain');e.textContent='+'+v.pts;e.style.setProperty('--c',colr(v.s));e.hidden=false;e.style.animation='none';e.offsetWidth;e.style.animation='';clearTimeout(gainT);gainT=setTimeout(()=>e.hidden=true,1700);snd(660);setTimeout(()=>snd(990),120)}
+let gainT;
 function renderMsg(){
   const my=!spect&&S.phase==='play'&&S.turn===me;
   $('mebar').classList.toggle('on',my);
@@ -735,27 +797,37 @@ function sendVote(w){if(role==='guest'){S.vote[me]=w;renderPick();if(nr)nr.prese
 /* settings sheet: 'bots' starts a local game, 'room' edits the table */
 let optMode='',optC=null;
 function openOpts(mode){optMode=mode;optC={...(mode==='room'?S.cfg:cfg)};$('optOk').textContent=mode==='bots'?'ابدأ اللعب':'احفظ';drawOpts();$('opts').hidden=false}
-function drawOpts(){$('optRows').innerHTML=OPTS.map(([k,l,o],i)=>(k==='three'&&optC.players!==3)||(optC.players!==4&&['start','score','sig'].includes(k))?'':`<div class="opt" role="group" aria-label="${l}"><b>${l}</b><div>${o.map(([v,t],j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="${optC[k]===v}">${t}</button>`).join('')}</div></div>`).join('')}
+const optVis=k=>({three:optC.players===3,target:optC.game==='ar',ust:optC.game==='us',score:optC.game==='ar'&&optC.players===4,ded:optC.game==='us'&&optC.players===4,start:optC.players===4,sig:optC.players===4})[k]!==false;
+const gName=c=>c.game==='us'?'أمريكاني':'عربي';
+function setGame(g){cfg.game=g;store.set('dom-cfg',JSON.stringify(cfg));$('gName').textContent=gName(cfg)+' · غيّر اللعبة';$('rAr').hidden=g==='us';$('rUs').hidden=g!=='us'}
+function drawOpts(){$('optRows').innerHTML=OPTS.map(([k,l,o],i)=>!optVis(k)?'':`<div class="opt" role="group" aria-label="${l}"><b>${l}</b><div>${o.map(([v,t],j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="${optC[k]===v}">${t}</button>`).join('')}</div></div>`).join('')}
 const optTxt=(k,v)=>{const o=OPTS.find(x=>x[0]===k);return(o[2].find(x=>x[0]===v)||['',v])[1]};
 function askQuit(){
   if(!S||S.phase==='lobby'||spect){leave();return}
   $('quitTxt').textContent=role==='local'?'هتلاقي زرار «ارجع للعبتك» في الصفحة الرئيسية تكمل منه.':'اللعب هيكمل وبوت هيلعب مكانك، وتقدر ترجع لكرسيك في أي وقت من «ارجع للعبتك».';$('quit').hidden=false;
 }
+/* cross layout: the width that shows the tiles biggest on this board */
+function fitCross(ratio){
+  const o=S.chain.findIndex(t=>t[0]===S.sp);let best=null,bs=0;
+  for(let m=9;m<=19;m+=2){const l=layout(S.chain,o,m,S),ys=l.L.flatMap(t=>[t.y,t.y+t.h]),k=1/Math.max(m,(Math.max(...ys)-Math.min(...ys)+.6)*ratio);if(k>bs*1.04){bs=k;best=l;best.m=m}}
+  return best;
+}
 function drawBoard(anim){
   const svg=$('board'),c=S.chain,W=svg.clientWidth||300;
-  const M=Math.max(7,Math.min(16,Math.round(W/36)));
-  const{L,E}=layout(c,S.lc,M);
+  const X=S.sp>=0,M=Math.max(7,Math.min(16,Math.round(W/36)));
+  const{L,E}=X?fitCross(W/(svg.clientHeight||300)):layout(c,S.lc,M);
   const my=!spect&&S.phase==='play'&&S.turn===me;
   const tg=pick!=null&&my?legal(me).filter(m=>m.id===pick):[];
   const showT=tg.length>1;
-  let x0=-M/2-.2,x1=M/2+.2,y0=-2.6,y1=2.6;
+  const mw=X?9:M;let x0=-mw/2-.2,x1=mw/2+.2,y0=-2.6,y1=2.6;
   for(const t of L){x0=Math.min(x0,t.x-.3);x1=Math.max(x1,t.x+t.w+.3);y0=Math.min(y0,t.y-.3);y1=Math.max(y1,t.y+t.h+.3)}
-  if(showT)for(const k of['L','R']){const[x,y]=E[k];x0=Math.min(x0,x-.8);x1=Math.max(x1,x+.8);y0=Math.min(y0,y-.8);y1=Math.max(y1,y+.8)}
+  if(showT)for(const{side:k}of tg){const[x,y]=E[k];x0=Math.min(x0,x-.8);x1=Math.max(x1,x+.8);y0=Math.min(y0,y-.8);y1=Math.max(y1,y+.8)}
   svg.setAttribute('viewBox',`${x0} ${y0} ${x1-x0} ${y1-y0}`);
-  const FP=S.ev?place(S.ev.s):0,lp=S.ev&&S.ev.t==='p'?S.ev.id:-1,e=ends();
+  const FP=S.ev?place(S.ev.s):0,lp=S.ev&&S.ev.t==='p'?S.ev.id:-1,e=open();
+  $('cnt').hidden=!US()||S.phase!=='play'||!c.length;$('cnt').textContent='المجموع '+count(S);
   let h=L.length?L.map(t=>tile(t.a,t.b,t.x,t.y,t.hz,t.id===lp?('lp'+(anim?' new':'')):'')).join('').replace('class="lp new"',`class="lp new" style="--fx:${[0,6,0,-6][FP]}px;--fy:${[7,0,-7,0][FP]}px"`)
     :S.phase==='pick'?'':`<text x="0" y=".25" text-anchor="middle" font-size=".6" fill="#f7f1e3" stroke="rgba(20,12,6,.7)" stroke-width=".09" paint-order="stroke" font-family="Cairo" font-weight="700">${S.first?'اللي معاه '+opName()+' يبدأ':'اللي كسب يبدأ بأي حتة'}</text>`;
-  if(showT)h+=tg.map(m=>{const[x,y]=E[m.side],v=e[m.side==='L'?0:1];return`<g class="tg" data-side="${m.side}"><circle cx="${x}" cy="${y}" r=".62"/><text x="${x}" y="${y+.2}" text-anchor="middle" font-size=".5" font-weight="800" fill="#2a1806" font-family="Cairo" pointer-events="none">${N[v]}</text></g>`}).join('');
+  if(showT)h+=tg.map(m=>{const[x,y]=E[m.side],v=e[m.side].v;return`<g class="tg" data-side="${m.side}"><circle cx="${x}" cy="${y}" r=".62"/><text x="${x}" y="${y+.2}" text-anchor="middle" font-size=".5" font-weight="800" fill="#2a1806" font-family="Cairo" pointer-events="none">${N[v]}</text></g>`}).join('');
   svg.innerHTML=h;
   $('bHintTxt').hidden=!showT;
 }
@@ -773,13 +845,14 @@ function renderModal(){
   if(S.phase!=='end'&&S.phase!=='over'){m.hidden=true;return}
   const was=m.hidden;m.hidden=false;const r=S.res,us=tm(vs());
   if(was)snd(520);
-  const won=r.wt===us;
-  const four=np()===4,wn=r.wt>=0?S.seats[four?0:r.wt].n:'';
-  $('mH').textContent=r.wt<0?'اتقفلت، تعادل':S.phase==='over'?(four?(won?'إحنا كسبنا الدور!':'هم كسبوا الدور'):won?'كسبت الدور!':wn+' كسب الدور'):four?(won?'إحنا كسبنا الإيد':'هم كسبوا الإيد'):won?'كسبت الإيد':wn+' كسب الإيد';
+  const tw=S.phase==='over'?r.gw:r.wt,won=tw===us;
+  const four=np()===4,wn=tw>=0?S.seats[four?0:tw].n:'';
+  $('mH').textContent=tw<0?'اتقفلت، تعادل':S.phase==='over'?(four?(won?'إحنا كسبنا الدور!':'هم كسبوا الدور'):won?'كسبت الدور!':wn+' كسب الدور'):four?(won?'إحنا كسبنا الإيد':'هم كسبوا الإيد'):won?'كسبت الإيد':wn+' كسب الإيد';
   $('mPts').textContent=r.wt>=0?'+'+r.pts:'0';$('mPts').style.setProperty('--c',r.wt<0?'var(--mute)':won?'var(--us)':'var(--them)');
+  if(r.net){const v=r.net[us];$('mPts').textContent=(v>0?'+':'')+v;$('mPts').style.setProperty('--c',v>0?'var(--us)':v<0?'var(--them)':'var(--mute)')}
   $('mP').textContent=r.blk?(r.w>=0?`قفلة! مفيش ورقة تركب — ${S.seats[r.w].n} أخف واحد (${r.ps[r.w]})`:'اللعب اتقفل — تعادل في أخف إيد'):S.seats[r.w].n+' خلّص ورقه';
   $('mS').textContent=(four?`إحنا ${S.score[us]} · هم ${S.score[1-us]}`:all().map(i=>S.seats[i].n+' '+S.score[i]).join(' · '))+` · الدور لحد ${S.target}`;
-  $('mHands').innerHTML=all().map(s=>`<div class="mh"><span style="color:${colr(s)}">${esc(S.seats[s].n)} · ${r.ps?r.ps[s]:sum(S.hands[s])}</span><span class="mini">${S.hands[s].map(id=>`<svg viewBox="0 0 2 1">${tile(T[id][0],T[id][1],0,0,true)}</svg>`).join('')||'خلّص'}</span></div>`).join('');
+  $('mHands').innerHTML=all().map(s=>`<div class="mh"><span style="color:${colr(s)}">${esc(S.seats[s].n)} · ${r.ps[s]}${r.ded&&r.ded[s]?` · خصم ${r.ded[s]}`:''}</span><span class="mini">${S.hands[s].map(id=>`<svg viewBox="0 0 2 1">${tile(T[id][0],T[id][1],0,0,true)}</svg>`).join('')||'خلّص'}</span></div>`).join('');
   const host=role!=='guest';
   $('mNext').hidden=!host;$('mNext').textContent=S.phase==='over'?'دور جديد':'الإيد اللي بعدها';$('mWait').hidden=host;$('mOpt').hidden=!host||S.phase!=='over';
 }
@@ -794,7 +867,7 @@ function renderLobby(){
   const humans=S.seats.filter(x=>x.k!=='b').length;
   $('lStart').hidden=role!=='host';$('lWait').hidden=role==='host'||!!S.autoAt;
   $('lOpt').hidden=role!=='host'||S.pub;
-  $('lChips').innerHTML=[np()+' لاعيبة',...(np()===3?[S.cfg.three==='no00'?'٩ ورقات من غير سحب':'٧ ورقات وسحب']:np()===2?['سحب']:[]),'لحد '+S.target,S.cfg.time?optTxt('time',S.cfg.time)+' للعبة':'وقت مفتوح',...(four?[S.cfg.start==='agree'?'الشركا يتفقوا مين يبدأ':'الكسبان يبدأ']:[]),'روبوت '+optTxt('lvl',S.cfg.lvl)].map(x=>`<span>${x}</span>`).join('');
+  $('lChips').innerHTML=[gName(S.cfg),np()+' لاعيبة',...(np()===3?[S.cfg.three==='no00'?'٩ ورقات من غير سحب':'٧ ورقات وسحب']:np()===2?['سحب']:[]),'لحد '+S.target,S.cfg.time?optTxt('time',S.cfg.time)+' للعبة':'وقت مفتوح',...(four?[S.cfg.start==='agree'?'الشركا يتفقوا مين يبدأ':'الكسبان يبدأ']:[]),'روبوت '+optTxt('lvl',S.cfg.lvl)].map(x=>`<span>${x}</span>`).join('');
   $('lHelp').textContent=role==='host'&&!S.pub?(four?'اللي قصاد بعض فريق واحد. عشان تغيّر الفرق':'كل واحد بيلعب لنفسه. عشان تغيّر الأماكن')+': دوس على لاعب وبعدين على المكان اللي عايزه، وهيتبدلوا. '+(P2P?'قول لأصحابك الكود يكتبوه في اللعبة.':'ابعت اللينك لأصحابك.'):S.pub?'دخلت ترابيزة أونلاين. '+(four?'اللي قاعد قصادك هو شريكك.':'كل واحد بيلعب لنفسه.'):role==='host'?(P2P?'قول لأصحابك الكود ده يكتبوه في اللعبة.':'دوس «كوبي لينك» وابعته لأصحابك، أو قولهم الكود.')+' كل واحد بيقعد أوتوماتيك، والكراسي الفاضية هيلعبها روبوت.':'دوس على أي كرسي فاضي لو عايز تغيّر مكانك.'+(four?' اللي قصادك هو شريكك.':'');
   lobbyTick();
   if(role==='guest')$('lCount').textContent=$('lCount').textContent||(humans+' من '+np()+' لاعيبة');
@@ -809,7 +882,7 @@ function lobbyTick(){
 }
 function act(m){
   pick=null;hintId=null;
-  if(role==='guest'){if(!nr){toast('النت فاصل، بنرجّعك');return}nr.presence({mv:{k:Date.now(),id:m.id,side:m.side,n:S.chain.length,hn:S.hn}}).catch(()=>{});$('msg').textContent='بتلعب…';renderHand();drawBoard(false)}
+  if(role==='guest'){if(!nr){toast('النت فاصل، بنرجّعك');return}nr.presence({mv:{k:Date.now(),id:m.id,side:m.side,n:laid(),hn:S.hn}}).catch(()=>{});$('msg').textContent='بتلعب…';renderHand();drawBoard(false)}
   else play(me,m.id,m.side);
 }
 function sendSig(n,x){
@@ -830,13 +903,13 @@ const slotId=(c,g)=>PFX+c+(g%4?'-'+g%4:'');
 const newSeats=(n=4)=>[{n:myName(),k:'h',cid:CID},...[1,2,3].slice(0,n-1).map(i=>({n:BOTN[i],k:'b'}))];
 let noHostAt=0,recon=null,probing=false,hold=0;
 function save(){if(!S||role==='none'||spect)return;if(S.phase==='over'||S.phase==='lobby'){store.set('dom-last','');return}store.set('dom-last',JSON.stringify({code:role==='local'?'':code,at:Date.now(),me,S}))}
-function lastGame(){try{const l=JSON.parse(store.get('dom-last')||'');return l&&l.S&&l.S.cfg&&l.S.stock&&Date.now()-l.at<6*36e5?l:null}catch(e){return null}}
+function lastGame(){try{const l=JSON.parse(store.get('dom-last')||'');return l&&l.S&&l.S.cfg&&l.S.up&&Date.now()-l.at<6*36e5?l:null}catch(e){return null}}
 function attach(api){nr=api;api.onPeers(ch=>{if(nr!==api)return;role==='host'?onHostPeers(ch):onGuestPeers(ch)},()=>{if(nr===api&&!P2P)toast('الاتصال وقع')})}
 async function hostTable(pub,c){
   if(!room&&!P2P)return;code=c||rc();
   let api;try{api=P2P?await p2pHost(slotId(code,0)):await room.join('dom-'+code)}catch(e){dropLobby();toast(P2P?'مش عارفين نوصل للسيرفر، اتأكد من النت':'معرفتش أفتح ترابيزة، جرّب تاني');show('home');return}
   mm=null;role='host';me=0;spect=false;
-  S=null;S=fresh(newSeats(pub?pubN:cfg.players),pub?{...DEF,players:pubN}:{...cfg},pub);S.owner=CID;resetChat();
+  S=null;S=fresh(newSeats(pub?pubN:cfg.players),pub?{...DEF,players:pubN,game:cfg.game}:{...cfg},pub);S.owner=CID;resetChat();
   attach(api);bump();
 }
 /* turn my copy of the state into the live one */
@@ -879,7 +952,7 @@ function onHostPeers(ch){
     const ct=pr.ct;if(fst('c',ct))hostChat(id,nm,ct.x,ct.k);
     const cx=pr.cx;if(fst('x',cx)&&id===S.owner){S.cfg.chat=cx.on?1:0;dirty=true}
     const m=pr.mv;
-    if(fst('m',m)&&S.phase==='play'&&S.turn===s&&m.n===S.chain.length&&m.hn===S.hn&&Number.isInteger(m.id)&&(m.side==='L'||m.side==='R')){play(s,m.id,m.side);dirty=false}
+    if(fst('m',m)&&S.phase==='play'&&S.turn===s&&m.n===laid()&&m.hn===S.hn&&Number.isInteger(m.id)&&['L','R','U','D'].includes(m.side)){play(s,m.id,m.side);dirty=false}
     const d=pr.dr;if(fst('d',d)&&d.hn===S.hn&&d.n===S.stock.length&&mustDraw(s)){draw(s);dirty=false}
     const w=pr.vt;if(fst('v',w)&&w.hn===S.hn&&S.phase==='pick'){vote(s,w.w);dirty=false}
     const g=pr.sg;
@@ -965,7 +1038,7 @@ async function resume(){
     try{const api=await room.join('dom-'+c);if(recon!==tk){api.leave().catch(()=>{});return}recon=null;enterGuest(api,c);await nap(4000);if(role==='guest'&&!S&&nr===api)becomeHost(api,l.S,l.me)}catch(e){toast('الترابيزة مش متاحة دلوقتي');show('home')}
   }else{recon=null;show('home')}
 }
-function homeResume(){const l=lastGame();$('bBack').hidden=!l||(!!l.code&&!P2P&&!room);if(l)$('backTxt').textContent=l.code?'ترابيزة '+l.code+' · مكانك محجوز':'لعبتك مع الروبوتات'}
+function homeResume(){const l=lastGame();$('bBack').hidden=!l||(!!l.code&&!P2P&&!room);if(l)$('backTxt').textContent=l.code?gName(l.S.cfg)+' · ترابيزة '+l.code+' · مكانك محجوز':'لعبتك مع الروبوتات'}
 function leave(){
   clearTimeout(timer);mm=null;recon=null;noHostAt=0;dropLobby();
   for(const k in gone){clearTimeout(gone[k]);delete gone[k]}for(const k in seen)delete seen[k];
@@ -974,10 +1047,11 @@ function leave(){
 }
 
 /* ---------- P2P (outside claude.ai, e.g. the Android app) ---------- */
-const P2P=!(window.claude&&window.claude.use),PFX='dmn9-',LOBBY='dmn9-lobby-eg',BEAT=2000,DEAD=8000;
+const P2P=!(window.claude&&window.claude.use),PFX='dmn10-',LOBBY='dmn10-lobby-eg',BEAT=2000,DEAD=8000;
 let lobbyPeer=null;
 function peerLib(){return new Promise((res,rej)=>{if(window.Peer)return res(window.Peer);const s=document.createElement('script');s.src=window.Droid?'file:///android_asset/peerjs.min.js':'peerjs.min.js';s.onload=()=>window.Peer?res(window.Peer):rej();s.onerror=()=>rej();document.head.appendChild(s)})}
-let pubN=4;const lobbyId=()=>LOBBY+(pubN===4?'':'-'+pubN);
+let pubN=4;const lobbyId=()=>LOBBY+(pubN===4?'':'-'+pubN)+(cfg.game==='us'?'-us':'');
+const pubK=()=>pubN+(cfg.game==='us'?10:0);
 const popts=()=>window.PEER_OPTS||{};
 const setP=(o,p)=>{for(const k in p){if(p[k]===null)delete o[k];else o[k]=JSON.parse(JSON.stringify(p[k]))}};
 const tx=(c,m)=>{try{c.open&&c.send(JSON.stringify(m))}catch(e){}};
@@ -1072,9 +1146,9 @@ function startMatch(n){
 function mmStep(){
   if(!mm||role!=='none'||!room)return;
   const others=lobbyPeers.filter(p=>!p.sameTab&&p.kind==='viewer'&&p.presence);
-  const open=others.filter(p=>p.presence.tbl&&p.presence.tbl.ph==='l'&&p.presence.tbl.f>0&&(p.presence.tbl.n||4)===pubN&&typeof p.presence.tbl.c==='string').sort((a,b)=>a.presence.tbl.f-b.presence.tbl.f);
+  const open=others.filter(p=>p.presence.tbl&&p.presence.tbl.ph==='l'&&p.presence.tbl.f>0&&p.presence.tbl.n===pubK()&&typeof p.presence.tbl.c==='string').sort((a,b)=>a.presence.tbl.f-b.presence.tbl.f);
   if(open.length){const c=open[0].presence.tbl.c;mm=null;joinTable(c);return}
-  const q=[{t:mm.t,peer:myPeer||'',me:true},...others.filter(p=>typeof p.presence.q==='number'&&(p.presence.qn||4)===pubN).map(p=>({t:p.presence.q,peer:p.peer}))].sort((a,b)=>a.t-b.t||(a.peer<b.peer?-1:1));
+  const q=[{t:mm.t,peer:myPeer||'',me:true},...others.filter(p=>typeof p.presence.q==='number'&&p.presence.qn===pubK()).map(p=>({t:p.presence.q,peer:p.peer}))].sort((a,b)=>a.t-b.t||(a.peer<b.peer?-1:1));
   const waiting=q.length;
   $('sTxt').textContent=waiting>1?`في ${waiting} في الانتظار — بنجهّز الترابيزة…`:'أول ما نلاقي حد هندخلك ترابيزة. لو محدش جه هتلعب مع روبوتات.';
   if(q[0].me&&(waiting>=pubN||Date.now()-mm.t>QWAIT||(waiting>1&&Date.now()-mm.t>3000)))hostTable(true);
@@ -1106,7 +1180,7 @@ async function checkUpdate(asked){
     }catch(e){updAt=0;if(asked)toast('مش عارفين نوصل للتحديثات، اتأكد من النت');return}
   }
   if(!updHtml){if(asked)toast('معاك آخر إصدار');return}
-  if($('home').hidden||(!asked&&updLater===verOf(updHtml,'APPV')))return; // never interrupt a game
+  if(($('home').hidden&&$('gsel').hidden)||(!asked&&updLater===verOf(updHtml,'APPV')))return; // never interrupt a game
   const apk=verOf(updHtml,'NEEDAPK')>window.Droid.apk();
   $('updTxt').textContent=apk?'الإصدار ده محتاج تنزّل ملف التطبيق الجديد وتوافق على تثبيته.':'هيتحدّث في ثواني من جوه اللعبة، من غير تثبيت.';
   let nw=[];try{nw=JSON.parse((updHtml.match(/const NEWS=(\[.*?\]);/)||[])[1]||'[]')}catch(e){}
@@ -1125,15 +1199,15 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdat
 $('nm').value=store.get('dom-name')||'';
 $('nm').addEventListener('input',()=>{store.set('dom-name',$('nm').value);if(nr&&role==='guest')nr.presence({nm:myName()}).catch(()=>{})});
 $('bBots').onclick=()=>openOpts('bots');
-$('optRows').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const o=OPTS[+b.dataset.i];optC[o[0]]=o[2][+b.dataset.j][0];if(o[0]==='players'){drawOpts();return}b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('optRows').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const o=OPTS[+b.dataset.i];optC[o[0]]=o[2][+b.dataset.j][0];if(o[0]==='players'||o[0]==='game'){drawOpts();return}b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 $('optNo').onclick=()=>{$('opts').hidden=true};
 $('optOk').onclick=()=>{
-  $('opts').hidden=true;Object.assign(cfg,optC);store.set('dom-cfg',JSON.stringify(cfg));
+  $('opts').hidden=true;Object.assign(cfg,optC);setGame(cfg.game);
   if(optMode==='bots'){role='local';me=0;spect=false;S=null;S=fresh(newSeats(cfg.players),{...cfg});deal();bump()}
   else if(S&&role!=='guest'){
     const n=optC.players,chg=n!==np();
     if(chg&&S.seats.filter(x=>x.cid).length>n){toast('على الترابيزة لاعيبة أكتر من '+n);return}
-    S.cfg={...optC};S.target=optC.target;
+    S.cfg={...optC};S.target=tgt(optC);
     if(chg){
       const ppl=S.seats.filter(x=>x.cid),to=[0,...ORDER.filter(i=>i<n)],a=newSeats(n);a[0]={n:BOTN[0],k:'b'};
       ppl.sort((x,y)=>(y.k==='h')-(x.k==='h')).forEach((x,i)=>a[to[i]]=x);S.seats=a;S.score=n===4?[0,0]:a.map(()=>0);S.last=-1;S.hn=0;S.res=null;
@@ -1155,7 +1229,8 @@ $('bDraw').onclick=$('pile').onclick=doDraw;
 $('pickBox').onclick=e=>{const b=e.target.closest('[data-w]');if(b&&!b.disabled)sendVote(+b.dataset.w)};
 $('quitNo').onclick=()=>{$('quit').hidden=true};$('quitYes').onclick=()=>{$('quit').hidden=true;leave()};
 /* Android back button: true = handled here */
-window.domBack=()=>{for(const i of['news','upd','mch','chat','looks','opts','quit','sheet'])if(!$(i).hidden){$(i).hidden=true;return true}if(!$('game').hidden){askQuit();return true}if(!$('lobby').hidden){leave();return true}if(!$('search').hidden){$('sCancel').click();return true}return false};
+window.domBack=()=>{for(const i of['news','upd','mch','chat','looks','opts','quit','sheet'])if(!$(i).hidden){$(i).hidden=true;return true}if(!$('game').hidden){askQuit();return true}if(!$('lobby').hidden){leave();return true}if(!$('search').hidden){$('sCancel').click();return true}if(!$('home').hidden){show('gsel');return true}return false};
+$('gsel').onclick=e=>{const b=e.target.closest('[data-g]');if(b){setGame(b.dataset.g);show('home');homeResume();checkUpdate()}};$('gName').onclick=()=>show('gsel');
 $('bMatch').onclick=()=>{$('mch').hidden=false};$('mchNo').onclick=()=>{$('mch').hidden=true};
 $('mch').onclick=e=>{const b=e.target.closest('[data-n]');if(b)startMatch(+b.dataset.n)};
 $('sCancel').onclick=()=>{mm=null;dropLobby();advertise();show('home')};
@@ -1188,6 +1263,8 @@ $('sgX').innerHTML=PHR.map(x=>`<button data-x="${x}">${x}</button>`).join('');
 $('sgN').onclick=e=>{const b=e.target.closest('[data-n]');if(b){const n=+b.dataset.n;sendSig(n,'عايز '+AL(n))}};
 $('sgX').onclick=e=>{const b=e.target.closest('[data-x]');if(b)sendSig(null,b.dataset.x)};
 $('mNext').onclick=()=>{if(role!=='guest')nextHand()};
+{const t=(a,b,x,y,h)=>tile(a,b,x,y,h);$('gA').innerHTML=t(1,6,-3.5,-.5,true)+t(6,6,-1.5,-1,false)+t(6,4,-.5,-.5,true)+t(4,2,1.5,-.5,true);$('gU').innerHTML=t(5,5,-.5,-1,false)+t(0,5,-2.5,-.5,true)+t(5,3,.5,-.5,true)+t(2,5,-.5,-3,false)+t(5,1,-.5,1,false)}
+setGame(cfg.game);if(!location.hash)show('gsel');
 const ro=new ResizeObserver(()=>{if(S&&S.phase!=='lobby'&&!$('game').hidden)drawBoard(false)});ro.observe($('board'));
 let tPrev=Date.now(),tN=0;
 tick=setInterval(()=>{
@@ -1211,7 +1288,7 @@ if(window.claude&&window.claude.use){
   }).catch(()=>setOnline(false,'اللعب أونلاين مش متاح دلوقتي.'));
 }else{setOnline(true,'اللعب أونلاين محتاج نت.');$('onCount').textContent='بندوّر لك على لاعيبة أوتوماتيك'}
 
-const start=d=>{if(d&&d.S&&d.S.cfg){S=d.S;role='local';me=0;spect=false;render();schedule()}};
+const start=d=>{if(d&&d.S&&d.S.up){S=d.S;role='local';me=0;spect=false;render();schedule()}};
 homeResume();
 if(window.Droid){$('verTxt').hidden=false;$('verTxt').textContent='إصدار '+APPV+' · دوّر على تحديث';window.Droid.ok();showNews();checkUpdate()}
 window.claude?.hot?.snapshot(()=>role==='local'&&S?{S}:{});
