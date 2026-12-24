@@ -17,9 +17,13 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Make Android project
+        env:
+          KS: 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
         run: |
           mkdir -p app/src/main/java/com/domino/app app/src/main/assets app/src/main/res/drawable
           cp index.html app/src/main/assets/index.html
+          npm pack peerjs@1.5.4 && tar xzf peerjs-1.5.4.tgz && cp package/dist/peerjs.min.js app/src/main/assets/peerjs.min.js
+          mkdir -p ~/.android && echo "$KS" | base64 -d > ~/.android/debug.keystore
           cat > settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
@@ -42,7 +46,7 @@ jobs:
               applicationId 'com.domino.app'
               minSdk 24
               targetSdk 34
-              versionCode 1
+              versionCode ${{ github.run_number }}
               versionName '1.0'
             }
             compileOptions {
