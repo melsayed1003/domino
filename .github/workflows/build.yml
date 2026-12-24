@@ -46,8 +46,17 @@ jobs:
               applicationId 'com.domino.app'
               minSdk 24
               targetSdk 34
-              versionCode ${{ github.run_number }}
-              versionName '1.0'
+              versionCode ${{ github.run_number }} + 10
+              versionName '2.1'
+            }
+            // always the same key, so every new version installs over the last one
+            signingConfigs {
+              debug {
+                storeFile new File(System.getProperty('user.home'), '.android/debug.keystore')
+                storePassword 'android'
+                keyAlias 'androiddebugkey'
+                keyPassword 'android'
+              }
             }
             compileOptions {
               sourceCompatibility JavaVersion.VERSION_17
@@ -61,8 +70,8 @@ jobs:
             <uses-permission android:name="android.permission.INTERNET"/>
             <application android:label="دومينو" android:icon="@drawable/ic" android:supportsRtl="true"
                 android:theme="@android:style/Theme.Material.NoActionBar">
-              <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="portrait"
-                  android:configChanges="orientation|screenSize|keyboardHidden">
+              <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"
+                  android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode">
                 <intent-filter>
                   <action android:name="android.intent.action.MAIN"/>
                   <category android:name="android.intent.category.LAUNCHER"/>
@@ -74,17 +83,31 @@ jobs:
           cat > app/src/main/java/com/domino/app/MainActivity.java <<'EOF'
           package com.domino.app;
           import android.app.Activity;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
           import android.graphics.Color;
+          import android.net.Uri;
           import android.os.Bundle;
+          import android.view.WindowManager;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.ValueCallback;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
+          import java.io.File;
+          import java.io.FileOutputStream;
           public class MainActivity extends Activity {
+            static final String APK = "https://github.com/melsayed1003/domino/releases/latest/download/Domino.apk";
             WebView w;
+            SharedPreferences p;
+            int code;
             @Override protected void onCreate(Bundle b) {
               super.onCreate(b);
               getWindow().setStatusBarColor(Color.rgb(31, 18, 9));
               getWindow().setNavigationBarColor(Color.rgb(31, 18, 9));
+              getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+              p = getSharedPreferences("upd", MODE_PRIVATE);
+              try { code = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { code = 0; }
               w = new WebView(this);
               w.setBackgroundColor(Color.rgb(59, 36, 21));
               WebSettings s = w.getSettings();
@@ -92,10 +115,40 @@ jobs:
               s.setDomStorageEnabled(true);
               s.setAllowFileAccess(true);
               w.setWebViewClient(new WebViewClient());
+              w.addJavascriptInterface(new Droid(), "Droid");
               setContentView(w);
-              if (b != null) w.restoreState(b); else w.loadUrl("file:///android_asset/index.html");
+              start();
             }
-            @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); w.saveState(o); }
+            File page() { return new File(getFilesDir(), "index.html"); }
+            // Use the downloaded page if it belongs to this APK and did not fail to start last time; else the built-in one.
+            void start() {
+              boolean mine = page().exists() && p.getInt("apk", -1) == code && !p.getBoolean("trying", false);
+              if (!mine) page().delete();
+              p.edit().putBoolean("trying", mine).commit();
+              w.loadUrl(mine ? Uri.fromFile(page()).toString() : "file:///android_asset/index.html");
+            }
+            class Droid {
+              @JavascriptInterface public int apk() { return code; }
+              @JavascriptInterface public void ok() { p.edit().putBoolean("trying", false).commit(); }
+              @JavascriptInterface public void openApk() { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(APK))); }
+              @JavascriptInterface public boolean save(String html) {
+                try {
+                  File t = new File(getFilesDir(), "index.tmp");
+                  FileOutputStream o = new FileOutputStream(t);
+                  try { o.write(html.getBytes("UTF-8")); } finally { o.close(); }
+                  if (!t.renameTo(page())) return false;
+                } catch (Exception e) { return false; }
+                p.edit().putInt("apk", code).putBoolean("trying", false).commit();
+                runOnUiThread(new Runnable() { @Override public void run() { start(); } });
+                return true;
+              }
+            }
+            // back never kills a running game: the page handles it, otherwise the app just goes to the background
+            @Override public void onBackPressed() {
+              w.evaluateJavascript("!!(window.domBack&&window.domBack())", new ValueCallback<String>() {
+                @Override public void onReceiveValue(String v) { if (!"true".equals(v)) moveTaskToBack(true); }
+              });
+            }
           }
           EOF
           cat > app/src/main/res/drawable/ic.xml <<'EOF'
