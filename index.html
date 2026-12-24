@@ -35,7 +35,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:8px 14px;border
 <section id="gsel" hidden><div class="hw">
 <h1>دومينو</h1><p class="sub">تلعب إيه النهارده؟</p>
 <button class="gc" data-g="ar"><svg id="gA" viewBox="-4.300 -1.300 8.600 2.600" aria-hidden="true"></svg>عربي<small>طرفين، واللي يخلّص ياخد نقط الباقيين</small></button>
-<button class="gc" data-g="us"><svg id="gU" viewBox="-3 -3.200 6 6.400" aria-hidden="true"></svg>أمريكاني<small>أربع أطراف، وكل خمسة بنقطة</small></button>
+<button class="gc" data-g="us"><svg id="gU" viewBox="-3 -3.200 6 6.400" aria-hidden="true"></svg>أمريكاني<small>قفّل الأربع أطراف، وبعدها كل خمسة بنقطة</small></button>
 </div></section>
 
 <section id="home">
@@ -81,7 +81,9 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 <button class="btn alt" id="hLook">شكل الترابيزة والورق</button>
 <details><summary>قواعد اللعب</summary><ul id="rUs" hidden>
 <li>أول دبل ينزل بيتركّب عليه من الأربع جهات: يمين وشمال الأول، وبعدهم فوق وتحت.</li>
-<li>بعد كل حتة بنجمع الأطراف المفتوحة، والدبل بيتحسب بالوشين. لو المجموع بيقبل على ٥ تاخد نقطة عن كل خمسة: العشرين بـ٤.</li>
+<li>أول ما الدبل ينزل، لازم نقفّل أطرافه الأربعة الأول قبل ما نلعب في أي حتة تانية. ولو رقم الدبل خلص، اللعب يفتح عادي.</li>
+<li>النقط مش بتتحسب غير لما الأربع أطراف يتقفلوا. والحتة اللي بتقفل الطرف الرابع هي أول واحدة تتحسب.</li>
+<li>من ساعتها، بعد كل حتة بنجمع الأطراف المفتوحة، والدبل بيتحسب بالوشين. لو المجموع بيقبل على ٥ تاخد نقطة عن كل خمسة: العشرين بـ٤.</li>
 <li>آخر الإيد، كل واحد فاضل معاه ورق يتخصم منه نقطة عن كل خمسة: الـ١٨ تتخصم ٣. والنقط ممكن تنزل تحت الصفر.</li>
 <li>الدور بيتحسم بعد الخصم. لو اتنين وصلوا، الأعلى يكسب، ولو اتساووا نلعب إيد كمان.</li>
 <li>عدد اللاعيبة والسحب والقفلة والوقت زي العربي.</li>
@@ -384,8 +386,8 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=13,NEEDAPK=10;
-const NEWS=["لعبة جديدة: دومينو أمريكاني! اختار عربي أو أمريكاني أول ما تفتح","الأمريكاني: أربع أطراف، وكل خمسة في المجموع بنقطة","كل إعدادات العربي موجودة في الأمريكاني"];
+const APPV=14,NEEDAPK=10;
+const NEWS=["الأمريكاني اتظبط: النقط بتبدأ من أول ما الأربع أطراف يتقفلوا","لازم نقفّل الأربع أطراف الأول، وبعدها اللعب يفتح","مكتوب على الترابيزة اتقفل كام طرف من الأربعة"];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
 const T=[];for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)T.push([a,b]);
@@ -408,13 +410,14 @@ const OPTS=[
  ['auto','لو الوقت خلص',[['rand','يتلعب عشوائي'],['best','البوت يختارله']]],
  ['start','مين يبدأ بعد المكسب',[['agree','الشركا يتفقوا'],['winner','اللي خلّص ورقه']]],
  ['score','النقط',[['all','ورق التلاتة'],['opp','ورق الخصوم بس']]],
+ ['cross','قفل الأربع أطراف الأول',[[1,'إجباري'],[0,'العب في أي طرف']]],
  ['ded','الخصم آخر الإيد',[['all','كل اللي معاه ورق'],['opp','الخصوم بس']]],
  ['lvl','مستوى الروبوتات',[['easy','سهل'],['mid','متوسط'],['pro','محترف']]],
  ['spd','سرعة الروبوتات',[['slow','هادية'],['mid','عادية'],['fast','سريعة']]],
  ['sig','الإشارات للشريك',[[1,'مسموحة'],[0,'ممنوعة']]],
  ['chat','الشات',[[1,'مفتوح'],[0,'مقفول']]],
  ['hint','زرار الاقتراح',[[1,'شغال'],[0,'مقفول']]]];
-const DEF={game:'ar',ust:41,ded:'all',players:4,three:'draw',target:101,time:20,auto:'rand',start:'agree',score:'all',lvl:'pro',spd:'mid',sig:1,chat:1,hint:1};
+const DEF={game:'ar',ust:41,ded:'all',cross:1,players:4,three:'draw',target:101,time:20,auto:'rand',start:'agree',score:'all',lvl:'pro',spd:'mid',sig:1,chat:1,hint:1};
 const PICKT=20;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -511,6 +514,15 @@ function open(B=S){
     for(const[d,l]of[['U',B.up],['D',B.dn]]){const t=l[l.length-1];if(t)o[d]={v:t[2],p:p(t[0],t[2])};else if(k>0&&k<c.length-1)o[d]={v:c[k][1],p:0}}}
   return o;
 }
+/* how many of the spinner's four sides have a tile; points only count once all four do */
+const sides=B=>{if(B.sp<0)return 0;const k=B.chain.findIndex(t=>t[0]===B.sp);return(k>0)+(k<B.chain.length-1)+!!B.up.length+!!B.dn.length};
+/* ends a tile may go on. With cfg.cross the spinner's sides come first, unless no tile of its number is left */
+function usable(){
+  const o=open();if(!US()||!S.cfg.cross||S.sp<0||sides(S)===4)return o;
+  const v=T[S.sp][0];if(![...S.hands.flat(),...S.stock].some(i=>T[i].includes(v)))return o;
+  if(S.chain[0][0]!==S.sp)delete o.L;if(S.chain[S.chain.length-1][0]!==S.sp)delete o.R;if(S.up.length)delete o.U;if(S.dn.length)delete o.D;
+  return o;
+}
 const count=B=>Object.values(open(B)).reduce((a,x)=>a+x.p,0);
 function placed(B,id,d){                                                   // the board after a move
   const[a,b]=T[id],o=open(B)[d],n={chain:B.chain,up:B.up,dn:B.dn,sp:US()&&B.sp<0&&a===b?id:B.sp};
@@ -519,12 +531,12 @@ function placed(B,id,d){                                                   // th
   if(d==='R')n.chain=[...B.chain,t];else if(d==='L')n.chain=[[id,t[2],t[1]],...B.chain];else if(d==='U')n.up=[...B.up,t];else n.dn=[...B.dn,t];
   return n;
 }
-const ends=()=>{const l=Object.values(open()).map(x=>x.v);return l.length?l:null};
+const ends=()=>{const l=Object.values(usable()).map(x=>x.v);return l.length?l:null};
 const mask=e=>e.reduce((m,v)=>m|1<<v,0);
 function legal(s){
   const h=S.hands[s]||[],e=ends();
   if(!e)return(S.first?h.filter(i=>i===S.fid):h).map(id=>({id,side:'R'}));
-  const o=open(),out=[],same={L:o.L.v===o.R.v&&(!US()||S.chain.length===1),D:!S.up.length&&!S.dn.length};
+  const o=usable(),out=[],same={L:o.L&&o.R&&o.L.v===o.R.v&&(!US()||S.chain.length===1),D:!S.up.length&&!S.dn.length};
   for(const id of h)for(const d of['R','L','U','D'])if(o[d]&&!same[d]&&T[id].includes(o[d].v))out.push({id,side:d});
   return out;
 }
@@ -544,7 +556,7 @@ function play(s,id,side){
   S.hands[s]=S.hands[s].filter(i=>i!==id);
   Object.assign(S,placed(S,id,side));if(e&&side==='L')S.lc++;
   const lk=S.like[s];if(!e){lk[a]+=.5;lk[b]+=.5}else lk[open()[side].v]+=1;if(a===b)lk[a]+=.5;
-  let pts=0;if(US()){const n=count(S);if(n%5===0){pts=n/5;S.score[tm(s)]+=pts;S.hg[tm(s)]+=pts}}
+  let pts=0;if(US()&&sides(S)===4){const n=count(S);if(n%5===0){pts=n/5;S.score[tm(s)]+=pts;S.hg[tm(s)]+=pts}}
   S.first=false;S.ev={t:'p',s,id,pts,k:S.v};S.tt=Date.now();
   if(!S.hands[s].length)endHand(s);
   else{S.turn=(s+1)%np();if(blocked())endHand(-1)}
@@ -580,7 +592,7 @@ function choose(s,lvl='pro'){
   let best=null,bs=-1e9;
   for(const m of ms){
     const[a,b]=T[m.id],rest=S.hands[s].filter(i=>i!==m.id);
-    const B=placed(S,m.id,m.side),ne=Object.values(open(B)).map(x=>x.v),cn=US()?count(B):1;
+    const B=placed(S,m.id,m.side),ne=Object.values(open(B)).map(x=>x.v),cn=US()&&sides(B)===4?count(B):1;
     let sc=(a+b)*1.1+(a===b?5:0)+Math.random()*(lvl==='mid'?12:.8);
     if(cn%5===0)sc+=cn/5*9;
     if(!rest.length)sc+=US()?25:999;
@@ -797,7 +809,7 @@ function sendVote(w){if(role==='guest'){S.vote[me]=w;renderPick();if(nr)nr.prese
 /* settings sheet: 'bots' starts a local game, 'room' edits the table */
 let optMode='',optC=null;
 function openOpts(mode){optMode=mode;optC={...(mode==='room'?S.cfg:cfg)};$('optOk').textContent=mode==='bots'?'ابدأ اللعب':'احفظ';drawOpts();$('opts').hidden=false}
-const optVis=k=>({three:optC.players===3,target:optC.game==='ar',ust:optC.game==='us',score:optC.game==='ar'&&optC.players===4,ded:optC.game==='us'&&optC.players===4,start:optC.players===4,sig:optC.players===4})[k]!==false;
+const optVis=k=>({three:optC.players===3,target:optC.game==='ar',ust:optC.game==='us',cross:optC.game==='us',score:optC.game==='ar'&&optC.players===4,ded:optC.game==='us'&&optC.players===4,start:optC.players===4,sig:optC.players===4})[k]!==false;
 const gName=c=>c.game==='us'?'أمريكاني':'عربي';
 function setGame(g){cfg.game=g;store.set('dom-cfg',JSON.stringify(cfg));$('gName').textContent=gName(cfg)+' · غيّر اللعبة';$('rAr').hidden=g==='us';$('rUs').hidden=g!=='us'}
 function drawOpts(){$('optRows').innerHTML=OPTS.map(([k,l,o],i)=>!optVis(k)?'':`<div class="opt" role="group" aria-label="${l}"><b>${l}</b><div>${o.map(([v,t],j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="${optC[k]===v}">${t}</button>`).join('')}</div></div>`).join('')}
@@ -824,7 +836,7 @@ function drawBoard(anim){
   if(showT)for(const{side:k}of tg){const[x,y]=E[k];x0=Math.min(x0,x-.8);x1=Math.max(x1,x+.8);y0=Math.min(y0,y-.8);y1=Math.max(y1,y+.8)}
   svg.setAttribute('viewBox',`${x0} ${y0} ${x1-x0} ${y1-y0}`);
   const FP=S.ev?place(S.ev.s):0,lp=S.ev&&S.ev.t==='p'?S.ev.id:-1,e=open();
-  $('cnt').hidden=!US()||S.phase!=='play'||!c.length;$('cnt').textContent='المجموع '+count(S);
+  $('cnt').hidden=!US()||S.phase!=='play'||!c.length;$('cnt').textContent=sides(S)===4?'المجموع '+count(S):'النقط لسه · اتقفل '+sides(S)+' من 4';
   let h=L.length?L.map(t=>tile(t.a,t.b,t.x,t.y,t.hz,t.id===lp?('lp'+(anim?' new':'')):'')).join('').replace('class="lp new"',`class="lp new" style="--fx:${[0,6,0,-6][FP]}px;--fy:${[7,0,-7,0][FP]}px"`)
     :S.phase==='pick'?'':`<text x="0" y=".25" text-anchor="middle" font-size=".6" fill="#f7f1e3" stroke="rgba(20,12,6,.7)" stroke-width=".09" paint-order="stroke" font-family="Cairo" font-weight="700">${S.first?'اللي معاه '+opName()+' يبدأ':'اللي كسب يبدأ بأي حتة'}</text>`;
   if(showT)h+=tg.map(m=>{const[x,y]=E[m.side],v=e[m.side].v;return`<g class="tg" data-side="${m.side}"><circle cx="${x}" cy="${y}" r=".62"/><text x="${x}" y="${y+.2}" text-anchor="middle" font-size=".5" font-weight="800" fill="#2a1806" font-family="Cairo" pointer-events="none">${N[v]}</text></g>`}).join('');
@@ -1047,7 +1059,7 @@ function leave(){
 }
 
 /* ---------- P2P (outside claude.ai, e.g. the Android app) ---------- */
-const P2P=!(window.claude&&window.claude.use),PFX='dmn10-',LOBBY='dmn10-lobby-eg',BEAT=2000,DEAD=8000;
+const P2P=!(window.claude&&window.claude.use),PFX='dmn11-',LOBBY='dmn11-lobby-eg',BEAT=2000,DEAD=8000;
 let lobbyPeer=null;
 function peerLib(){return new Promise((res,rej)=>{if(window.Peer)return res(window.Peer);const s=document.createElement('script');s.src=window.Droid?'file:///android_asset/peerjs.min.js':'peerjs.min.js';s.onload=()=>window.Peer?res(window.Peer):rej();s.onerror=()=>rej();document.head.appendChild(s)})}
 let pubN=4;const lobbyId=()=>LOBBY+(pubN===4?'':'-'+pubN)+(cfg.game==='us'?'-us':'');
