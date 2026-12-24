@@ -102,7 +102,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 </style>
 <div class="sw">
 <svg id="spin" viewBox="0 0 10 6" aria-hidden="true"></svg>
-<h2>بندوّر على لاعيبة…</h2>
+<h2 id="sHd">بندوّر على لاعيبة…</h2>
 <p class="note" id="sTxt" style="font-size:16px">أول ما نلاقي حد هندخلك ترابيزة.</p>
 <button class="btn alt" id="sCancel">إلغاء</button>
 </div>
@@ -241,6 +241,9 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 .looks button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--gold)}
 .looks i{display:block;width:100%;height:46px;border-radius:9px;background:var(--tbl);box-shadow:inset 0 0 0 3px var(--r1),inset 0 0 0 5px var(--r2)}
 .looks svg{width:64px;height:32px}
+.nl{margin:0;padding:0;list-style:none;display:grid;gap:8px;text-align:start}.nl li{background:rgba(0,0,0,.25);border-radius:12px;padding:8px 14px;font-weight:700;font-size:15px}
+.done{justify-self:center;width:72px;height:72px;border-radius:50%;background:var(--us);color:#062521;font-size:44px;line-height:72px;font-weight:800;animation:pop .5s}
+.upb{height:10px;border-radius:9px;background:rgba(247,241,227,.15);overflow:hidden}.upb i{display:block;height:100%;background:var(--gold);transform-origin:right;animation:fill 1.4s ease-out both}@keyframes fill{from{transform:scaleX(0)}}
 .lh{margin:4px 0 0;font-weight:800;text-align:start}
 #bChat{position:relative}.bdg{position:absolute;top:-3px;inset-inline-end:-3px;min-width:20px;height:20px;border-radius:10px;background:var(--them);color:#1b0a04;font-size:12px;line-height:20px;font-weight:800;padding:0 5px}
 .lck{opacity:.45}
@@ -327,9 +330,27 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 <form class="row" id="chF"><input id="chI" maxlength="120" placeholder="اكتب للترابيزة…" autocomplete="off" enterkeyhint="send" aria-label="رسالة"><button class="btn">ابعت</button></form>
 </div></div>
 
+<div class="ov" id="mch" hidden><div class="card" role="dialog" aria-label="عدد اللاعيبة">
+<h2 style="font-size:32px">تلعب كام لاعب؟</h2>
+<button class="btn us big" data-n="2">اتنين<small>واحد لواحد، ٧ ورقات وسحب</small></button>
+<button class="btn us big" data-n="3">تلاتة<small>كل واحد لنفسه، ٧ ورقات وسحب</small></button>
+<button class="btn us big" data-n="4">أربعة<small>كل اتنين قصاد بعض شركا</small></button>
+<button class="btn alt" id="mchNo">رجوع</button>
+</div></div>
+
+<div class="ov" id="news" hidden><div class="card" role="dialog" aria-label="الجديد">
+<div class="done" aria-hidden="true">✓</div>
+<h2 style="font-size:32px">اللعبة اتحدّثت!</h2>
+<p id="newsV" class="note" style="font-size:16px"></p>
+<ul class="nl" id="newsL"></ul>
+<button class="btn" id="newsOk">يلا نلعب</button>
+</div></div>
+
 <div class="ov" id="upd" hidden><div class="card" role="dialog" aria-label="تحديث">
 <h2 style="font-size:32px">فيه تحديث جديد</h2>
 <p id="updTxt" style="margin:0;font-weight:700"></p>
+<ul class="nl" id="updL"></ul>
+<div class="upb" id="updB" hidden><i></i></div>
 <button class="btn" id="updGo">حدّث دلوقتي</button><button class="btn alt" id="updNo">بعدين</button>
 </div></div>
 
@@ -345,7 +366,8 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=11,NEEDAPK=10;
+const APPV=12,NEEDAPK=10;
+const NEWS=["العب أونلاين مع ٢ أو ٣ أو ٤: اختار العدد وإحنا ندوّر لك","القفلة بقت صح: لو مفيش ورقة تركب خلاص، محدش يسحب والأخف يكسب","بعد كل تحديث هتشوف هنا إيه الجديد"];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
 const T=[];for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)T.push([a,b]);
@@ -452,7 +474,8 @@ function legal(s){
   for(const id of h){const[a,b]=T[id];if(a===R||b===R)out.push({id,side:'R'});if(L!==R&&(a===L||b===L))out.push({id,side:'L'})}
   return out;
 }
-const blocked=()=>!S.stock.length&&all().every(s=>!legal(s).length);
+// locked = no tile left in any hand or in the pile fits either end, so nobody draws for nothing
+const blocked=()=>{const e=ends();return!!e&&all().every(s=>!legal(s).length)&&!S.stock.some(i=>e.includes(T[i][0])||e.includes(T[i][1]))};
 const mustDraw=s=>S.phase==='play'&&S.turn===s&&S.stock.length>0&&!legal(s).length;
 function draw(s){
   if(!mustDraw(s))return;
@@ -551,8 +574,8 @@ function publish(){if(role==='host'&&nr){S.now=Date.now();nr.presence({role:'hos
 function advertise(){
   if(P2P){if(lobbyPeer&&!(role==='host'&&S&&S.pub&&S.phase==='lobby'&&S.seats.some(x=>x.k==='b')))dropLobby();return}
   if(!room)return;
-  if(role==='host'&&S&&S.pub)room.presence({q:null,tbl:{c:code,f:S.phase==='lobby'?S.seats.filter(x=>x.k==='b').length:0,ph:S.phase==='lobby'?'l':'p'}}).catch(()=>{});
-  else room.presence({tbl:null,q:mm?mm.t:null,nm:myName()}).catch(()=>{});
+  if(role==='host'&&S&&S.pub)room.presence({q:null,tbl:{c:code,n:np(),f:S.phase==='lobby'?S.seats.filter(x=>x.k==='b').length:0,ph:S.phase==='lobby'?'l':'p'}}).catch(()=>{});
+  else room.presence({tbl:null,q:mm?mm.t:null,qn:pubN,nm:myName()}).catch(()=>{});
 }
 
 /* ---------- sound ---------- */
@@ -754,7 +777,7 @@ function renderModal(){
   const four=np()===4,wn=r.wt>=0?S.seats[four?0:r.wt].n:'';
   $('mH').textContent=r.wt<0?'اتقفلت، تعادل':S.phase==='over'?(four?(won?'إحنا كسبنا الدور!':'هم كسبوا الدور'):won?'كسبت الدور!':wn+' كسب الدور'):four?(won?'إحنا كسبنا الإيد':'هم كسبوا الإيد'):won?'كسبت الإيد':wn+' كسب الإيد';
   $('mPts').textContent=r.wt>=0?'+'+r.pts:'0';$('mPts').style.setProperty('--c',r.wt<0?'var(--mute)':won?'var(--us)':'var(--them)');
-  $('mP').textContent=r.blk?(r.w>=0?`اللعب اتقفل — ${S.seats[r.w].n} أخف واحد (${r.ps[r.w]})`:'اللعب اتقفل — تعادل في أخف إيد'):S.seats[r.w].n+' خلّص ورقه';
+  $('mP').textContent=r.blk?(r.w>=0?`قفلة! مفيش ورقة تركب — ${S.seats[r.w].n} أخف واحد (${r.ps[r.w]})`:'اللعب اتقفل — تعادل في أخف إيد'):S.seats[r.w].n+' خلّص ورقه';
   $('mS').textContent=(four?`إحنا ${S.score[us]} · هم ${S.score[1-us]}`:all().map(i=>S.seats[i].n+' '+S.score[i]).join(' · '))+` · الدور لحد ${S.target}`;
   $('mHands').innerHTML=all().map(s=>`<div class="mh"><span style="color:${colr(s)}">${esc(S.seats[s].n)} · ${r.ps?r.ps[s]:sum(S.hands[s])}</span><span class="mini">${S.hands[s].map(id=>`<svg viewBox="0 0 2 1">${tile(T[id][0],T[id][1],0,0,true)}</svg>`).join('')||'خلّص'}</span></div>`).join('');
   const host=role!=='guest';
@@ -772,7 +795,7 @@ function renderLobby(){
   $('lStart').hidden=role!=='host';$('lWait').hidden=role==='host'||!!S.autoAt;
   $('lOpt').hidden=role!=='host'||S.pub;
   $('lChips').innerHTML=[np()+' لاعيبة',...(np()===3?[S.cfg.three==='no00'?'٩ ورقات من غير سحب':'٧ ورقات وسحب']:np()===2?['سحب']:[]),'لحد '+S.target,S.cfg.time?optTxt('time',S.cfg.time)+' للعبة':'وقت مفتوح',...(four?[S.cfg.start==='agree'?'الشركا يتفقوا مين يبدأ':'الكسبان يبدأ']:[]),'روبوت '+optTxt('lvl',S.cfg.lvl)].map(x=>`<span>${x}</span>`).join('');
-  $('lHelp').textContent=role==='host'&&!S.pub?(four?'اللي قصاد بعض فريق واحد. عشان تغيّر الفرق':'كل واحد بيلعب لنفسه. عشان تغيّر الأماكن')+': دوس على لاعب وبعدين على المكان اللي عايزه، وهيتبدلوا. '+(P2P?'قول لأصحابك الكود يكتبوه في اللعبة.':'ابعت اللينك لأصحابك.'):S.pub?'دخلت ترابيزة أونلاين. اللي قاعد قصادك هو شريكك.':role==='host'?(P2P?'قول لأصحابك الكود ده يكتبوه في اللعبة.':'دوس «كوبي لينك» وابعته لأصحابك، أو قولهم الكود.')+' كل واحد بيقعد أوتوماتيك، والكراسي الفاضية هيلعبها روبوت.':'دوس على أي كرسي فاضي لو عايز تغيّر مكانك.'+(four?' اللي قصادك هو شريكك.':'');
+  $('lHelp').textContent=role==='host'&&!S.pub?(four?'اللي قصاد بعض فريق واحد. عشان تغيّر الفرق':'كل واحد بيلعب لنفسه. عشان تغيّر الأماكن')+': دوس على لاعب وبعدين على المكان اللي عايزه، وهيتبدلوا. '+(P2P?'قول لأصحابك الكود يكتبوه في اللعبة.':'ابعت اللينك لأصحابك.'):S.pub?'دخلت ترابيزة أونلاين. '+(four?'اللي قاعد قصادك هو شريكك.':'كل واحد بيلعب لنفسه.'):role==='host'?(P2P?'قول لأصحابك الكود ده يكتبوه في اللعبة.':'دوس «كوبي لينك» وابعته لأصحابك، أو قولهم الكود.')+' كل واحد بيقعد أوتوماتيك، والكراسي الفاضية هيلعبها روبوت.':'دوس على أي كرسي فاضي لو عايز تغيّر مكانك.'+(four?' اللي قصادك هو شريكك.':'');
   lobbyTick();
   if(role==='guest')$('lCount').textContent=$('lCount').textContent||(humans+' من '+np()+' لاعيبة');
 }
@@ -813,7 +836,7 @@ async function hostTable(pub,c){
   if(!room&&!P2P)return;code=c||rc();
   let api;try{api=P2P?await p2pHost(slotId(code,0)):await room.join('dom-'+code)}catch(e){dropLobby();toast(P2P?'مش عارفين نوصل للسيرفر، اتأكد من النت':'معرفتش أفتح ترابيزة، جرّب تاني');show('home');return}
   mm=null;role='host';me=0;spect=false;
-  S=null;S=fresh(newSeats(pub?4:cfg.players),pub?{...DEF}:{...cfg},pub);S.owner=CID;resetChat();
+  S=null;S=fresh(newSeats(pub?pubN:cfg.players),pub?{...DEF,players:pubN}:{...cfg},pub);S.owner=CID;resetChat();
   attach(api);bump();
 }
 /* turn my copy of the state into the live one */
@@ -954,6 +977,7 @@ function leave(){
 const P2P=!(window.claude&&window.claude.use),PFX='dmn9-',LOBBY='dmn9-lobby-eg',BEAT=2000,DEAD=8000;
 let lobbyPeer=null;
 function peerLib(){return new Promise((res,rej)=>{if(window.Peer)return res(window.Peer);const s=document.createElement('script');s.src=window.Droid?'file:///android_asset/peerjs.min.js':'peerjs.min.js';s.onload=()=>window.Peer?res(window.Peer):rej();s.onerror=()=>rej();document.head.appendChild(s)})}
+let pubN=4;const lobbyId=()=>LOBBY+(pubN===4?'':'-'+pubN);
 const popts=()=>window.PEER_OPTS||{};
 const setP=(o,p)=>{for(const k in p){if(p[k]===null)delete o[k];else o[k]=JSON.parse(JSON.stringify(p[k]))}};
 const tx=(c,m)=>{try{c.open&&c.send(JSON.stringify(m))}catch(e){}};
@@ -1012,11 +1036,11 @@ function p2pJoin(tbl,above=-1){return peerLib().then(Peer=>new Promise((res,rej)
 }))}
 function askLobby(){return peerLib().then(Peer=>new Promise(res=>{
   const pr=new Peer(popts());let done=false;const end=v=>{if(done)return;done=true;try{pr.destroy()}catch(e){}res(v)};
-  pr.on('open',()=>{const c=pr.connect(LOBBY);c.on('data',d=>{try{const m=JSON.parse(d);end(typeof m.code==='string'?m.code:null)}catch(e){end(null)}})});
+  pr.on('open',()=>{const c=pr.connect(lobbyId());c.on('data',d=>{try{const m=JSON.parse(d);end(typeof m.code==='string'?m.code:null)}catch(e){end(null)}})});
   pr.on('error',()=>end(null));setTimeout(()=>end(null),6000);
 })).catch(()=>null)}
 function claimLobby(){return peerLib().then(Peer=>new Promise(res=>{
-  const lp=new Peer(LOBBY,popts());let done=false;
+  const lp=new Peer(lobbyId(),popts());let done=false;
   lp.on('open',()=>{done=true;res(lp)});
   lp.on('error',()=>{if(!done){done=true;try{lp.destroy()}catch(e){}res(null)}});
   lp.on('connection',c=>c.on('open',()=>{try{c.send(JSON.stringify({code}));setTimeout(()=>c.close(),1500)}catch(e){}}));
@@ -1038,7 +1062,8 @@ async function p2pMatch(){
 }
 
 /* ---------- matchmaking ---------- */
-function startMatch(){
+function startMatch(n){
+  pubN=n;$('mch').hidden=true;$('sHd').textContent=n===2?'بندوّر لك على خصم…':'بندوّر على '+(n===3?'لاعيبين':'لاعيبة')+'…';
   store.set('dom-name',$('nm').value);
   if(P2P){show('search');p2pMatch();return}
   if(!room)return;
@@ -1047,12 +1072,12 @@ function startMatch(){
 function mmStep(){
   if(!mm||role!=='none'||!room)return;
   const others=lobbyPeers.filter(p=>!p.sameTab&&p.kind==='viewer'&&p.presence);
-  const open=others.filter(p=>p.presence.tbl&&p.presence.tbl.ph==='l'&&p.presence.tbl.f>0&&typeof p.presence.tbl.c==='string').sort((a,b)=>a.presence.tbl.f-b.presence.tbl.f);
+  const open=others.filter(p=>p.presence.tbl&&p.presence.tbl.ph==='l'&&p.presence.tbl.f>0&&(p.presence.tbl.n||4)===pubN&&typeof p.presence.tbl.c==='string').sort((a,b)=>a.presence.tbl.f-b.presence.tbl.f);
   if(open.length){const c=open[0].presence.tbl.c;mm=null;joinTable(c);return}
-  const q=[{t:mm.t,peer:myPeer||'',me:true},...others.filter(p=>typeof p.presence.q==='number').map(p=>({t:p.presence.q,peer:p.peer}))].sort((a,b)=>a.t-b.t||(a.peer<b.peer?-1:1));
+  const q=[{t:mm.t,peer:myPeer||'',me:true},...others.filter(p=>typeof p.presence.q==='number'&&(p.presence.qn||4)===pubN).map(p=>({t:p.presence.q,peer:p.peer}))].sort((a,b)=>a.t-b.t||(a.peer<b.peer?-1:1));
   const waiting=q.length;
   $('sTxt').textContent=waiting>1?`في ${waiting} في الانتظار — بنجهّز الترابيزة…`:'أول ما نلاقي حد هندخلك ترابيزة. لو محدش جه هتلعب مع روبوتات.';
-  if(q[0].me&&(waiting>=4||Date.now()-mm.t>QWAIT||(waiting>1&&Date.now()-mm.t>3000)))hostTable(true);
+  if(q[0].me&&(waiting>=pubN||Date.now()-mm.t>QWAIT||(waiting>1&&Date.now()-mm.t>3000)))hostTable(true);
 }
 function onLobby(ch){
   lobbyPeers=ch.peers;
@@ -1066,6 +1091,9 @@ function onLobby(ch){
 const SRC='https://raw.githubusercontent.com/melsayed1003/domino/main/index.html';
 let updHtml='',updAt=0,updLater=0;
 const verOf=(h,k)=>+((h.match(new RegExp('\\b'+k+'=(\\d+)'))||[])[1]||0);
+const bullets=(id,l)=>{$(id).innerHTML=(Array.isArray(l)?l:[]).map(x=>`<li>${esc(x)}</li>`).join('')};
+/* first start after an update: say so, and list what changed */
+function showNews(){const old=store.get('dom-ver');store.set('dom-ver',APPV);if(old===String(APPV)||(!old&&!store.get('dom-name')))return;$('newsV').textContent='إنت دلوقتي على إصدار '+APPV;bullets('newsL',NEWS);$('news').hidden=false}
 async function checkUpdate(asked){
   if(!window.Droid)return;
   if(asked||Date.now()-updAt>6e5||!updAt){
@@ -1081,9 +1109,14 @@ async function checkUpdate(asked){
   if($('home').hidden||(!asked&&updLater===verOf(updHtml,'APPV')))return; // never interrupt a game
   const apk=verOf(updHtml,'NEEDAPK')>window.Droid.apk();
   $('updTxt').textContent=apk?'الإصدار ده محتاج تنزّل ملف التطبيق الجديد وتوافق على تثبيته.':'هيتحدّث في ثواني من جوه اللعبة، من غير تثبيت.';
+  let nw=[];try{nw=JSON.parse((updHtml.match(/const NEWS=(\[.*?\]);/)||[])[1]||'[]')}catch(e){}
+  bullets('updL',nw);$('verTxt').textContent='فيه تحديث جديد، دوس هنا';$('verTxt').style.color='var(--gold)';
   $('updGo').textContent=apk?'نزّل الإصدار الجديد':'حدّث دلوقتي';$('updGo').dataset.apk=apk?1:'';$('upd').hidden=false;
 }
-$('updGo').onclick=()=>{if($('updGo').dataset.apk){window.Droid.openApk();return}$('updGo').textContent='بيتحدّث…';if(!window.Droid.save(updHtml)){$('upd').hidden=true;toast('التحديث ما اتحفظش، جرّب تاني')}};
+$('updGo').onclick=()=>{if($('updGo').dataset.apk){window.Droid.openApk();return}if(!$('updB').hidden)return;
+  $('updGo').textContent='بيتحدّث…';$('updB').hidden=false;$('updNo').hidden=true;
+  setTimeout(()=>{if(!window.Droid.save(updHtml)){$('upd').hidden=$('updB').hidden=true;$('updNo').hidden=false;toast('التحديث ما اتحفظش، جرّب تاني')}},1500)};
+$('newsOk').onclick=()=>{$('news').hidden=true};
 $('updNo').onclick=()=>{updLater=verOf(updHtml,'APPV');$('upd').hidden=true};
 $('verTxt').onclick=()=>checkUpdate(true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
@@ -1122,8 +1155,9 @@ $('bDraw').onclick=$('pile').onclick=doDraw;
 $('pickBox').onclick=e=>{const b=e.target.closest('[data-w]');if(b&&!b.disabled)sendVote(+b.dataset.w)};
 $('quitNo').onclick=()=>{$('quit').hidden=true};$('quitYes').onclick=()=>{$('quit').hidden=true;leave()};
 /* Android back button: true = handled here */
-window.domBack=()=>{for(const i of['upd','chat','looks','opts','quit','sheet'])if(!$(i).hidden){$(i).hidden=true;return true}if(!$('game').hidden){askQuit();return true}if(!$('lobby').hidden){leave();return true}if(!$('search').hidden){$('sCancel').click();return true}return false};
-$('bMatch').onclick=startMatch;
+window.domBack=()=>{for(const i of['news','upd','mch','chat','looks','opts','quit','sheet'])if(!$(i).hidden){$(i).hidden=true;return true}if(!$('game').hidden){askQuit();return true}if(!$('lobby').hidden){leave();return true}if(!$('search').hidden){$('sCancel').click();return true}return false};
+$('bMatch').onclick=()=>{$('mch').hidden=false};$('mchNo').onclick=()=>{$('mch').hidden=true};
+$('mch').onclick=e=>{const b=e.target.closest('[data-n]');if(b)startMatch(+b.dataset.n)};
 $('sCancel').onclick=()=>{mm=null;dropLobby();advertise();show('home')};
 $('bHost').onclick=()=>hostTable(false);
 $('bJoin').onclick=()=>joinTable($('code').value);
@@ -1179,7 +1213,7 @@ if(window.claude&&window.claude.use){
 
 const start=d=>{if(d&&d.S&&d.S.cfg){S=d.S;role='local';me=0;spect=false;render();schedule()}};
 homeResume();
-if(window.Droid){$('verTxt').hidden=false;$('verTxt').textContent='إصدار '+APPV+' · دوّر على تحديث';window.Droid.ok();checkUpdate()}
+if(window.Droid){$('verTxt').hidden=false;$('verTxt').textContent='إصدار '+APPV+' · دوّر على تحديث';window.Droid.ok();showNews();checkUpdate()}
 window.claude?.hot?.snapshot(()=>role==='local'&&S?{S}:{});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
