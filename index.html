@@ -91,10 +91,12 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 <li>أربعة: كل واحد ٧ حتت ومفيش سحب، وكل اتنين قصاد بعض شركا.</li>
 <li>تلاتة: كل واحد لنفسه. يا إما ٧ لكل واحد و٧ للسحب، يا إما بنشيل بياض-بياض وكل واحد ياخد ٩ من غير سحب.</li>
 <li>اتنين: ٧ لكل واحد و١٤ للسحب.</li>
-<li>في السحب: لو مفيش معاك حتة تركب بتسحب لحد ما تجيلك واحدة. لو السحب خلص بتقول باص.</li>
+<li>في السحب: لو مفيش معاك حتة تركب بتسحب لحد ما تجيلك واحدة. لو السحب خلص بتقول «جلا».</li>
 <li>إنت وشريكك قاعدين قصاد بعض، والدور ماشي من عندك لليمين.</li>
 <li>أول إيد يبدأها اللي معاه ستة-ستة، ولو في السحب يبدأ أكبر دبل. وبعد كده أي واحد من الفريق الكسبان يبدأ: تعرض على شريكك أو يعرض عليك وتتفقوا.</li>
-<li>لو مفيش معاك حتة تركب، بتقول «باص» أوتوماتيك.</li>
+<li>لو مفيش معاك حتة تركب، بتدوس «جلا» والدور يعدّي للي بعدك.</li>
+<li>لو اللعب قفل وطلع تعادل، الدش (ستة-ستة) يبدأ الإيد اللي بعدها.</li>
+<li>لما يفضل معاك ورقة واحدة، دوس «كارت» عشان الكل يعرف.</li>
 <li>اللي يخلّص الأول، فريقه ياخد مجموع نقط ورق التلاتة التانيين، حتى ورق زميله.</li>
 <li>لو اللعب اتقفل، أخف واحد في الأربعة هو اللي بيكسب، وفريقه ياخد نقط ورق التلاتة التانيين.</li>
 <li>وقت اللعب من الإعدادات: ١٠ أو ٢٠ أو ٣٠ ثانية أو مفتوح. لو الوقت خلص بيتلعبلك أوتوماتيك.</li>
@@ -215,6 +217,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 @keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .bub{font-size:12px;background:var(--ivory);color:#1b130c;border-radius:12px;padding:3px 8px;font-weight:800;animation:pop .35s;line-height:1.3;max-width:130px}
 .ps{font-size:12px;background:var(--them);color:#1b0a04;border-radius:8px;padding:0 8px;font-weight:800;animation:pop .35s}
+.crd{display:inline-block;background:var(--gold);color:#2a1806;border-radius:8px;padding:0 8px;margin-inline-start:4px;font-weight:800;font-size:12px;line-height:20px;text-shadow:none;animation:pop .35s}#bCard{min-height:44px;padding:4px 14px;font-size:16px;flex:none}#bDraw.gl{background:var(--them);color:#1b0a04;box-shadow:0 4px 0 #a83c22;font-size:22px}
 .ps.dr{background:var(--gold)}
 #pl2 .bub,#pl2 .ps{position:absolute;inset-inline-start:calc(100% + 6px);width:max-content}
 @keyframes pop{from{transform:scale(.5);opacity:0}}
@@ -230,7 +233,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 #pickBox .btn{font-size:16px;padding:8px 10px}
 #netBox{top:38%;background:#2d1a0c;border-radius:18px;padding:12px 16px;text-align:center;font-weight:800;box-shadow:0 0 0 2px var(--them),0 14px 34px rgba(0,0,0,.6);z-index:5}
 #netBox small{display:block;font-weight:600;color:var(--mute)}
-.dock{position:relative;z-index:4;background:linear-gradient(var(--dk1),var(--dk2));border-radius:22px 22px 0 0;padding:8px 8px max(10px,env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.dock{position:relative;z-index:4;background:linear-gradient(var(--dk1),var(--dk2));border-radius:22px 22px 0 0;padding:8px 8px calc(clamp(22px,6.500vh,64px) + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
 .mebar{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 2px 6px}
 .mebar .av{width:40px;height:40px;font-size:16px;flex:none}
 #msg{flex:1;font-weight:800;font-size:15px;line-height:1.3}
@@ -307,7 +310,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 </div>
 <div class="dock">
 <div id="revBox" hidden></div>
-<div class="mebar" id="mebar"><div class="av" id="myAv" style="--c:var(--us)">؟</div><div id="msg"></div><div id="cd" hidden></div>
+<div class="mebar" id="mebar"><div class="av" id="myAv" style="--c:var(--us)">؟</div><span class="crd" id="myCrd" hidden>كارت</span><div id="msg"></div><button class="btn" id="bCard" hidden>كارت!</button><div id="cd" hidden></div>
 <button class="ib" id="bHint" aria-label="اقتراح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg></button>
 <button class="ib" id="bSig" aria-label="كلّم شريكك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
 </div>
@@ -398,8 +401,8 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=15,NEEDAPK=10;
-const NEWS=["الدبل بينزل دايمًا بالعرض في نص الحتة اللي جنبه","آخر كل إيد: تشوف الورقة اللي كسبت وورق الكل مكشوف قبل ما النقط تتحسب","زرار إيقاف مؤقت وإنت بتلعب مع الروبوتات"];
+const APPV=16,NEEDAPK=10;
+const NEWS=["«جلا» بدل باص: لو مفيش معاك لعب، تدوس جلا والدور يعدّي","زرار «كارت» لما يفضل معاك ورقة واحدة","البوتات بقت أذكى: بتستنتج ورق اللي معاها من لعبهم، من غير ما تشوفه","قفلة وتعادل؟ الدش يبدأ اللي بعدها","ورقك اترفع لفوق عشان يبقى مريح لصوابعك"];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
 const T=[];for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)T.push([a,b]);
@@ -494,13 +497,15 @@ function layout(c,o,M,X){
    After each tile the open ends are counted: every five is a point. Tiles left in hand cost a point per five. */
 const US=()=>S.cfg.game==='us',tgt=c=>c.game==='us'?c.ust:c.target;
 const laid=()=>S.chain.length+S.up.length+S.dn.length;
-function fresh(seats,c,pub){return{v:0,gen:0,cfg:c,stock:[],fid:-1,vote:[null,null,null,null],lead:-1,seats,hands:[[],[],[],[]],chain:[],lc:0,turn:0,tt:0,score:seats.length===4?[0,0]:seats.map(()=>0),up:[],dn:[],sp:-1,hg:[],target:tgt(c),phase:'lobby',hn:0,last:-1,first:false,miss:[0,0,0,0],like:[0,1,2,3].map(()=>[0,0,0,0,0,0,0]),sig:[null,null,null,null],ev:null,res:null,pub:!!pub,autoAt:pub?Date.now()+WAIT:0}}
+function fresh(seats,c,pub){return{v:0,gen:0,cfg:c,stock:[],fid:-1,vote:[null,null,null,null],lead:-1,seats,hands:[[],[],[],[]],chain:[],lc:0,turn:0,tt:0,score:seats.length===4?[0,0]:seats.map(()=>0),card:[0,0,0,0],up:[],dn:[],sp:-1,hg:[],target:tgt(c),phase:'lobby',hn:0,last:-1,first:false,miss:[0,0,0,0],like:[0,1,2,3].map(()=>[0,0,0,0,0,0,0]),sig:[null,null,null,null],ev:null,res:null,pub:!!pub,autoAt:pub?Date.now()+WAIT:0}}
+/* fair shuffle: every order equally likely, from the phone's secure random source, with nothing carried over */
+const rnd=n=>{const a=new Uint32Array(1),top=2**32-2**32%n;do crypto.getRandomValues(a);while(a[0]>=top);return a[0]%n};
 function deal(){
   const agree=np()===4&&S.last>=0&&S.res&&S.res.w>=0&&S.cfg.start==='agree';
   const n=np(),no00=n===3&&S.cfg.three==='no00',each=no00?9:7;
-  const d=[...T.keys()].filter(i=>!no00||i!==0);for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}
+  const d=[...T.keys()].filter(i=>!no00||i!==0);for(let i=d.length-1;i>0;i--){const j=rnd(i+1);[d[i],d[j]]=[d[j],d[i]]}
   S.hands=all().map(s=>d.slice(s*each,s*each+each).sort((x,y)=>x-y));S.stock=d.slice(n*each);
-  S.chain=[];S.up=[];S.dn=[];S.sp=-1;S.hg=S.score.map(()=>0);S.lc=0;S.miss=[0,0,0,0];S.res=null;S.ev=null;S.hn++;S.sig=[null,null,null,null];S.autoAt=0;S.like=[0,1,2,3].map(()=>[0,0,0,0,0,0,0]);
+  S.card=[0,0,0,0];S.chain=[];S.up=[];S.dn=[];S.sp=-1;S.hg=S.score.map(()=>0);S.lc=0;S.miss=[0,0,0,0];S.res=null;S.ev=null;S.hn++;S.sig=[null,null,null,null];S.autoAt=0;S.like=[0,1,2,3].map(()=>[0,0,0,0,0,0,0]);
   if(S.last<0){// opener: the highest double anyone holds (6-6 when all tiles are dealt), else the heaviest tile
     const w=i=>T[i][0]+T[i][1]+(T[i][0]===T[i][1]?100:0);S.fid=S.hands.flat().sort((x,y)=>w(y)-w(x))[0];
     S.turn=S.hands.findIndex(h=>h.includes(S.fid));S.first=true}else{S.turn=S.last;S.first=false}
@@ -514,6 +519,7 @@ function vote(s,w){
   S.vote[s]=w;if(S.vote[(s+2)%4]===w)begin(w);else bump();
 }
 function begin(w){S.turn=w;S.phase='play';S.lead=-1;S.tt=Date.now();S.ev={t:'b',s:w,k:S.v};bump()}
+const STRONG=9.5;                                                          // a hand worth opening with; judged from one's own tiles only
 const power=s=>Math.max(...S.hands[s].map(i=>{const[a,b]=T[i];return(a===b?3:0)+(a+b)/6+2*S.hands[s].filter(j=>j!==i&&(T[j].includes(a)||T[j].includes(b))).length}));
 /* open ends of a board: side -> v, the number to match, and p, the pips it adds to the count */
 function open(B=S){
@@ -553,10 +559,11 @@ function legal(s){
 // locked = no tile left in any hand or in the pile fits either end, so nobody draws for nothing
 const blocked=()=>{const e=ends();return!!e&&all().every(s=>!legal(s).length)&&!S.stock.some(i=>e.includes(T[i][0])||e.includes(T[i][1]))};
 const mustDraw=s=>S.phase==='play'&&S.turn===s&&S.stock.length>0&&!legal(s).length;
+const mustPass=s=>S.phase==='play'&&S.turn===s&&!S.stock.length&&!!ends()&&!legal(s).length;
 function draw(s){
   if(!mustDraw(s))return;
   const e=ends();S.miss[s]=mask(e);
-  S.hands[s].push(S.stock.pop());S.ev={t:'d',s,k:S.v};S.tt=Date.now();
+  S.hands[s].push(S.stock.pop());S.card[s]=0;S.ev={t:'d',s,k:S.v};S.tt=Date.now();
   if(blocked())endHand(-1);
   bump();
 }
@@ -568,10 +575,13 @@ function play(s,id,side){
   const lk=S.like[s];if(!e){lk[a]+=.5;lk[b]+=.5}else lk[open()[side].v]+=1;if(a===b)lk[a]+=.5;
   let pts=0;if(US()&&sides(S)===4){const n=count(S);if(n%5===0){pts=n/5;S.score[tm(s)]+=pts;S.hg[tm(s)]+=pts}}
   S.first=false;S.ev={t:'p',s,id,pts,k:S.v};S.tt=Date.now();
+  S.card[s]=S.hands[s].length===1&&S.seats[s].k==='b'?1:0;
   if(!S.hands[s].length)endHand(s);
   else{S.turn=(s+1)%np();if(blocked())endHand(-1)}
   bump();
 }
+const canCard=s=>s>=0&&S.phase==='play'&&S.hands[s].length===1&&!S.card[s];
+function sayCard(){if(spect||!S||!canCard(me))return;if(role==='guest'){if(nr)nr.presence({cr:{k:Date.now(),hn:S.hn}}).catch(()=>{});S.card[me]=1;render()}else{S.card[me]=1;S.v++;save();publish();render()}}
 function pass(s){
   if(S.phase!=='play'||S.turn!==s||legal(s).length||S.stock.length)return;
   const e=ends();if(e)S.miss[s]|=mask(e);
@@ -582,7 +592,7 @@ function endHand(w){
   let wt=-1,pts=0,blk=w<0;
   if(blk){const mn=Math.min(...ps),low=all().filter(i=>ps[i]===mn);
     if(low.every(i=>tm(i)===tm(low[0])))w=low.length===1?low[0]:(low.includes(S.turn)?S.turn:low[0]);}
-  if(w>=0){wt=tm(w);S.last=w}else S.last=S.turn;
+  if(w>=0){wt=tm(w);S.last=w}else S.last=-1;                    // a tied lock: the double six opens the next hand
   let gw=-1,ded=null,net=null;const pre=S.score.slice();
   if(US()){
     ded=ps.map((v,i)=>S.cfg.ded==='opp'&&i!==w&&tm(i)===wt?0:Math.floor(v/5));
@@ -597,13 +607,16 @@ const anyOf=ms=>ms[Math.random()*ms.length|0];
 function choose(s,lvl='pro'){
   const ms=legal(s);if(!ms.length)return null;
   if(lvl==='easy')return anyOf(ms);
+  return lvl==='mid'||ms.length===1?heur(s,ms,1):think(s,ms);
+}
+function heur(s,ms,noise,out){                                             // rule of thumb for each move
   const e=ends(),n=np(),p=n===4?(s+2)%4:-1,nx=(s+1)%n,pv=(s+n-1)%n,ps=S.sig[p],LK={'-1':[],...S.like};
   const pL=p<0?9:S.hands[p].length,oL=Math.min(S.hands[nx].length,S.hands[pv].length);
   let best=null,bs=-1e9;
   for(const m of ms){
     const[a,b]=T[m.id],rest=S.hands[s].filter(i=>i!==m.id);
     const B=placed(S,m.id,m.side),ne=Object.values(open(B)).map(x=>x.v),cn=US()&&sides(B)===4?count(B):1;
-    let sc=(a+b)*1.1+(a===b?5:0)+Math.random()*(lvl==='mid'?12:.8);
+    let sc=(a+b)*1.1+(a===b?5:0)+Math.random()*noise;
     if(cn%5===0)sc+=cn/5*9;
     if(!rest.length)sc+=US()?25:999;
     const urgentP=pL<=2?2:1,urgentO=oL<=2?2:1;
@@ -619,9 +632,84 @@ function choose(s,lvl='pro'){
     }
     if(ps&&ps.x==='اقفلها عليهم')sc+=ne.filter(v=>S.miss[nx]>>v&1).length*5;
     if(ps&&ps.x==='افتحلي اللعب')sc-=ne.filter(v=>S.miss[p]>>v&1).length*6;
+    if(out)out.push(sc);
     if(sc>bs){bs=sc;best=m}
   }
   return best;
+}
+/* ---------- bot thinking ----------
+   A bot sees only what a person at its seat sees: its own tiles, the table, how many tiles each player holds, and who
+   said "جلا", drew or kept opening a number. It deals the unseen tiles at random in ways that fit all that, plays each
+   deal to the end for every move it has, and picks the move that turns out best for its side. */
+function guess(s,unseen,strict){
+  const oth=all().filter(x=>x!==s),rem={},hd=all().map(()=>[]),stock=[];let sr=S.stock.length;
+  oth.forEach(x=>rem[x]=S.hands[x].length);
+  const can=(x,i)=>!strict||!(S.miss[x]>>T[i][0]&1||S.miss[x]>>T[i][1]&1);
+  const l=unseen.map(i=>({i,c:oth.filter(x=>can(x,i)),r:Math.random()})).sort((a,b)=>a.c.length-b.c.length||a.r-b.r);
+  for(const{i,c}of l){
+    const[a,b]=T[i],w=c.map(x=>{const g=S.sig[x],k=S.like[x];return rem[x]*(1+.3*Math.min(4,k[a]+k[b])+(g&&x===(s+2)%4&&np()===4&&(g.n===a||g.n===b)?1:0))});
+    let t=Math.random()*(w.reduce((q,v)=>q+v,0)+sr),j=0;
+    for(;j<c.length;j++){t-=w[j];if(t<0&&rem[c[j]]>0)break}
+    if(j<c.length){hd[c[j]].push(i);rem[c[j]]--}
+    else if(sr>0){stock.push(i);sr--}
+    else{const x=c.find(x=>rem[x]>0);if(x===undefined)return null;hd[x].push(i);rem[x]--}
+  }
+  hd[s]=S.hands[s].slice();return{hd,stock};
+}
+/* small fast copy of the table: v/p per end (left, right, up, down), sp the spinner's number, c its covered sides */
+function snap(){
+  const o=open(),k=['L','R','U','D'],i=S.sp<0?-1:S.chain.findIndex(t=>t[0]===S.sp);
+  return{v:k.map(d=>o[d]?o[d].v:-1),p:k.map(d=>o[d]?o[d].p:0),sp:S.sp<0?-1:T[S.sp][0],one:S.chain.length===1,c:i<0?[0,0,0,0]:[+(i>0),+(i<S.chain.length-1),+!!S.up.length,+!!S.dn.length]};
+}
+function simPut(g,i,d,us){                                                 // returns points scored
+  const[a,b]=T[i],D=a===b;
+  if(g.v[0]<0){g.v=[a,b,-1,-1];g.p=D?[0,2*a,0,0]:[a,b,0,0];g.one=true;if(us&&D)g.sp=a;return us&&!g.c.includes(0)?0:0}
+  const v=g.v[d],w=a===v?b:a;
+  if(g.one){if(g.v[0]===g.v[1])g.p[1-d]=2*g.v[0];g.one=false}
+  if(us&&g.sp>=0&&!g.c[d]&&(d>1||g.v[d]===g.sp))g.c[d]=1;
+  g.v[d]=w;g.p[d]=D?2*w:w;
+  if(us&&D&&g.sp<0){g.sp=w;g.c=[1,1,0,0];g.c[d]=0}
+  if(us&&g.sp>=0&&g.c[0]&&g.c[1])for(const u of[2,3])if(!g.c[u]){g.v[u]=g.sp;g.p[u]=0}
+  if(!us||!(g.c[0]&&g.c[1]&&g.c[2]&&g.c[3]))return 0;
+  const n=g.p[0]+g.p[1]+g.p[2]+g.p[3];return n%5?0:n/5;
+}
+function simRun(g0,W,s,m){                                                 // value for s's side of playing m, then sensible play by all
+  const n=np(),us=US(),four=n===4,g={v:g0.v.slice(),p:g0.p.slice(),sp:g0.sp,one:g0.one,c:g0.c.slice()},hd=W.hd.map(h=>h.slice()),st=W.stock.slice();
+  const sc=four?[0,0]:hd.map(()=>0),team=x=>four?x%2:x,has=(i,v)=>T[i][0]===v||T[i][1]===v;
+  let t=s,win=-1,idle=0;
+  const drop=(x,i,d)=>{hd[x].splice(hd[x].indexOf(i),1);sc[team(x)]+=simPut(g,i,d,us)};
+  drop(s,m.id,m.side?'LRUD'.indexOf(m.side):0);if(!hd[s].length)win=s;
+  while(win<0){
+    t=(t+1)%n;
+    let lock=0;if(us&&S.cfg.cross&&g.sp>=0&&!(g.c[0]&&g.c[1]&&g.c[2]&&g.c[3]))lock=hd.some(h=>h.some(i=>has(i,g.sp)))||st.some(i=>has(i,g.sp));
+    const ok=d=>g.v[d]>=0&&(!lock||!g.c[d]);
+    let bi=-1,bd=0,bs=-1e9;
+    const look=i=>{const[a,b]=T[i];for(let d=0;d<4;d++){if(!ok(d)||(a!==g.v[d]&&b!==g.v[d]))continue;
+      const w=a===g.v[d]?b:a;let q=a+b+(a===b?4:0)+Math.random()*7;for(const j of hd[t])if(j!==i&&has(j,w))q+=2.2;
+      if(us&&g.c[0]+g.c[1]+g.c[2]+g.c[3]>=3){const h={v:g.v.slice(),p:g.p.slice(),sp:g.sp,one:g.one,c:g.c.slice()};q+=9*simPut(h,i,d,us)}
+      if(q>bs){bs=q;bi=i;bd=d}}};
+    for(const i of hd[t])look(i);
+    while(bi<0&&st.length){if(!st.some(i=>[0,1,2,3].some(d=>ok(d)&&has(i,g.v[d])))&&!hd.some(h=>h.some(i=>[0,1,2,3].some(d=>ok(d)&&has(i,g.v[d])))))break;const i=st.pop();hd[t].push(i);look(i)}
+    if(bi<0){if(++idle>=n)break;continue}
+    idle=0;drop(t,bi,bd);if(!hd[t].length)win=t;
+  }
+  const ps=hd.map(sum),me=team(s);
+  if(win<0){const mn=Math.min(...ps),lo=ps.map((v,i)=>v===mn?i:-1).filter(i=>i>=0);if(lo.every(i=>team(i)===team(lo[0])))win=lo[0]}
+  if(us)ps.forEach((v,i)=>{if(!(S.cfg.ded==='opp'&&win>=0&&i!==win&&team(i)===team(win)))sc[team(i)]-=Math.floor(v/5)});
+  else if(win>=0)sc[team(win)]+=ps.reduce((a,v,i)=>i===win||(S.cfg.score==='opp'&&team(i)===team(win))?a:a+v,0)+8;
+  let o=0;sc.forEach((v,i)=>{if(i!==me)o+=v});return sc[me]*(us?4:1)-o/(sc.length-1)*(us?4:1);
+}
+function think(s,ms,budget=110){
+  const known=new Set([...S.hands[s],...S.chain.map(t=>t[0]),...S.up.map(t=>t[0]),...S.dn.map(t=>t[0])]),no00=np()===3&&S.cfg.three==='no00';
+  const unseen=[...T.keys()].filter(i=>!known.has(i)&&!(no00&&i===0)),g=snap(),tot=ms.map(()=>0),base=[];heur(s,ms,.5,base);
+  const end=performance.now()+budget;let w=0;
+  do{
+    let W=null;for(let k=0;k<12&&!W;k++)W=guess(s,unseen,k<11);
+    if(!W)break;
+    ms.forEach((m,i)=>tot[i]+=simRun(g,W,s,m));w++;
+  }while(w<400&&performance.now()<end);
+  let b=0;ms.forEach((m,i)=>{tot[i]=(w?tot[i]/w:0)+base[i]*(w?.06:1);if(tot[i]>tot[b])b=i});
+  return ms[b];
 }
 const online=()=>role==='host'||role==='guest';
 function schedule(){
@@ -632,10 +720,10 @@ function schedule(){
   if(S.phase==='pick'){
     const a=S.lead,b=(a+2)%4,bot=x=>S.seats[x].k==='b';
     const opts=[];
-    if(bot(a)&&bot(b))opts.push([1500*sp,()=>begin(power(b)>power(a)?b:a)]);
+    if(bot(a)&&bot(b))opts.push([1500*sp,()=>begin(power(a)>=STRONG||power(b)<STRONG?a:b)]);
     else for(const x of[a,b])if(bot(x)){const y=(x+2)%4;
       if(S.vote[y]!=null)opts.push([1100,()=>vote(x,S.vote[y])]);
-      else if(S.vote[x]==null)opts.push([1600,()=>vote(x,power(y)>power(x)?y:x)])}
+      else if(S.vote[x]==null)opts.push([1600,()=>vote(x,power(x)>=STRONG?x:y)])}
     if(S.cfg.time)opts.push([T0(PICKT),()=>begin(S.vote[a]!=null&&S.vote[b]==null?S.vote[a]:S.vote[a]==null&&S.vote[b]!=null?S.vote[b]:a)]);
     const o=opts.sort((x,y)=>x[0]-y[0])[0];if(o)timer=setTimeout(live(o[1]),o[0]);
     return;
@@ -648,7 +736,7 @@ function schedule(){
   }
   const go=c=>c?play(s,c.id,c.side):pass(s);
   if(st.k==='b')timer=setTimeout(live(()=>go(choose(s,S.cfg.lvl))),(1700+Math.random()*900)*sp+(st.away?Math.max(0,hold-Date.now()):0));
-  else if(!legal(s).length)timer=setTimeout(live(()=>pass(s)),2200);
+  else if(!legal(s).length){if(S.cfg.time)timer=setTimeout(live(()=>pass(s)),T0(S.cfg.time))}
   else if(S.auto===S.hn+'-'+s+'-'+laid()||S.cfg.time)timer=setTimeout(live(()=>go(S.cfg.auto==='best'?choose(s):anyOf(legal(s)))),S.auto===S.hn+'-'+s+'-'+laid()?700:T0(S.cfg.time));
 }
 function bump(){S.v++;save();publish();render();schedule()}
@@ -758,6 +846,7 @@ function render(){
   $('score').innerHTML=four?cell('إحنا',sc[us],'var(--us)')+tg+cell('هم',sc[1-us],'var(--them)')
     :np()===2?cell(esc(S.seats[V].n),sc[V],colr(V))+tg+cell(esc(S.seats[oth[0]].n),sc[oth[0]],colr(oth[0]))
     :tg+[V,...oth].map(x=>cell(esc(S.seats[x].n),sc[x],colr(x))).join('');
+  $('bCard').hidden=spect||!canCard(me);$('myCrd').hidden=spect||S.phase!=='play'||!S.card[me];
   drawPile();$('bPause').hidden=role!=='local'||(S.phase!=='play'&&S.phase!=='pick');
   for(const pos of[1,2,3]){
     const s=seatAt(pos),el=$('pl'+pos);el.hidden=$('rk'+pos).hidden=s<0;if(s<0)continue;
@@ -765,22 +854,26 @@ function render(){
     el.classList.toggle('on',S.phase==='play'&&S.turn===s);el.classList.toggle('off',!!st.away);
     const shown=S.phase==='end'||S.phase==='over';$('rk'+pos).classList.toggle('rev',shown);$('rk'+pos).innerHTML=shown?S.hands[s].map(i=>`<i><svg viewBox="0 0 ${pos===2?'1 2':'2 1'}">${tile(T[i][0],T[i][1],0,0,pos!==2)}</svg></i>`).join(''):'<i></i>'.repeat(S.hands[s].length);$('rk'+pos).setAttribute('aria-label',S.hands[s].length+' حتت');
     const sg=mate&&S.sig[s]?`<span class="bub">${esc(S.sig[s].x)}</span>`:'';
-    const ps=S.ev&&S.ev.t==='x'&&S.ev.s===s?'<span class="ps">باص</span>':S.ev&&S.ev.t==='d'&&S.ev.s===s&&S.phase==='play'?'<span class="ps dr">بيسحب</span>':'';
-    const info=`<span class="nm">${esc(st.n)}</span><span class="role">${mate?'شريكك':'خصم'}${st.away?' · بوت مكانه':st.k==='b'?' · بوت':''}</span>`;
+    const ps=S.ev&&S.ev.t==='x'&&S.ev.s===s?'<span class="ps">جلا</span>':S.ev&&S.ev.t==='d'&&S.ev.s===s&&S.phase==='play'?'<span class="ps dr">بيسحب</span>':'';
+    const cd=S.card[s]&&S.phase==='play'?'<span class="crd">كارت</span>':'';
+    const info=`<span class="nm">${esc(st.n)}${cd}</span><span class="role">${mate?'شريكك':'خصم'}${st.away?' · بوت مكانه':st.k==='b'?' · بوت':''}</span>`;
     const av=`<div class="av" style="--c:${colr(s)}">${ini(st.n)}</div>`;
     el.innerHTML=pos===2?`${av}<div style="display:grid;justify-items:start">${info}${timerBar(s)}</div>${ps}${sg}`:`${av}${info}${timerBar(s)}${ps}${sg}`;
   }
   $('myAv').textContent=spect?'؟':[...myName()][0];
-  if(S.ev&&S.ev.t==='p'&&S.ev.k+'-'+S.hn!==lastEv){lastEv=S.ev.k+'-'+S.hn;drawBoard(true);snd(300+Math.random()*80);if(S.ev.pts)gain(S.ev)}else drawBoard(false);
+  if(S.ev&&S.ev.t==='p'&&S.ev.k+'-'+S.hn!==lastEv){lastEv=S.ev.k+'-'+S.hn;drawBoard(true);snd(300+Math.random()*80);if(S.ev.pts)gain(S.ev)}else{if(S.ev&&S.ev.t==='x'&&S.ev.k+'-'+S.hn!==lastEv){lastEv=S.ev.k+'-'+S.hn;snd(170);setTimeout(()=>snd(170),130)}drawBoard(false)}
   renderHand();renderMsg();renderPick();renderModal();
 }
 const opName=()=>N[T[S.fid][1]]+'-'+N[T[S.fid][0]];
 function drawPile(){
-  const b=$('pile'),n=S.stock.length,my=!spect&&mustDraw(me);
+  const b=$('pile'),n=S.stock.length,my=!spect&&mustDraw(me),gl=!spect&&mustPass(me);
   b.hidden=!n||S.phase==='end'||S.phase==='over';b.className='pile '+(np()===2?'side':'top')+(my?' go':'');b.innerHTML='<i></i>'.repeat(n);b.setAttribute('aria-label','ورق السحب: '+n);
-  $('drawBox').hidden=!my;$('bDraw').textContent='اسحب حتة · باقي '+n;
+  $('drawBox').hidden=!my&&!gl;$('bDraw').textContent=gl?'جلا':'اسحب حتة · باقي '+n;$('bDraw').classList.toggle('gl',gl);
 }
-function doDraw(){if(spect||!S||!mustDraw(me))return;if(role==='guest'){if(!nr){toast('النت فاصل، بنرجّعك');return}$('drawBox').hidden=true;nr.presence({dr:{k:Date.now(),n:S.stock.length,hn:S.hn}}).catch(()=>{})}else draw(me)}
+function doDraw(){
+  if(spect||!S)return;
+  if(mustPass(me)){if(role!=='guest'){pass(me);return}if(!nr){toast('النت فاصل، بنرجّعك');return}$('drawBox').hidden=true;nr.presence({gl:{k:Date.now(),n:laid(),hn:S.hn}}).catch(()=>{});return}
+  if(!mustDraw(me))return;if(role==='guest'){if(!nr){toast('النت فاصل، بنرجّعك');return}$('drawBox').hidden=true;nr.presence({dr:{k:Date.now(),n:S.stock.length,hn:S.hn}}).catch(()=>{})}else draw(me)}
 function gain(v){const e=$('gain');e.textContent='+'+v.pts;e.style.setProperty('--c',colr(v.s));e.hidden=false;e.style.animation='none';e.offsetWidth;e.style.animation='';clearTimeout(gainT);gainT=setTimeout(()=>e.hidden=true,1700);snd(660);setTimeout(()=>snd(990),120)}
 let gainT;
 function renderMsg(){
@@ -791,19 +884,19 @@ function renderMsg(){
   else if(S.phase!=='play')t='';
   else if(spect)t='إنت بتتفرج · دور '+esc(S.seats[S.turn].n);
   else if(my&&mustDraw(me))t='اسحب لحد ما تجيلك حتة تركب';
-  else if(my)t=legal(me).length?(S.first?'دورك، ابدأ بـ'+opName():!S.chain.length?'إنت اللي هتبدأ، انزل بأي حتة':'دورك، اختار حتة'):'مفيش معاك حتة تركب — باص';
-  else{const ev=S.ev&&S.ev.t==='x'?esc(S.seats[S.ev.s].n)+' قال باص · ':S.ev&&S.ev.t==='d'?esc(S.seats[S.ev.s].n)+' بيسحب · ':'';t=ev+'دور '+esc(S.seats[S.turn].n)}
+  else if(my)t=legal(me).length?(S.first?'دورك، ابدأ بـ'+opName():!S.chain.length?'إنت اللي هتبدأ، انزل بأي حتة':'دورك، اختار حتة'):'مفيش معاك لعب، قول جلا';
+  else{const ev=S.ev&&S.ev.t==='x'?esc(S.seats[S.ev.s].n)+' قال جلا · ':S.ev&&S.ev.t==='d'?esc(S.seats[S.ev.s].n)+' بيسحب · ':'';t=ev+'دور '+esc(S.seats[S.turn].n)}
   const mine=!spect&&S.sig[me]?`<small>قلت لشريكك: ${esc(S.sig[me].x)}</small>`:'';
   $('msg').innerHTML=t+mine;
   const tb=$('myT');
-  if(my&&S.cfg.time&&(legal(me).length||mustDraw(me))){tb.hidden=false;tb.innerHTML=bar(S.cfg.time)}else{tb.hidden=true;tb.innerHTML=''}
+  if(my&&S.cfg.time){tb.hidden=false;tb.innerHTML=bar(S.cfg.time)}else{tb.hidden=true;tb.innerHTML=''}
   countdown();
   $('bHint').disabled=!my||!legal(me).length;$('bSig').disabled=spect||S.phase!=='play';$('bHint').hidden=!S.cfg.hint;$('bSig').hidden=!S.cfg.sig||np()!==4;
 }
 let cdLast=0;
 function countdown(){
   if(pausedAt)return;
-  const e=$('cd'),lim=!S?0:S.phase==='play'&&S.turn===me&&!spect&&(legal(me).length||mustDraw(me))?S.cfg.time:S.phase==='pick'&&!spect&&canVote(me)&&S.cfg.time?PICKT:0;
+  const e=$('cd'),lim=!S?0:S.phase==='play'&&S.turn===me&&!spect?S.cfg.time:S.phase==='pick'&&!spect&&canVote(me)&&S.cfg.time?PICKT:0;
   if(!lim){e.hidden=true;return}
   const r=Math.max(0,Math.ceil(lim-(Date.now()-S.tt)/1000));e.hidden=false;e.textContent=r;e.classList.toggle('hot',r<=5);
   if(r<=5&&r>0&&r!==cdLast)snd(700);cdLast=r;
@@ -997,6 +1090,8 @@ function onHostPeers(ch){
     const cx=pr.cx;if(fst('x',cx)&&id===S.owner){S.cfg.chat=cx.on?1:0;dirty=true}
     const m=pr.mv;
     if(fst('m',m)&&S.phase==='play'&&S.turn===s&&m.n===laid()&&m.hn===S.hn&&Number.isInteger(m.id)&&['L','R','U','D'].includes(m.side)){play(s,m.id,m.side);dirty=false}
+    const gl=pr.gl;if(fst('l',gl)&&gl.hn===S.hn&&gl.n===laid()&&mustPass(s)){pass(s);dirty=false}
+    const cr=pr.cr;if(fst('k',cr)&&cr.hn===S.hn&&canCard(s)){S.card[s]=1;dirty=true}
     const d=pr.dr;if(fst('d',d)&&d.hn===S.hn&&d.n===S.stock.length&&mustDraw(s)){draw(s);dirty=false}
     const w=pr.vt;if(fst('v',w)&&w.hn===S.hn&&S.phase==='pick'){vote(s,w.w);dirty=false}
     const g=pr.sg;
@@ -1092,7 +1187,7 @@ function leave(){
 }
 
 /* ---------- P2P (outside claude.ai, e.g. the Android app) ---------- */
-const P2P=!(window.claude&&window.claude.use),PFX='dmn11-',LOBBY='dmn11-lobby-eg',BEAT=2000,DEAD=8000;
+const P2P=!(window.claude&&window.claude.use),PFX='dmn12-',LOBBY='dmn12-lobby-eg',BEAT=2000,DEAD=8000;
 let lobbyPeer=null;
 function peerLib(){return new Promise((res,rej)=>{if(window.Peer)return res(window.Peer);const s=document.createElement('script');s.src=window.Droid?'file:///android_asset/peerjs.min.js':'peerjs.min.js';s.onload=()=>window.Peer?res(window.Peer):rej();s.onerror=()=>rej();document.head.appendChild(s)})}
 let pubN=4;const lobbyId=()=>LOBBY+(pubN===4?'':'-'+pubN)+(cfg.game==='us'?'-us':'');
@@ -1272,6 +1367,7 @@ $('chF').onsubmit=e=>{e.preventDefault();sendChat($('chI').value);$('chI').value
 $('chLock').onclick=()=>lockChat(S.cfg.chat?0:1);
 $('bPause').onclick=()=>pause(true);$('pGo').onclick=()=>pause(false);$('pQuit').onclick=()=>{pause(false);leave()};
 $('revBox').onclick=e=>{if(e.target.closest('button'))endReveal()};$('mBack').onclick=()=>{seenRes='';render()};
+$('bCard').onclick=sayCard;
 $('bDraw').onclick=$('pile').onclick=doDraw;
 $('pickBox').onclick=e=>{const b=e.target.closest('[data-w]');if(b&&!b.disabled)sendVote(+b.dataset.w)};
 $('quitNo').onclick=()=>{$('quit').hidden=true};$('quitYes').onclick=()=>{$('quit').hidden=true;leave()};
