@@ -34,6 +34,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:8px 14px;border
 
 <section id="gsel" hidden><div class="hw">
 <h1>دومينو</h1><p class="sub">تلعب إيه النهارده؟</p>
+<p class="onl" hidden></p>
 <button class="gc" data-g="ar"><svg id="gA" viewBox="-4.300 -1.300 8.600 2.600" aria-hidden="true"></svg>عربي<small>طرفين، واللي يخلّص ياخد نقط الباقيين</small></button>
 <button class="gc" data-g="us"><svg id="gU" viewBox="-3 -3.200 6 6.400" aria-hidden="true"></svg>أمريكاني<small>قفّل الأربع أطراف، وبعدها كل خمسة بنقطة</small></button>
 </div></section>
@@ -65,6 +66,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 <svg id="hero" viewBox="0 0 13 6" aria-hidden="true"></svg>
 <h1>دومينو</h1>
 <button class="btn alt" id="gName"></button>
+<p class="onl" hidden></p>
 <p class="sub">٤ شُركا، أو ٣، أو واحد لواحد</p>
 <button class="btn us big" id="bBack" hidden>ارجع للعبتك<small id="backTxt"></small></button>
 <div>
@@ -121,6 +123,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 <svg id="spin" viewBox="0 0 10 6" aria-hidden="true"></svg>
 <h2 id="sHd">بندوّر على لاعيبة…</h2>
 <p class="note" id="sTxt" style="font-size:16px">أول ما نلاقي حد هندخلك ترابيزة.</p>
+<p class="onl" hidden></p>
 <button class="btn alt" id="sCancel">إلغاء</button>
 </div>
 </section>
@@ -226,6 +229,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 .sc b{direction:ltr}#cnt{position:absolute;z-index:2;left:8px;bottom:8px;background:rgba(0,0,0,.55);border-radius:99px;padding:3px 12px;font-weight:800;font-size:14px;pointer-events:none}
 #gain{top:34%;font-family:Lalezar,Cairo;font-size:84px;line-height:1;direction:ltr;color:var(--c);-webkit-text-stroke:6px #160c05;paint-order:stroke;pointer-events:none;animation:gain 1.7s both}@keyframes gain{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.15);opacity:1}70%{transform:none;opacity:1}100%{transform:translateY(-60px);opacity:0}}
 #gsel{min-height:100dvh;display:grid;place-items:center;padding:24px 16px}#gsel h1{font-size:60px;color:var(--gold)}
+.onl{margin:0;justify-self:center;font-weight:800;font-size:15px;background:rgba(46,196,182,.16);color:#8ff0e6;border-radius:99px;padding:4px 14px}.onl::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--us);margin-inline-end:8px;animation:blink 1.6s infinite}
 .gc{width:100%;display:grid;gap:6px;justify-items:center;padding:16px;border-radius:22px;background:var(--panel);box-shadow:inset 0 0 0 2px rgba(247,241,227,.2);font-weight:800;font-size:26px;line-height:1.2}.gc small{font-size:14px;font-weight:600;color:var(--mute)}.gc svg{width:min(220px,70%);height:130px}.gc:active{box-shadow:inset 0 0 0 3px var(--gold)}
 #pickBox{bottom:12px;width:min(340px,92%);background:#2d1a0c;border-radius:20px;padding:14px;display:grid;gap:10px;text-align:center;box-shadow:0 0 0 2px var(--gold),0 14px 34px rgba(0,0,0,.6)}
 #pickBox p{margin:0;font-weight:800;font-size:17px;line-height:1.35}
@@ -362,6 +366,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 
 <div class="ov" id="mch" hidden><div class="card" role="dialog" aria-label="عدد اللاعيبة">
 <h2 style="font-size:32px">تلعب كام لاعب؟</h2>
+<p class="onl" hidden></p>
 <button class="btn us big" data-n="2">اتنين<small>واحد لواحد، ٧ ورقات وسحب</small></button>
 <button class="btn us big" data-n="3">تلاتة<small>كل واحد لنفسه، ٧ ورقات وسحب</small></button>
 <button class="btn us big" data-n="4">أربعة<small>كل اتنين قصاد بعض شركا</small></button>
@@ -401,8 +406,8 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=16,NEEDAPK=10;
-const NEWS=["«جلا» بدل باص: لو مفيش معاك لعب، تدوس جلا والدور يعدّي","زرار «كارت» لما يفضل معاك ورقة واحدة","البوتات بقت أذكى: بتستنتج ورق اللي معاها من لعبهم، من غير ما تشوفه","قفلة وتعادل؟ الدش يبدأ اللي بعدها","ورقك اترفع لفوق عشان يبقى مريح لصوابعك"];
+const APPV=17,NEEDAPK=10;
+const NEWS=["هتشوف كام واحد فاتح اللعبة دلوقتي، في أول شاشة وعند اللعب أونلاين"];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
 const T=[];for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)T.push([a,b]);
@@ -1300,6 +1305,43 @@ function onLobby(ch){
   if(!myPeer){const m=ch.peers.find(p=>p.sameTab);if(m)myPeer=m.peer}
   mmStep();
 }
+
+/* ---------- how many people have the game open ----------
+   Each open game leaves a note on a public MQTT broker under a random id made for this launch: no name, nothing else.
+   The broker wipes the note when the game closes or its connection drops. Two brokers, in case one is down. */
+const ONS=window.ON_URLS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],ONT='domino-sayed-7k3xq9wm/on/';
+const onId=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join(''),onSeen=ONS.map(()=>null);
+function drawOnline(){
+  const up=onSeen.filter(Boolean),ids=new Set([onId]),now=Date.now()/1e3;
+  up.forEach(m=>m.forEach((t,id)=>{if(Math.abs(now-t)<1200)ids.add(id)}));
+  const n=ids.size;document.querySelectorAll('.onl').forEach(e=>{e.hidden=!up.length;e.textContent=n===1?'إنت بس اللي فاتح اللعبة دلوقتي':n===2?'إنت وواحد كمان فاتحين اللعبة دلوقتي':n+(n<11?' فاتحين':' واحد فاتح')+' اللعبة دلوقتي'});
+}
+function onlineVia(k){
+  const enc=new TextEncoder(),dec=new TextDecoder(),str=x=>{const b=enc.encode(x);return[b.length>>8,b.length&255,...b]};
+  const pk=(h,b)=>{let n=b.length;const l=[];do{let x=n&127;n>>=7;if(n)x|=128;l.push(x)}while(n);return new Uint8Array([h,...l,...b])};
+  let ws=null,beat=null,again=null,wait=3e3;
+  const note=x=>pk(0x31,[...str(ONT+onId),...enc.encode(x)]),here=()=>note(String(Date.now()/1e3|0));
+  const stop=()=>{clearInterval(beat);clearTimeout(again);onSeen[k]=null;const w=ws;ws=null;if(w){w.onclose=w.onmessage=null;if(w.readyState===1)try{w.send(note(''));w.send(pk(0xe0,[]))}catch(e){}setTimeout(()=>{try{w.close()}catch(e){}},200)}};
+  const start=()=>{
+    if(ws)return;clearTimeout(again);let buf=new Uint8Array(0),w;
+    try{w=ws=new WebSocket(ONS[k],'mqtt')}catch(e){ws=null;return}
+    w.binaryType='arraybuffer';
+    w.onopen=()=>w.send(pk(0x10,[...str('MQTT'),4,38,0,45,...str('dmn'+onId),...str(ONT+onId),0,0]));
+    w.onmessage=e=>{
+      const d=new Uint8Array(e.data),t=new Uint8Array(buf.length+d.length);t.set(buf);t.set(d,buf.length);buf=t;
+      for(;;){
+        let n=0,m=1,i=1,b=128;while(i<buf.length&&i<5&&b&128){b=buf[i++];n+=(b&127)*m;m*=128}
+        if(b&128||buf.length<i+n)break;
+        const h=buf[0]>>4,q=buf.subarray(i,i+n);buf=buf.slice(i+n);
+        if(h===2){if(q[1]){w.close();return}wait=3e3;onSeen[k]=new Map();w.send(pk(0x82,[0,1,...str(ONT+'+'),0]));w.send(here());let c=0;beat=setInterval(()=>{if(w.readyState===1)w.send(++c%12?pk(0xc0,[]):here());drawOnline()},25e3);drawOnline()}
+        else if(h===3&&onSeen[k]){const l=q[0]*256+q[1],id=dec.decode(q.subarray(2,2+l)).slice(ONT.length),v=+dec.decode(q.subarray(2+l));if(/^[0-9a-f]{16}$/.test(id)){if(v&&onSeen[k].size<5000)onSeen[k].set(id,v);else onSeen[k].delete(id);drawOnline()}}
+      }
+    };
+    w.onclose=()=>{clearInterval(beat);if(ws===w){ws=null;onSeen[k]=null;drawOnline();again=setTimeout(start,wait);wait=Math.min(6e4,wait*2)}};
+  };
+  start();document.addEventListener('visibilitychange',()=>document.hidden?stop():start());addEventListener('pagehide',stop);addEventListener('online',()=>start());
+}
+if(P2P)ONS.forEach((u,k)=>onlineVia(k));
 
 /* ---------- in-app update (Android app only; window.Droid is the bridge in MainActivity) ---------- */
 const SRC='https://raw.githubusercontent.com/melsayed1003/domino/main/index.html';
