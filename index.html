@@ -385,6 +385,7 @@ function schedule(){
 function bump(){S.v++;publish();render();schedule()}
 function publish(){if(role==='host'&&nr)nr.presence({role:'host',st:S}).catch(()=>{});advertise()}
 function advertise(){
+  if(P2P){if(lobbyPeer&&!(role==='host'&&S&&S.pub&&S.phase==='lobby'&&S.seats.some(x=>x.k==='b')))dropLobby();return}
   if(!room)return;
   if(role==='host'&&S&&S.pub)room.presence({q:null,tbl:{c:code,f:S.phase==='lobby'?S.seats.filter(x=>x.k==='b').length:0,ph:S.phase==='lobby'?'l':'p'}}).catch(()=>{});
   else room.presence({tbl:null,q:mm?mm.t:null,nm:myName()}).catch(()=>{});
@@ -481,14 +482,14 @@ function renderLobby(){
   const V=me<0?0:me;
   $('lCode').textContent=code;
   $('lKind').textContent=S.pub?'ترابيزة أونلاين':'كود الترابيزة';
-  $('lLink').value=APP+'#'+code;$('lLinkRow').hidden=!(role==='host'&&!S.pub);
+  $('lLink').value=APP+'#'+code;$('lLinkRow').hidden=P2P||!(role==='host'&&!S.pub);
   const TC=['var(--us)','var(--them)'],TN=['الفريق الأول','الفريق التاني'];
   $('seats').innerHTML=[0,1,2,3].map(s=>{const pos=(s-V+4)%4,st=S.seats[s],mine=s===me,host=role==='host',open=host||(role==='guest'&&st.k==='b'),sel=host&&lobbySel===s;
     return`<button class="seat p${pos}${open&&!host?' open':''}${mine?' me':''}${sel?' open':''}" data-s="${s}" style="--c:${TC[tm(s)]}"${open?'':' disabled'}><div class="av" style="--c:${TC[tm(s)]};width:38px;height:38px;font-size:15px">${st.k==='b'?'B':ini(st.n)}</div>${esc(st.n)}${mine?' (إنت)':''}<small>${TN[tm(s)]}${st.k==='b'&&!host?' · دوس واقعد':''}</small></button>`}).join('')+'<div class="tbl">الترابيزة</div>';
   const humans=S.seats.filter(x=>x.k!=='b').length;
   $('lStart').hidden=role!=='host';$('lWait').hidden=role==='host'||!!S.autoAt;
   $('lTgW').hidden=role!=='host'||S.pub;$('lTg').value=String(S.target);
-  $('lHelp').textContent=role==='host'&&!S.pub?'اللي قصاد بعض فريق واحد. عشان تغيّر الفرق: دوس على لاعب وبعدين على المكان اللي عايزه، وهيتبدلوا. ابعت اللينك لأصحابك.':S.pub?'دخلت ترابيزة أونلاين. اللي قاعد قصادك هو شريكك.':role==='host'?'دوس «كوبي لينك» وابعته لأصحابك، أو قولهم الكود. كل واحد بيقعد أوتوماتيك، والكراسي الفاضية هيلعبها روبوت.':'دوس على أي كرسي فاضي لو عايز تغيّر مكانك. اللي قصادك هو شريكك.';
+  $('lHelp').textContent=role==='host'&&!S.pub?'اللي قصاد بعض فريق واحد. عشان تغيّر الفرق: دوس على لاعب وبعدين على المكان اللي عايزه، وهيتبدلوا. '+(P2P?'قول لأصحابك الكود يكتبوه في اللعبة.':'ابعت اللينك لأصحابك.'):S.pub?'دخلت ترابيزة أونلاين. اللي قاعد قصادك هو شريكك.':role==='host'?(P2P?'قول لأصحابك الكود ده يكتبوه في اللعبة.':'دوس «كوبي لينك» وابعته لأصحابك، أو قولهم الكود.')+' كل واحد بيقعد أوتوماتيك، والكراسي الفاضية هيلعبها روبوت.':'دوس على أي كرسي فاضي لو عايز تغيّر مكانك. اللي قصادك هو شريكك.';
   lobbyTick();
   if(role==='guest')$('lCount').textContent=$('lCount').textContent||(humans+' من ٤ لاعيبة');
 }
@@ -515,9 +516,9 @@ function copyText(t,inp){const ok=()=>toast('اتنسخ اللينك — ابع�
 
 /* ---------- online ---------- */
 function rc(){const a='abcdefghjkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<4;i++)s+=a[Math.random()*a.length|0];return s}
-async function hostTable(pub){
-  if(!room)return;code=rc();
-  try{nr=await room.join('dom-'+code)}catch(e){toast('معرفتش أفتح ترابيزة، جرّب تاني');return}
+async function hostTable(pub,c){
+  if(!room&&!P2P)return;code=c||rc();
+  try{nr=P2P?await p2pHost(PFX+code):await room.join('dom-'+code)}catch(e){dropLobby();toast(P2P?'مش عارفين نوصل للسيرفر — اتأكد من النت':'معرفتش أفتح ترابيزة، جرّب تاني');show('home');return}
   mm=null;role='host';me=0;spect=false;
   S=fresh([{n:myName(),k:'h'},{n:BOTN[1],k:'b'},{n:BOTN[2],k:'b'},{n:BOTN[3],k:'b'}],+$('tg').value,pub);
   nr.onPeers(onHostPeers,()=>toast('الاتصال وقع'));
@@ -554,9 +555,10 @@ function onHostPeers(ch){
   if(dirty)bump();
 }
 async function joinTable(c){
-  if(!room)return;
+  if(!room&&!P2P)return;
   c=String(c||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<3){toast('اكتب الكود صح');return}
-  try{nr=await room.join('dom-'+c)}catch(e){toast('الكود ده مش شغال');return}
+  if(P2P){show('lobby');$('lCode').textContent=c;$('seats').innerHTML='';$('lWait').hidden=false;$('lWait').textContent='بنوصل للترابيزة…';$('lStart').hidden=true;$('lLinkRow').hidden=true;$('lTgW').hidden=true;$('lHelp').textContent='';$('lCount').textContent=''}
+  try{nr=P2P?await p2pJoin(PFX+c):await room.join('dom-'+c)}catch(e){toast(P2P?'مش لاقيين الترابيزة دي — اتأكد من الكود والنت':'الكود ده مش شغال');show('home');return}
   code=c;role='guest';S=null;me=-1;spect=true;hostPeer=null;autoSit=true;mm=null;advertise();
   nr.presence({nm:myName(),j:1}).catch(()=>{});
   nr.onPeers(onGuestPeers,()=>toast('الاتصال وقع'));
@@ -576,15 +578,81 @@ function onGuestPeers(ch){
   }
 }
 function leave(){
-  clearTimeout(timer);mm=null;
+  clearTimeout(timer);mm=null;dropLobby();
   if(nr)nr.leave().catch(()=>{});nr=null;role='none';S=null;pick=null;hintId=null;autoSit=false;
   advertise();show('home');
 }
 
+/* ---------- P2P (outside claude.ai, e.g. the Android app) ---------- */
+const P2P=!(window.claude&&window.claude.use),PFX='dmn7-',LOBBY='dmn7-lobby-eg';
+let lobbyPeer=null;
+function peerLib(){return new Promise((res,rej)=>{if(window.Peer)return res(window.Peer);const s=document.createElement('script');s.src='peerjs.min.js';s.onload=()=>window.Peer?res(window.Peer):rej();s.onerror=()=>rej();document.head.appendChild(s)})}
+const popts=()=>window.PEER_OPTS||{};
+const setP=(o,p)=>{for(const k in p){if(p[k]===null)delete o[k];else o[k]=JSON.parse(JSON.stringify(p[k]))}};
+function p2pHost(id){return peerLib().then(Peer=>new Promise((res,rej)=>{
+  const pr=new Peer(id,popts()),conns=new Map(),mine={},fns=[];let ok=false;
+  const list=()=>[{peer:id,presence:mine,sameTab:true,kind:'viewer'},...[...conns.values()].map(c=>({peer:c.peer,presence:c.pres||{},sameTab:false,kind:'viewer'}))];
+  const fire=(left=[])=>{const ps=list();fns.forEach(f=>f({peers:ps,joined:[],left,updated:[]}))};
+  const api={presence:async p=>{setP(mine,p);const m=JSON.stringify({t:'h',p:mine});conns.forEach(c=>{try{c.open&&c.send(m)}catch(e){}})},
+    onPeers:f=>{fns.push(f);setTimeout(()=>f({peers:list(),joined:list(),left:[],updated:[]}),0);return()=>{}},
+    leave:async()=>{try{pr.destroy()}catch(e){}}};
+  pr.on('open',()=>{ok=true;res(api)});
+  pr.on('error',e=>{if(!ok){try{pr.destroy()}catch(x){}rej(e)}});
+  pr.on('disconnected',()=>{try{pr.reconnect()}catch(e){}});
+  pr.on('connection',c=>{
+    c.on('open',()=>{conns.set(c.peer,c);c.send(JSON.stringify({t:'h',p:mine}));fire()});
+    c.on('data',d=>{try{const m=JSON.parse(d);if(m.t==='g'){c.pres=m.p;fire()}}catch(e){}});
+    c.on('close',()=>{if(conns.get(c.peer)===c){conns.delete(c.peer);fire([{peer:c.peer}])}});
+  });
+}))}
+function p2pJoin(id){return peerLib().then(Peer=>new Promise((res,rej)=>{
+  const pr=new Peer(popts()),mine={},fns=[];let hostP=null,c=null,ok=false;
+  const list=()=>{const a=[{peer:pr.id,presence:mine,sameTab:true,kind:'viewer'}];if(hostP)a.push({peer:id,presence:hostP,sameTab:false,kind:'viewer'});return a};
+  const fire=(left=[])=>{const ps=list();fns.forEach(f=>f({peers:ps,joined:[],left,updated:[]}))};
+  const api={presence:async p=>{setP(mine,p);if(c&&c.open)try{c.send(JSON.stringify({t:'g',p:mine}))}catch(e){}},
+    onPeers:f=>{fns.push(f);setTimeout(()=>f({peers:list(),joined:[],left:[],updated:[]}),0);return()=>{}},
+    leave:async()=>{try{pr.destroy()}catch(e){}}};
+  const fail=e=>{if(!ok){ok=true;try{pr.destroy()}catch(x){}rej(e)}};
+  pr.on('open',()=>{c=pr.connect(id,{reliable:true});
+    c.on('open',()=>{if(ok)return;ok=true;c.send(JSON.stringify({t:'g',p:mine}));res(api)});
+    c.on('data',d=>{try{const m=JSON.parse(d);if(m.t==='h'){hostP=m.p;fire()}}catch(e){}});
+    c.on('close',()=>{if(hostP){hostP=null;fire([{peer:id}])}});
+  });
+  pr.on('error',fail);
+  setTimeout(()=>fail(new Error('timeout')),15000);
+}))}
+function askLobby(){return peerLib().then(Peer=>new Promise(res=>{
+  const pr=new Peer(popts());let done=false;const end=v=>{if(done)return;done=true;try{pr.destroy()}catch(e){}res(v)};
+  pr.on('open',()=>{const c=pr.connect(LOBBY);c.on('data',d=>{try{const m=JSON.parse(d);end(typeof m.code==='string'?m.code:null)}catch(e){end(null)}})});
+  pr.on('error',()=>end(null));setTimeout(()=>end(null),6000);
+})).catch(()=>null)}
+function claimLobby(){return peerLib().then(Peer=>new Promise(res=>{
+  const lp=new Peer(LOBBY,popts());let done=false;
+  lp.on('open',()=>{done=true;res(lp)});
+  lp.on('error',()=>{if(!done){done=true;try{lp.destroy()}catch(e){}res(null)}});
+  lp.on('connection',c=>c.on('open',()=>{try{c.send(JSON.stringify({code}));setTimeout(()=>c.close(),1500)}catch(e){}}));
+  setTimeout(()=>{if(!done){done=true;try{lp.destroy()}catch(e){}res(null)}},8000);
+})).catch(()=>null)}
+function dropLobby(){if(lobbyPeer){try{lobbyPeer.destroy()}catch(e){}lobbyPeer=null}}
+async function p2pMatch(){
+  const my={};mm=my;
+  for(let i=0;i<4;i++){
+    if(mm!==my)return;
+    $('sTxt').textContent='بندوّر على ترابيزة مفتوحة…';
+    const c=await askLobby();if(mm!==my)return;
+    if(c){mm=null;joinTable(c);return}
+    code=rc();const lp=await claimLobby();
+    if(mm!==my){if(lp)try{lp.destroy()}catch(e){}return}
+    if(lp){lobbyPeer=lp;mm=null;hostTable(true,code);return}
+  }
+  if(mm===my){mm=null;toast('مش عارفين نوصل للسيرفر — اتأكد من النت');show('home')}
+}
+
 /* ---------- matchmaking ---------- */
 function startMatch(){
-  if(!room)return;
   store.set('dom-name',$('nm').value);
+  if(P2P){show('search');p2pMatch();return}
+  if(!room)return;
   mm={t:Date.now()};advertise();show('search');mmStep();
 }
 function mmStep(){
@@ -610,7 +678,7 @@ $('nm').value=store.get('dom-name')||'';
 $('nm').addEventListener('input',()=>{store.set('dom-name',$('nm').value);if(nr&&role==='guest')nr.presence({nm:myName()}).catch(()=>{})});
 $('bBots').onclick=()=>{role='local';me=0;spect=false;S=fresh([{n:myName(),k:'h'},{n:BOTN[1],k:'b'},{n:BOTN[2],k:'b'},{n:BOTN[3],k:'b'}],+$('tg').value);deal();bump()};
 $('bMatch').onclick=startMatch;
-$('sCancel').onclick=()=>{mm=null;advertise();show('home')};
+$('sCancel').onclick=()=>{mm=null;dropLobby();advertise();show('home')};
 $('bHost').onclick=()=>hostTable(false);
 $('bJoin').onclick=()=>joinTable($('code').value);
 $('code').addEventListener('keydown',e=>{if(e.key==='Enter')joinTable($('code').value)});
@@ -653,7 +721,7 @@ if(window.claude&&window.claude.use){
     setOnline(true,'');r.onPeers(onLobby,()=>{});
     if(/^[a-z0-9]{3,6}$/.test(hc)){if(store.get('dom-name'))joinTable(hc);else{$('onNote').textContent='صاحبك بعتلك ترابيزة — اكتب اسمك ودوس «ادخل».';$('bJoin').classList.remove('alt');$('nm').focus()}}
   }).catch(()=>setOnline(false,'اللعب أونلاين مش متاح دلوقتي.'));
-}else{setOnline(false,'النسخة دي للعب مع الروبوتات.');$('bMatch').hidden=true;$('privBox').hidden=true}
+}else{setOnline(true,'اللعب أونلاين محتاج نت.');$('onCount').textContent='بندوّر لك على لاعيبة أوتوماتيك'}
 
 const start=d=>{if(d&&d.S&&d.S.seats){S=d.S;role='local';me=0;spect=false;render();schedule()}};
 window.claude?.hot?.snapshot(()=>role==='local'&&S?{S}:{});
