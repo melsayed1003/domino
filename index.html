@@ -416,18 +416,9 @@ textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 14px;border-ra
 <button class="btn alt" id="mchNo">رجوع</button>
 </div></div>
 
-<div class="ov" id="news" hidden><div class="card" role="dialog" aria-label="الجديد">
-<div class="done" aria-hidden="true">✓</div>
-<h2 style="font-size:32px">اللعبة اتحدّثت!</h2>
-<p id="newsV" class="note" style="font-size:16px"></p>
-<ul class="nl" id="newsL"></ul>
-<button class="btn" id="newsOk">يلا نلعب</button>
-</div></div>
-
 <div class="ov" id="upd" hidden><div class="card" role="dialog" aria-label="تحديث">
 <h2 style="font-size:32px">فيه تحديث جديد</h2>
 <p id="updTxt" style="margin:0;font-weight:700"></p>
-<ul class="nl" id="updL"></ul>
 <div class="upb" id="updB" hidden><i></i></div>
 <button class="btn" id="updGo">حدّث دلوقتي</button><button class="btn alt" id="updNo">بعدين</button>
 </div></div>
@@ -457,8 +448,8 @@ textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 14px;border-ra
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=22,NEEDAPK=10;
-const NEWS=["الأمريكاني: لازم الدش يتقفل من الأربع جهات الأول، وبعدها اللعب والنقط","٥ مستويات للبوت، من مبتدئ لأسطورة","اللي يخرج أو يسيب البوت يكمّل، البوت بيلعب مكانه بالمستوى التاني","سجّل اسمك وشكلك، وقول رأيك بعد أول دور"];
+const APPV=23,NEEDAPK=10;
+const NEWS=[];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
 const T=[];for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)T.push([a,b]);
@@ -1209,7 +1200,7 @@ function renderLobby(){
   $('lStart').hidden=role!=='host';$('lWait').hidden=role==='host'||!!S.autoAt;
   $('lOpt').hidden=role!=='host'||S.pub;
   $('lChips').innerHTML=[gName(S.cfg),np()+' لاعيبة',...(np()===3?[S.cfg.three==='no00'?'٩ ورقات من غير سحب':'٧ ورقات وسحب']:np()===2?['سحب']:[]),'لحد '+S.target,S.cfg.time?optTxt('time',S.cfg.time)+' للعبة':'وقت مفتوح',...(four?[S.cfg.start==='agree'?'الشركا يتفقوا مين يبدأ':'الكسبان يبدأ']:[]),'روبوت '+optTxt('lvl',lvOf(S.cfg.lvl))].map(x=>`<span>${x}</span>`).join('');
-  $('lHelp').textContent=role==='host'&&!S.pub?(four?'اللي قصاد بعض فريق واحد. عشان تغيّر الفرق':'كل واحد بيلعب لنفسه. عشان تغيّر الأماكن')+': دوس على لاعب وبعدين على المكان اللي عايزه، وهيتبدلوا. '+(P2P?'قول لأصحابك الكود يكتبوه في اللعبة.':'ابعت اللينك لأصحابك.'):S.pub?'دخلت ترابيزة أونلاين. '+(four?'اللي قاعد قصادك هو شريكك.':'كل واحد بيلعب لنفسه.'):role==='host'?(P2P?'قول لأصحابك الكود ده يكتبوه في اللعبة.':'دوس «كوبي لينك» وابعته لأصحابك، أو قولهم الكود.')+' كل واحد بيقعد أوتوماتيك، والكراسي الفاضية هيلعبها روبوت.':'دوس على أي كرسي فاضي لو عايز تغيّر مكانك.'+(four?' اللي قصادك هو شريكك.':'');
+  $('lHelp').textContent=role==='host'&&!S.pub?(four?'اللي قصاد بعض فريق واحد. عشان تغيّر الفرق':'كل واحد بيلعب لنفسه. عشان تغيّر الأماكن')+': دوس على لاعب وبعدين على المكان اللي عايزه، وهيتبدلوا. '+(P2P?'قول لأصحابك الكود يكتبوه في اللعبة، وخليك فاتحها لحد ما يدخلوا.':'ابعت اللينك لأصحابك.'):S.pub?'دخلت ترابيزة أونلاين. '+(four?'اللي قاعد قصادك هو شريكك.':'كل واحد بيلعب لنفسه.'):role==='host'?(P2P?'قول لأصحابك الكود ده يكتبوه في اللعبة.':'دوس «كوبي لينك» وابعته لأصحابك، أو قولهم الكود.')+' كل واحد بيقعد أوتوماتيك، والكراسي الفاضية هيلعبها روبوت.':'دوس على أي كرسي فاضي لو عايز تغيّر مكانك.'+(four?' اللي قصادك هو شريكك.':'');
   lobbyTick();
   if(role==='guest')$('lCount').textContent=$('lCount').textContent||(humans+' من '+np()+' لاعيبة');
 }
@@ -1309,11 +1300,20 @@ function onHostPeers(ch){
 }
 function lobbyWait(c,msg){show('lobby');$('lCode').textContent=c;$('seats').innerHTML='';for(const i of['lStart','lLinkRow','lOpt'])$(i).hidden=true;$('lChips').innerHTML='';$('lHelp').textContent='';$('lCount').textContent='';$('lWait').hidden=false;$('lWait').textContent=msg}
 function enterGuest(api,c){code=c;role='guest';S=null;resetChat();me=-1;spect=true;mm=null;noHostAt=0;advertise();attach(api);api.presence({...hello()}).catch(()=>{})}
-async function joinTable(c){
+const gone404=e=>!!e&&(e.kind==='none'||e.kind==='far');
+async function joinTable(c,quick){
   if(!room&&!P2P)return;
-  c=String(c||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<3){toast('اكتب الكود صح');return}
+  c=String(c||'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<3){toast('اكتب الكود صح');return}
   lobbyWait(c,'بنوصل للترابيزة…');const tk=recon={};
-  let api;try{api=P2P?await p2pJoin(c):await room.join('dom-'+c)}catch(e){if(recon===tk){toast(e&&e.kind==='none'?'مش لاقيين الترابيزة. اتأكد من الكود، وإن كلكم على آخر إصدار':'مش عارفين نوصل، اتأكد من النت');show('home')}return}
+  let api;const t0=Date.now();
+  if(!P2P)try{api=await room.join('dom-'+c)}catch(e){if(recon===tk){toast('مش عارفين نوصل، اتأكد من النت');show('home')}return}
+  else while(!api){                                                        // the friend may have left the app to send the code
+    let k='';try{api=await p2pJoin(c,-1,true);break}catch(e){k=e&&e.kind}
+    if(recon!==tk)return;
+    if(quick||Date.now()-t0>90000){toast(k==='none'?'مش لاقيين ترابيزة بالكود ده. اتأكد من الكود، وإن صاحبك فاتحها':k==='far'?'الترابيزة موجودة بس الاتصال مش راضي يكمل. جرّبوا شبكة تانية':'مش عارفين نوصل، اتأكد من النت');recon=null;show('home');return}
+    $('lWait').textContent=k==='none'?'لسه مش لاقيين الترابيزة. راجع الكود، وخلي صاحبك يفتح اللعبة قدامه. بنحاول تاني…':k==='far'?'لقينا الترابيزة وبنحاول نوصل…':'النت ضعيف، بنحاول تاني…';
+    await nap(1200);if(recon!==tk)return;
+  }
   if(recon!==tk){api.leave().catch(()=>{});return}
   recon=null;enterGuest(api,c);
   setTimeout(()=>{if(role==='guest'&&!S)$('lWait').textContent='مش لاقيين ترابيزة بالكود ده. اتأكد منه، وإن صاحبك لسه فاتح وعنده آخر إصدار.'},8000);
@@ -1351,12 +1351,12 @@ async function lost(){
     try{api=await p2pJoin(code)}catch(e){err=e}
     if(recon!==tk){if(api)api.leave().catch(()=>{});return}
     if(api){recon=null;attach(api);api.presence({...hello()}).catch(()=>{});return}
-    if(err&&err.kind==='none'&&S&&seat>=0){
+    if(gone404(err)&&S&&seat>=0){
       none=none||Date.now();
       if(Date.now()-none>=rank(S)*6000){
         try{const a=await p2pHost(slotId(code,(S.gen||0)+1));if(recon!==tk){a.leave().catch(()=>{});return}recon=null;becomeHost(a,S,seat);return}catch(e){}
       }
-    }else if(err&&err.kind!=='none')none=0;
+    }else if(err&&!gone404(err))none=0;
     await nap(1200);
   }
 }
@@ -1378,7 +1378,7 @@ async function resume(){
       let api=null,err=null;try{api=await p2pJoin(c)}catch(e){err=e}
       if(recon!==tk){if(api)api.leave().catch(()=>{});return}
       if(api){recon=null;enterGuest(api,c);return}
-      if(err.kind==='none'){try{const a=await p2pHost(slotId(c,(l.S.gen||0)+1));if(recon!==tk){a.leave().catch(()=>{});return}recon=null;code=c;becomeHost(a,l.S,l.me);return}catch(e){}}
+      if(gone404(err)){try{const a=await p2pHost(slotId(c,(l.S.gen||0)+1));if(recon!==tk){a.leave().catch(()=>{});return}recon=null;code=c;becomeHost(a,l.S,l.me);return}catch(e){}}
       await nap(1500);
     }
     if(recon===tk){recon=null;toast('مش عارفين نوصل، اتأكد من النت وجرّب تاني');show('home')}
@@ -1404,21 +1404,83 @@ const pubK=()=>pubN+(cfg.game==='us'?10:0);
 const popts=()=>window.PEER_OPTS||{};
 const setP=(o,p)=>{for(const k in p){if(p[k]===null)delete o[k];else o[k]=JSON.parse(JSON.stringify(p[k]))}};
 const tx=(c,m)=>{try{c.open&&c.send(JSON.stringify(m))}catch(e){}};
+/* ---------- relay ----------
+   Two phones on different networks often cannot open a direct line. Then the table's messages go through the same public
+   MQTT brokers, enciphered with a key made from the table's code, under a topic name that does not show the code. */
+const RL=()=>window.RL_URLS||ONS,rlMem={};
+function chacha(k,c,n){
+  const s=Uint32Array.from([0x61707865,0x3320646e,0x79622d32,0x6b206574,...k,c,...n]),x=s.slice(),r=(v,b)=>v<<b|v>>>32-b;
+  const q=(a,b,c,d)=>{x[a]+=x[b];x[d]=r(x[d]^x[a],16);x[c]+=x[d];x[b]=r(x[b]^x[c],12);x[a]+=x[b];x[d]=r(x[d]^x[a],8);x[c]+=x[d];x[b]=r(x[b]^x[c],7)};
+  for(let i=0;i<10;i++){q(0,4,8,12);q(1,5,9,13);q(2,6,10,14);q(3,7,11,15);q(0,5,10,15);q(1,6,11,12);q(2,7,8,13);q(3,4,9,14)}
+  return x.map((v,i)=>v+s[i]);
+}
+function rlKey(id){
+  if(rlMem[id])return rlMem[id];let k=new Uint32Array(8);[...id].forEach((c,i)=>{k[i%8]=k[i%8]*131+c.charCodeAt(0)});
+  for(let i=0;i<3000;i++)k=chacha(k,i,[1,2,3]).slice(0,8);
+  return rlMem[id]={k,t:'domino-sayed-7k3xq9wm/r/'+[...chacha(k,0,[9,9,9]).slice(0,4)].map(v=>v.toString(16).padStart(8,'0')).join('')};
+}
+function rlMix(k,n,b){const o=new Uint8Array(b.length);for(let i=0;i<b.length;i+=64){const p=new Uint8Array(chacha(k,i/64+1,n).buffer);for(let j=i;j<i+64&&j<b.length;j++)o[j]=b[j]^p[j-i]}return o}
+function rlSeal(k,m){const n=crypto.getRandomValues(new Uint32Array(3)),b=rlMix(k,n,new TextEncoder().encode(JSON.stringify(m))),o=new Uint8Array(12+b.length);o.set(new Uint8Array(n.buffer));o.set(b,12);return o}
+function rlOpen(k,b){try{return JSON.parse(new TextDecoder().decode(rlMix(k,new Uint32Array(b.slice(0,12).buffer),b.slice(12))))}catch(e){return null}}
+function mqtt(url,topics,h){                                               // one broker line: h.up, h.down, h.msg(topic,bytes)
+  const enc=new TextEncoder(),dec=new TextDecoder(),str=x=>{const b=enc.encode(x);return[b.length>>8,b.length&255,...b]};
+  const pk=(t,b)=>{let n=b.length;const l=[t];do{let x=n&127;n>>=7;if(n)x|=128;l.push(x)}while(n);const o=new Uint8Array(l.length+b.length);o.set(l);o.set(b,l.length);return o};
+  let ws=null,ping=null,again=null,off=false,live=false;
+  const start=()=>{
+    if(off)return;let buf=new Uint8Array(0),w;try{w=ws=new WebSocket(url,'mqtt')}catch(e){return}w.binaryType='arraybuffer';
+    w.onopen=()=>w.send(pk(0x10,[...str('MQTT'),4,2,0,45,...str('dmr'+Math.random().toString(36).slice(2,14))]));
+    w.onmessage=e=>{
+      const d=new Uint8Array(e.data),t=new Uint8Array(buf.length+d.length);t.set(buf);t.set(d,buf.length);buf=t;
+      for(;;){
+        let n=0,m=1,i=1,b=128;while(i<buf.length&&i<5&&b&128){b=buf[i++];n+=(b&127)*m;m*=128}
+        if(b&128||buf.length<i+n)break;
+        const y=buf[0]>>4,q=buf.slice(i,i+n);buf=buf.slice(i+n);
+        if(y===2){if(q[1]){w.close();return}w.send(pk(0x82,[0,1,...topics.flatMap(t=>[...str(t),0])]));ping=setInterval(()=>{if(w.readyState===1)w.send(pk(0xc0,[]))},2e4)}
+        else if(y===9){live=true;h.up()}
+        else if(y===3){const l=q[0]*256+q[1];h.msg(dec.decode(q.subarray(2,2+l)),q.slice(2+l))}
+      }
+    };
+    w.onclose=()=>{clearInterval(ping);if(ws!==w)return;ws=null;if(live){live=false;h.down()}if(!off)again=setTimeout(start,2500)};
+  };
+  start();
+  return{pub:(t,b)=>{if(live&&ws&&ws.readyState===1){const a=str(t),o=new Uint8Array(a.length+b.length);o.set(a);o.set(b,a.length);ws.send(pk(0x30,o))}},
+    stop:()=>{off=true;clearTimeout(again);clearInterval(ping);const w=ws;ws=null;live=false;if(w)setTimeout(()=>{try{w.close()}catch(e){}},250)}};
+}
+function rlConn(peer,send){const f={};return{peer,open:true,on:(e,g)=>{f[e]=g},say:(e,x)=>{if(f[e])f[e](x)},send:d=>send({d}),
+  close(){if(this.open){send({x:1});this.gone()}},gone(){if(this.open){this.open=false;if(f.close)f.close()}}}}
+function relayHost(id,meet){
+  const{k,t}=rlKey(id),l=RL().map((u,b)=>{const m=new Map(),end=()=>{[...m.values()].forEach(c=>c.gone());m.clear()};
+    const q=mqtt(u,[t+'/u'],{up(){},down:end,msg:(_,x)=>{const g=rlOpen(k,x);if(!g||!/^[a-z0-9]{8,20}$/.test(g.f))return;const say=y=>q.pub(t+'/d/'+g.f,rlSeal(k,y));let c=m.get(g.f);
+      if(g.o){if(c)return;if(m.size>20)return;c=rlConn('r'+b+g.f,say);m.set(g.f,c);meet(c);c.say('open')}
+      else if(!c)say({x:1});else if(g.x){m.delete(g.f);c.gone()}else if(g.d)c.say('data',g.d)}});return q});
+  return{stop:()=>l.forEach(q=>q.stop())};
+}
+function relayJoin(ids,meet){                                              // meet(conn,slot) for every slot on every broker
+  const me=(Math.random().toString(36)+Math.random().toString(36)).replace(/[^a-z0-9]/g,'').slice(2,18),l=RL().map((u,b)=>{
+    const cs=ids.map(id=>{const{k,t}=rlKey(id),o={k,t};o.c=rlConn('r'+b+t,m=>q.pub(t+'/u',rlSeal(k,{f:me,...m})));return o});let once=false;
+    const q=mqtt(u,cs.map(o=>o.t+'/d/'+me),{up(){if(once)return;once=true;for(const o of cs){meet(o.c);q.pub(o.t+'/u',rlSeal(o.k,{f:me,o:1}))}},down(){cs.forEach(o=>o.c.gone())},
+      msg:(p,x)=>{const o=cs.find(o=>p.startsWith(o.t)),m=o&&rlOpen(o.k,x);if(!m)return;if(m.x)o.c.gone();else if(m.d)o.c.say('data',m.d)}});
+    return{q,cs}});
+  return{keep:c=>l.forEach(x=>{if(!x.cs.some(o=>o.c===c))x.q.stop()}),stop:()=>l.forEach(x=>x.q.stop())};
+}
 function p2pHost(id){return peerLib().then(Peer=>new Promise((res,rej)=>{
-  const pr=new Peer(id,popts()),conns=new Map(),mine={},fns=[];let ok=false,bye=false,prev=Date.now();
+  const conns=new Map(),mine={},fns=[];let pr=null,rl=null,ok=false,bye=false,prev=Date.now(),hid=0;
   const list=()=>[{peer:id,presence:mine,sameTab:true,kind:'viewer'},...[...conns.values()].map(c=>({peer:c.peer,presence:c.pres||{},sameTab:false,kind:'viewer'}))];
   const fire=()=>{const ps=list();fns.forEach(f=>f({peers:ps}))};
   const drop=c=>{if(conns.get(c.peer)===c){conns.delete(c.peer);try{c.close()}catch(e){}fire()}};
   const beat=setInterval(()=>{const now=Date.now(),slept=now-prev>BEAT*2.5;prev=now;
-    if(pr.disconnected&&!pr.destroyed)try{pr.reconnect()}catch(e){}
+    if(ok&&!bye){if(pr.destroyed)line();else if(pr.disconnected)try{pr.reconnect()}catch(e){}}
     for(const c of[...conns.values()]){if(slept)c.last=now;tx(c,{t:'i'});if(now-c.last>DEAD)drop(c)}},BEAT);
+  /* back from another app: the line to the server may be dead without saying so, so open it again */
+  const seenAgain=()=>{if(document.hidden){hid=Date.now();return}if(hid&&Date.now()-hid>15e3&&ok&&!bye&&!pr.destroyed)try{if(!pr.disconnected)pr.disconnect();pr.reconnect()}catch(e){}hid=0};
+  document.addEventListener('visibilitychange',seenAgain);
   const api={presence:async p=>{setP(mine,p);conns.forEach(c=>tx(c,{t:'d',p}))},
     onPeers:f=>{fns.push(f);setTimeout(fire,0)},
-    leave:async()=>{clearInterval(beat);fns.length=0;bye=true;conns.forEach(c=>tx(c,{t:'bye'}));try{pr.disconnect()}catch(e){}setTimeout(()=>{try{pr.destroy()}catch(e){}},300)}};
-  const fail=e=>{if(ok)return;ok=true;clearInterval(beat);try{pr.destroy()}catch(x){}rej(e)};
-  pr.on('open',()=>{if(!ok){ok=true;res(api)}});
-  pr.on('error',fail);setTimeout(()=>fail(new Error('timeout')),12000);
-  pr.on('connection',c=>{
+    leave:async()=>{clearInterval(beat);document.removeEventListener('visibilitychange',seenAgain);fns.length=0;bye=true;conns.forEach(c=>tx(c,{t:'bye'}));if(rl)rl.stop();try{pr.disconnect()}catch(e){}setTimeout(()=>{try{pr.destroy()}catch(e){}},300)}};
+  const fail=e=>{if(ok||bye)return;bye=true;clearInterval(beat);document.removeEventListener('visibilitychange',seenAgain);try{pr.destroy()}catch(x){}rej(e)};
+  const line=()=>{pr=new Peer(id,popts());pr.on('open',()=>{if(!ok&&!bye){ok=true;rl=relayHost(id,meet);res(api)}});pr.on('error',fail);pr.on('connection',c=>meet(c))};
+  setTimeout(()=>fail(new Error('timeout')),12000);
+  const meet=c=>{
     if(bye){c.close();return}
     c.on('open',()=>{if(bye){c.close();return}c.last=Date.now();conns.set(c.peer,c);if(mine.st)mine.st.now=Date.now();tx(c,{t:'h',p:mine})});
     c.on('data',d=>{c.last=Date.now();try{const m=JSON.parse(d);
@@ -1426,36 +1488,44 @@ function p2pHost(id){return peerLib().then(Peer=>new Promise((res,rej)=>{
       else if(m.t==='bye')drop(c)}catch(e){}});
     c.t0=performance.now();
     c.on('close',()=>drop(c));
-  });
+  };
+  line();
 }))}
-/* the table's host may sit in any of 4 id slots (host changes move it on): try all, take the newest */
-function p2pJoin(tbl,above=-1){return peerLib().then(Peer=>new Promise((res,rej)=>{
-  const pr=new Peer(popts()),mine={},fns=[],hits=[];let hostP=null,c=null,done=false,open=false,left=0,soon=null,beat=null,last=0,prev=0;
+/* the table's host may sit in any of 4 id slots (host changes move it on): try all, take the newest. The relay is asked at the same
+   time, and used only when no direct line opens. Fails with 'none' (nobody has the code), 'far' (the table is there but
+   did not answer) or 'net' */
+function p2pJoin(tbl,above=-1,patient=false){return peerLib().then(Peer=>new Promise((res,rej)=>{
+  const pr=new Peer(popts()),mine={},fns=[],hits=[];let hostP=null,c=null,done=false,open=false,left=0,soon=null,t0=Date.now(),beat=null,last=0,prev=0;
   const list=()=>{const a=[{peer:pr.id,presence:mine,sameTab:true,kind:'viewer'}];if(hostP)a.push({peer:c.peer,presence:hostP,sameTab:false,kind:'viewer'});return a};
   const fire=()=>{const ps=list();fns.forEach(f=>f({peers:ps}))};
   const cut=()=>{if(!hostP)return;hostP=null;clearInterval(beat);fire()};
   const api={presence:async p=>{setP(mine,p);tx(c,{t:'u',p})},
     onPeers:f=>{fns.push(f);setTimeout(fire,0)},
-    leave:async()=>{clearInterval(beat);fns.length=0;tx(c,{t:'bye'});setTimeout(()=>{try{pr.destroy()}catch(e){}},300)}};
-  const fail=k=>{if(done)return;done=true;try{pr.destroy()}catch(x){}rej({kind:k})};
-  const settle=()=>{if(done)return;const b=hits.filter(h=>h.g>above).sort((x,y)=>y.g-x.g)[0];if(!b)return fail('none');
+    leave:async()=>{clearInterval(beat);fns.length=0;tx(c,{t:'bye'});rj.stop();setTimeout(()=>{try{pr.destroy()}catch(e){}},300)}};
+  const fail=k=>{if(done)return;done=true;rj.stop();try{pr.destroy()}catch(x){}rej({kind:k})};
+  const settle=()=>{if(done)return;const b=hits.filter(h=>h.g>above).sort((x,y)=>y.g-x.g||x.r-y.r)[0];if(!b)return fail(left>0?'far':'none');
     done=true;c=b.c;hostP=b.p;last=prev=Date.now();for(const h of hits)if(h!==b)try{h.c.close()}catch(e){}
+    if(b.r)rj.keep(c);else rj.stop();
     beat=setInterval(()=>{const now=Date.now();if(now-prev>BEAT*2.5)last=Math.max(last,now-DEAD+BEAT);prev=now;tx(c,{t:'i'});if(now-last>DEAD)cut()},BEAT);
     res(api)};
-  pr.on('open',()=>{if(open||done)return;open=true;
-    for(let i=0;i<4;i++){if(above>=0&&i===above%4)continue;left++;
-      const k=pr.connect(slotId(tbl,i),{reliable:true});
+  const slots=[0,1,2,3].filter(i=>!(above>=0&&i===above%4));
+  /* nobody at the server: give the relay a moment to answer too */
+  const empty=()=>{if(hits.length)settle();else setTimeout(settle,Math.max(0,2500-(Date.now()-t0)))};
+  const hook=(k,r)=>{
       k.on('data',d=>{let m;try{m=JSON.parse(d)}catch(e){return}
-        if(!done){if(m.t==='h'&&m.p.st&&!hits.some(h=>h.c===k)){hits.push({c:k,p:m.p,g:m.p.st.gen||0});left--;if(left<=0)settle();else if(!soon)soon=setTimeout(settle,1500)}
+        if(!done){if(m.t==='h'&&m.p.st&&!hits.some(h=>h.c===k)){hits.push({c:k,p:m.p,g:m.p.st.gen||0,r});if(r){setTimeout(settle,3000);return}left--;if(left<=0)settle();else if(!soon)soon=setTimeout(settle,1500)}
           else if(m.t==='h'||m.t==='d'){const h=hits.find(h=>h.c===k);if(h)m.t==='h'?h.p=m.p:setP(h.p,m.p)}return}
         if(k!==c)return;last=Date.now();
         if(m.t==='h'){hostP=m.p;fire()}else if(m.t==='d'&&hostP){setP(hostP,m.p);fire()}else if(m.t==='bye')cut();else if(m.t==='dup'){clearInterval(beat);hostP=null;if(role==='guest'&&nr===api){leave();toast('اللعبة اتفتحت من مكان تاني')}}});
       k.on('close',()=>{if(done&&k===c)cut()});
-    }
-    setTimeout(settle,5000);
+  };
+  const rj=relayJoin(slots.map(i=>slotId(tbl,i)),k=>hook(k,1));
+  pr.on('open',()=>{if(open||done)return;open=true;
+    for(const i of slots){left++;hook(pr.connect(slotId(tbl,i),{reliable:true}),0)}
+    setTimeout(settle,patient?10000:5000);
   });
-  pr.on('error',e=>{if(e&&e.type==='peer-unavailable'){left--;if(!done&&left<=0)settle()}else if(!done&&!hits.length)fail('net')});
-  setTimeout(()=>{if(!open)fail('net')},10000);
+  pr.on('error',e=>{if(e&&e.type==='peer-unavailable'){left--;if(!done&&left<=0)empty()}else if(!done&&!hits.length)setTimeout(()=>{if(!done)hits.length?settle():fail('net')},Math.max(0,5000-(Date.now()-t0)))});
+  setTimeout(()=>{if(!open)hits.length?settle():fail('net')},10000);
 }))}
 function askLobby(){return peerLib().then(Peer=>new Promise(res=>{
   const pr=new Peer(popts());let done=false;const end=v=>{if(done)return;done=true;try{pr.destroy()}catch(e){}res(v)};
@@ -1476,7 +1546,7 @@ async function p2pMatch(){
     if(mm!==my)return;
     $('sTxt').textContent='بندوّر على ترابيزة مفتوحة…';
     const c=await askLobby();if(mm!==my)return;
-    if(c){mm=null;joinTable(c);return}
+    if(c){mm=null;joinTable(c,true);return}
     code=rc();const lp=await claimLobby();
     if(mm!==my){if(lp)try{lp.destroy()}catch(e){}return}
     if(lp){lobbyPeer=lp;mm=null;hostTable(true,code);return}
@@ -1551,9 +1621,6 @@ if(P2P)ONS.forEach((u,k)=>onlineVia(k));
 const SRC='https://raw.githubusercontent.com/melsayed1003/domino/main/index.html';
 let updHtml='',updAt=0,updLater=0;
 const verOf=(h,k)=>+((h.match(new RegExp('\\b'+k+'=(\\d+)'))||[])[1]||0);
-const bullets=(id,l)=>{$(id).innerHTML=(Array.isArray(l)?l:[]).map(x=>`<li>${esc(x)}</li>`).join('')};
-/* first start after an update: say so, and list what changed */
-function showNews(){const old=store.get('dom-ver');store.set('dom-ver',APPV);if(old===String(APPV)||(!old&&!store.get('dom-name')))return;$('newsV').textContent='إنت دلوقتي على إصدار '+APPV;bullets('newsL',NEWS);$('news').hidden=false}
 async function checkUpdate(asked){
   if(!window.Droid)return;
   if(asked||Date.now()-updAt>6e5||!updAt){
@@ -1569,14 +1636,12 @@ async function checkUpdate(asked){
   if(['start','prof','gsel','home'].every(i=>$(i).hidden)||(!asked&&updLater===verOf(updHtml,'APPV')))return; // never interrupt a game
   const apk=verOf(updHtml,'NEEDAPK')>window.Droid.apk();
   $('updTxt').textContent=apk?'الإصدار ده محتاج تنزّل ملف التطبيق الجديد وتوافق على تثبيته.':'هيتحدّث في ثواني من جوه اللعبة، من غير تثبيت.';
-  let nw=[];try{nw=JSON.parse((updHtml.match(/const NEWS=(\[.*?\]);/)||[])[1]||'[]')}catch(e){}
-  bullets('updL',nw);$('verTxt').textContent='فيه تحديث جديد، دوس هنا';$('verTxt').style.color='var(--gold)';
+  $('verTxt').textContent='فيه تحديث جديد، دوس هنا';$('verTxt').style.color='var(--gold)';
   $('updGo').textContent=apk?'نزّل الإصدار الجديد':'حدّث دلوقتي';$('updGo').dataset.apk=apk?1:'';$('upd').hidden=false;
 }
 $('updGo').onclick=()=>{if($('updGo').dataset.apk){window.Droid.openApk();return}if(!$('updB').hidden)return;
   $('updGo').textContent='بيتحدّث…';$('updB').hidden=false;$('updNo').hidden=true;
   setTimeout(()=>{if(!window.Droid.save(updHtml)){$('upd').hidden=$('updB').hidden=true;$('updNo').hidden=false;toast('التحديث ما اتحفظش، جرّب تاني')}},1500)};
-$('newsOk').onclick=()=>{$('news').hidden=true};
 $('updNo').onclick=()=>{updLater=verOf(updHtml,'APPV');$('upd').hidden=true};
 $('verTxt').onclick=()=>checkUpdate(true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
@@ -1675,7 +1740,7 @@ $('bDraw').onclick=$('pile').onclick=doDraw;
 $('pickBox').onclick=e=>{const b=e.target.closest('[data-w]');if(b&&!b.disabled)sendVote(+b.dataset.w)};
 $('quitNo').onclick=()=>{$('quit').hidden=true};$('quitYes').onclick=()=>{$('quit').hidden=true;leave()};
 /* Android back button: true = handled here */
-window.domBack=()=>{if(!$('rate').hidden){toast('قول رأيك الأول، مرة واحدة بس');return true}if(pausedAt){pause(false);return true}for(const i of['news','upd','mch','chat','looks','opts','quit','sheet'])if(!$(i).hidden){$(i).hidden=true;return true}if(!$('game').hidden){askQuit();return true}if(!$('lobby').hidden){leave();return true}if(!$('search').hidden){$('sCancel').click();return true}if(!$('home').hidden){show('gsel');return true}if(!$('gsel').hidden||(!$('prof').hidden&&!isNew())){$('prof').hidden?goStart():$('pBack').click();return true}return false};
+window.domBack=()=>{if(!$('rate').hidden){toast('قول رأيك الأول، مرة واحدة بس');return true}if(pausedAt){pause(false);return true}for(const i of['upd','mch','chat','looks','opts','quit','sheet'])if(!$(i).hidden){$(i).hidden=true;return true}if(!$('game').hidden){askQuit();return true}if(!$('lobby').hidden){leave();return true}if(!$('search').hidden){$('sCancel').click();return true}if(!$('home').hidden){show('gsel');return true}if(!$('gsel').hidden||(!$('prof').hidden&&!isNew())){$('prof').hidden?goStart():$('pBack').click();return true}return false};
 $('gsel').onclick=e=>{const b=e.target.closest('[data-g]');if(b){setGame(b.dataset.g);show('home');drawMe();homeResume();checkUpdate()}};$('gName').onclick=()=>show('gsel');
 $('bMatch').onclick=()=>{$('mch').hidden=false};$('mchNo').onclick=()=>{$('mch').hidden=true};
 $('mch').onclick=e=>{const b=e.target.closest('[data-n]');if(b)startMatch(+b.dataset.n)};
@@ -1738,7 +1803,7 @@ if(window.claude&&window.claude.use){
 
 const start=d=>{if(d&&d.S&&d.S.up){S=d.S;role='local';me=0;spect=false;render();schedule()}};
 homeResume();
-if(window.Droid){$('verTxt').hidden=false;$('verTxt').textContent='إصدار '+APPV+' · دوّر على تحديث';window.Droid.ok();showNews();checkUpdate()}
+if(window.Droid){$('verTxt').hidden=false;$('verTxt').textContent='إصدار '+APPV+' · دوّر على تحديث';window.Droid.ok();checkUpdate()}
 window.claude?.hot?.snapshot(()=>role==='local'&&S?{S}:{});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
