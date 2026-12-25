@@ -47,7 +47,7 @@ jobs:
               minSdk 24
               targetSdk 34
               versionCode ${{ github.run_number }} + 10
-              versionName '2.4'
+              versionName '2.5'
             }
             // always the same key, so every new version installs over the last one
             signingConfigs {
@@ -83,6 +83,8 @@ jobs:
           cat > app/src/main/java/com/domino/app/MainActivity.java <<'EOF'
           package com.domino.app;
           import android.app.Activity;
+          import android.content.ClipData;
+          import android.content.ClipboardManager;
           import android.content.Intent;
           import android.content.SharedPreferences;
           import android.graphics.Color;
@@ -100,6 +102,7 @@ jobs:
             static final String APK = "https://github.com/melsayed1003/domino/releases/latest/download/Domino.apk";
             WebView w;
             SharedPreferences p;
+            ClipboardManager clip;
             int code;
             ValueCallback<Uri[]> chosen;
             @Override protected void onActivityResult(int q, int r, Intent d) {
@@ -114,6 +117,7 @@ jobs:
               getWindow().setNavigationBarColor(Color.rgb(31, 18, 9));
               getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
               p = getSharedPreferences("upd", MODE_PRIVATE);
+              clip = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
               try { code = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { code = 0; }
               w = new WebView(this);
               w.setBackgroundColor(Color.rgb(59, 36, 21));
@@ -150,6 +154,11 @@ jobs:
             }
             class Droid {
               @JavascriptInterface public int apk() { return code; }
+              // the table code's copy and paste buttons
+              @JavascriptInterface public void copy(String t) { try { clip.setPrimaryClip(ClipData.newPlainText("domino", t)); } catch (Exception e) { } }
+              @JavascriptInterface public String paste() {
+                try { ClipData d = clip.getPrimaryClip(); return d == null || d.getItemCount() == 0 ? "" : String.valueOf(d.getItemAt(0).coerceToText(MainActivity.this)); } catch (Exception e) { return ""; }
+              }
               @JavascriptInterface public void ok() { p.edit().putBoolean("trying", false).commit(); }
               @JavascriptInterface public void openApk() { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(APK))); }
               @JavascriptInterface public boolean save(String html) {

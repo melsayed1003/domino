@@ -10,7 +10,7 @@
 <style>
 :root{--tf:#f7f1e3;--ts:#b5a383;--tl:#8d7c5f;--tp:#1b130c;--td:#c9a25a;--b1:#fffaf0;--b2:#e6dac0;--be:#b9a67f;--bm:rgba(150,115,60,.55);
 --tbl:repeating-linear-gradient(94deg,rgba(0,0,0,.045) 0 3px,transparent 3px 12px),radial-gradient(ellipse at 50% 45%,#b87d47,#8d5932 58%,#69401f);--r1:#3a2010;--r2:#c08a52;--dk1:#4a2c16;--dk2:#311b0c;color-scheme:dark;--bg:#21130a;--wood:#6e4526;--ivory:#f7f1e3;--us:#2ec4b6;--them:#ff6b4a;--third:#b9a1ff;--gold:#f6c44f;--ink:#f7f1e3;--mute:#cbb79a;--panel:rgba(0,0,0,.28)}
-*{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y}
+*{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
 html,body{margin:0;min-height:100%}
 body{background:radial-gradient(130% 90% at 50% 20%,#4a2b16,var(--bg) 60%,#160c05);background-attachment:fixed;color:var(--ink);font:16px/1.5 Cairo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
@@ -84,6 +84,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:8px 14px;border
 .priv{background:var(--panel);border-radius:18px;padding:14px;display:grid;gap:10px;text-align:start}
 .priv h3{margin:0;font-size:16px}
 .row{display:flex;gap:8px}.row>input{flex:1}.row>button{flex:none}
+.cdr{display:flex;align-items:center;justify-content:center;gap:14px}.cpb{display:grid;place-items:center;align-content:center;gap:1px;min-width:52px;min-height:52px;padding:4px 8px;border-radius:14px;color:var(--gold);background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1.5px rgba(246,196,79,.45);font-size:12px;font-weight:700;line-height:1.2}.cpb svg{width:22px;height:22px}.cpb:active{transform:scale(.95)}
 #code{direction:ltr;text-align:center;letter-spacing:.2em;text-transform:lowercase}
 details{text-align:start;background:var(--panel);border-radius:16px;padding:6px 16px}
 summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
@@ -101,7 +102,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 <div class="priv" id="privBox">
 <h3>ترابيزة خاصة مع أصحابك</h3>
 <button class="btn alt" id="bHost">اعمل ترابيزة وهات الكود</button>
-<div class="row"><input id="code" placeholder="كود" maxlength="6" autocomplete="off" aria-label="كود الترابيزة"><button class="btn alt" id="bJoin">ادخل</button></div>
+<div class="row"><input id="code" placeholder="كود" maxlength="6" autocomplete="off" aria-label="كود الترابيزة"><button class="cpb" id="cPaste" aria-label="الصق الكود"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H6.500a2 2 0 00-2 2v12a2 2 0 002 2h11a2 2 0 002-2V7a2 2 0 00-2-2H16"/><rect x="8" y="3" width="8" height="4" rx="1.500"/><path d="M12 11v6M9.500 14.500L12 17l2.500-2.500"/></svg><span>لصق</span></button><button class="btn alt" id="bJoin">ادخل</button></div>
 </div>
 <p class="note" id="onNote">بنجهّز اللعب أونلاين…</p>
 <button class="btn alt" id="hLook">شكل الترابيزة والورق</button>
@@ -171,7 +172,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 .lk{display:flex;gap:8px}.lk input{flex:1;direction:ltr;font-size:13px}.lk .btn{flex:none}
 </style>
 <div class="lw">
-<div class="lhead"><p class="note" id="lKind">كود الترابيزة</p><div id="lCode">----</div></div>
+<div class="lhead"><p class="note" id="lKind">كود الترابيزة</p><div class="cdr"><div id="lCode">----</div><button class="cpb" id="cCopy" aria-label="انسخ الكود"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.500 15H5a2 2 0 01-2-2V5a2 2 0 012-2h8a2 2 0 012 2v.500"/></svg><span>نسخ</span></button></div></div>
 <div class="lk" id="lLinkRow"><input id="lLink" readonly aria-label="لينك الترابيزة"><button class="btn" id="lCopy">كوبي لينك</button></div>
 <p class="note" id="lHelp"></p>
 <div id="seats"></div>
@@ -448,7 +449,7 @@ textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 14px;border-ra
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=24,NEEDAPK=10;
+const APPV=25,NEEDAPK=10;
 const NEWS=[];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
@@ -1223,6 +1224,21 @@ function sendSig(n,x){
   else{S.sig[me]={n,x,k:Date.now()};bump()}
   toast('وصلت لشريكك');
 }
+/* the table's code goes to the clipboard and back; no other text on the screen can be taken */
+function copyCode(){
+  const t=$('lCode').textContent.trim(),ok=()=>toast('الكود اتنسخ، ابعته لصاحبك'),old=()=>{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(x);x.select();let r=false;try{r=document.execCommand('copy')}catch(e){}x.remove();r?ok():toast('النسخ مش متاح، اكتب الكود لصاحبك: '+t)};
+  if(!/^[a-z0-9]{3,6}$/.test(t))return;
+  if(window.Droid&&window.Droid.copy){window.Droid.copy(t);ok();return}
+  try{navigator.clipboard.writeText(t).then(ok,old)}catch(e){old()}
+}
+async function pasteCode(){
+  let t=null;try{t=window.Droid&&window.Droid.paste?window.Droid.paste():await navigator.clipboard.readText()}catch(e){}
+  if(t==null){$('code').focus();toast('دوس مطوّل جوه الخانة واختار لصق');return}
+  const w=latin(t).match(/(?<![a-z0-9])[a-z0-9]{4}(?![a-z0-9])/g)||[],c=w[w.length-1];                // the code alone, or inside a message
+  if(!c){toast('مفيش كود منسوخ. انسخ الكود الأول');return}
+  $('code').value=c;toast('الكود اتحط، دوس ادخل');
+}
+const latin=t=>String(t||'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).toLowerCase();
 function copyText(t,inp){const ok=()=>toast('اتنسخ اللينك — ابعته لأصحابك');const fb=()=>{if(inp){inp.focus();inp.select()}toast('اضغط مطوّل على اللينك وانسخه')};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
 
 /* ---------- online ----------
@@ -1303,7 +1319,7 @@ function enterGuest(api,c){code=c;role='guest';S=null;resetChat();me=-1;spect=tr
 const gone404=e=>!!e&&(e.kind==='none'||e.kind==='far');
 async function joinTable(c,quick){
   if(!room&&!P2P)return;
-  c=String(c||'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<3){toast('اكتب الكود صح');return}
+  c=latin(c).replace(/[^a-z0-9]/g,'');if(c.length<3){toast('اكتب الكود صح');return}
   lobbyWait(c,'بنوصل للترابيزة…');const tk=recon={};
   let api;const t0=Date.now();
   if(!P2P)try{api=await room.join('dom-'+c)}catch(e){if(recon===tk){toast('مش عارفين نوصل، اتأكد من النت');show('home')}return}
@@ -1749,6 +1765,8 @@ $('bMatch').onclick=()=>{$('mch').hidden=false};$('mchNo').onclick=()=>{$('mch')
 $('mch').onclick=e=>{const b=e.target.closest('[data-n]');if(b)startMatch(+b.dataset.n)};
 $('sCancel').onclick=()=>{mm=null;dropLobby();advertise();show('home')};
 $('bHost').onclick=()=>hostTable(false);
+$('cCopy').onclick=copyCode;$('cPaste').onclick=pasteCode;
+for(const g of['copy','cut','contextmenu','selectstart','dragstart'])document.addEventListener(g,e=>{const t=e.target.nodeType===1?e.target:e.target.parentElement;if(!(t&&t.closest('input,textarea')))e.preventDefault()});
 $('bJoin').onclick=()=>joinTable($('code').value);
 $('code').addEventListener('keydown',e=>{if(e.key==='Enter')joinTable($('code').value)});
 $('lCopy').onclick=()=>copyText($('lLink').value,$('lLink'));
