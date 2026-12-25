@@ -185,7 +185,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 <div class="lk" id="lLinkRow"><input id="lLink" readonly aria-label="لينك الترابيزة"><button class="btn" id="lCopy">كوبي لينك</button></div>
 <p class="note" id="lHelp"></p>
 <div id="seats"></div>
-<div class="lvc" data-vc hidden><button class="vb" data-v="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0013 0M12 18v3"/><path class="off" d="M4 4l16 16"/></svg><span></span></button><button class="vb" data-v="ear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-2.500a8 8 0 0116 0V15"/><rect x="3" y="14" width="4.500" height="6.500" rx="2"/><rect x="16.500" y="14" width="4.500" height="6.500" rx="2"/><path class="off" d="M4 4l16 16"/></svg><span></span></button></div>
+<div class="lvc" data-vc hidden><button class="vb" data-v="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0013 0M12 18v3"/><path class="off" d="M4 4l16 16"/></svg><span></span></button><button class="vb" data-v="ear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-2.500a8 8 0 0116 0V15"/><rect x="3" y="14" width="4.500" height="6.500" rx="2"/><rect x="16.500" y="14" width="4.500" height="6.500" rx="2"/><path class="off" d="M4 4l16 16"/></svg><span></span></button><button class="vb dv" data-v="dev" aria-label="مصدر الصوت" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L4 7l3 3M4 7h13a3 3 0 010 6M17 20l3-3-3-3M20 17H7a3 3 0 010-6"/></svg></button></div>
 <p id="lCount"></p>
 <div id="lChips"></div>
 <button class="btn us" id="lInv" hidden>ادعي صاحب من اللعبة</button>
@@ -280,6 +280,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 .avg{display:flex;align-items:center;justify-content:center;gap:8px}.avg b{color:var(--gold);font-size:18px}.avg small{color:var(--mute);font-size:13px;font-weight:600}.st{position:relative;font-size:22px;line-height:1;letter-spacing:2px;color:rgba(247,241,227,.22);white-space:nowrap}.st i{position:absolute;top:0;inset-inline-start:0;overflow:hidden;color:var(--gold);font-style:normal}
 .mrow{display:flex;align-items:flex-start;gap:6px}.grow{flex:1}.vc,.lvc{display:flex;gap:6px}.vb{display:grid;place-items:center;background:var(--us);color:#062521;border-radius:50%;width:42px;height:42px;flex:none}.vb svg{width:22px;height:22px}.vb .off{display:none}.vb[aria-pressed=false]{background:rgba(0,0,0,.3);color:#e9b0a3;box-shadow:inset 0 0 0 1.5px rgba(255,107,74,.55)}.vb[aria-pressed=false] .off{display:inline}
 .stp{margin:0;padding:10px 34px 10px 14px;text-align:start;background:rgba(0,0,0,.25);border-radius:14px;font-weight:700;font-size:15px;line-height:1.9}
+.vb.dv{background:rgba(247,241,227,.12);color:var(--gold)}.lvc .vb.dv{flex:0 0 56px}
 .lvc .vb{flex:1;width:auto;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px}
 .pl.mic .av::after{content:"🎤";position:absolute;top:-5px;inset-inline-start:-6px;width:20px;height:20px;border-radius:50%;background:var(--us);font-size:11px;line-height:20px;text-shadow:none}.pl.talk .av{box-shadow:inset 0 0 0 3px var(--c),0 0 0 4px var(--us),0 0 16px var(--us)}
 section:not([hidden])>.hw,section:not([hidden])>.lw,.ov:not([hidden])>.card{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}.btn,.socb,.tb,.vb,.gc,.mecard,.seat{transition:transform .1s,background .2s,opacity .2s}.btn:active,.socb:active,.tb:active,.vb:active,.gc:active,.mecard:active{transform:scale(.97)}.dragt{will-change:transform}
@@ -381,7 +382,7 @@ textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 14px;border-ra
 <div id="revBox" hidden></div>
 <div class="mebar" id="mebar"><div class="av" id="myAv" style="--c:var(--us)">؟</div><span class="crd" id="myCrd" hidden>كارت</span><div id="msg"></div><button class="btn" id="bCard" hidden>كارت!</button><div id="cd" hidden></div>
 </div>
-</div><div class="vc" data-vc hidden><button class="vb" data-v="mic" aria-label="المايك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0013 0M12 18v3"/><path class="off" d="M4 4l16 16"/></svg></button><button class="vb" data-v="ear" aria-label="صوت الناس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-2.500a8 8 0 0116 0V15"/><rect x="3" y="14" width="4.500" height="6.500" rx="2"/><rect x="16.500" y="14" width="4.500" height="6.500" rx="2"/><path class="off" d="M4 4l16 16"/></svg></button></div></div>
+</div><div class="vc" data-vc hidden><button class="vb" data-v="mic" aria-label="المايك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0013 0M12 18v3"/><path class="off" d="M4 4l16 16"/></svg></button><button class="vb" data-v="ear" aria-label="صوت الناس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-2.500a8 8 0 0116 0V15"/><rect x="3" y="14" width="4.500" height="6.500" rx="2"/><rect x="16.500" y="14" width="4.500" height="6.500" rx="2"/><path class="off" d="M4 4l16 16"/></svg></button><button class="vb dv" data-v="dev" aria-label="مصدر الصوت" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L4 7l3 3M4 7h13a3 3 0 010 6M17 20l3-3-3-3M20 17H7a3 3 0 010-6"/></svg></button></div></div>
 <span class="tmr" id="myT" hidden><i></i></span>
 <div class="tools" id="tools">
 <button class="tb" id="bChat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c5 0 9 3 9 7s-4 7-9 7c-1 0-2-.1-3-.4L4 20l1.300-4C3.900 14.700 3 13 3 11c0-4 4-7 9-7z"/><path d="M8.500 11h.01M12 11h.01M15.500 11h.01"/></svg><span>الشات</span><b class="bdg" id="chN" hidden></b></button>
@@ -495,6 +496,10 @@ textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 14px;border-ra
 <button class="btn" id="rtGo">ابعت</button><p class="note">بنسألك مرة واحدة بس.</p>
 </div></div>
 
+<div class="ov" id="devs" hidden><div class="card" role="dialog" aria-label="مصدر الصوت">
+<h2 style="font-size:30px">تتكلم وتسمع منين؟</h2><div id="dvL" style="display:grid;gap:10px"></div><button class="btn alt" id="dvX">رجوع</button>
+</div></div>
+
 <div class="ov" id="micOld" hidden><div class="card" role="dialog" aria-label="المايك">
 <h2 style="font-size:30px">المايك محتاج النسخة الجديدة</h2>
 <p style="margin:0;font-weight:700">تثبيت مرة واحدة بس، فوق النسخة اللي عندك. اسمك وأصحابك زي ما هم، ومكانك في الترابيزة محفوظ وبوت هيلعب مكانك لحد ما ترجع.</p>
@@ -514,7 +519,7 @@ textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 14px;border-ra
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=30,NEEDAPK=10;
+const APPV=31,NEEDAPK=10;
 const NEWS=[];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
@@ -1404,7 +1409,7 @@ const CID=store.get('dom-cid')||(()=>{const c=Array.from({length:4},()=>Math.ran
 /* ---------- voice, for private tables only ----------
    Everyone at the table has a second PeerJS id just for sound; the host shares the list. Whoever opens the mic calls each
    of the others directly, so nothing is recorded or passes through the game. Calls are answered only from people seated. */
-const V={peer:null,id:'',mic:null,on:false,ear:store.get('dom-ear')!=='0',out:new Map(),inn:new Map(),map:{},busy:false};
+const V={peer:null,id:'',mic:null,on:false,ear:store.get('dom-ear')!=='0',out:new Map(),inn:new Map(),map:{},busy:false,dev:'',plain:false,devs:[],sig:null,swap:0};
 const MICAPK=36;                                                           // first app build that may ask for the microphone
 const canVoice=()=>P2P&&!!S&&online()&&!S.pub&&!spect;
 const myVp=()=>V.id?{id:V.id,m:V.on?1:0}:null,okVp=v=>!!v&&typeof v.id==='string'&&/^[\w-]{8,64}$/.test(v.id);
@@ -1414,7 +1419,7 @@ const liveMic=()=>{if(V.mic)V.mic.getAudioTracks().forEach(t=>t.enabled=V.on&&!d
 const hush=(m,k)=>{const x=m.get(k);if(!x)return;m.delete(k);try{x.c.close()}catch(e){}if(x.a){x.a.pause();x.a.srcObject=null}};
 function voiceStop(){
   if(V.mic)V.mic.getTracks().forEach(t=>t.stop());for(const m of[V.out,V.inn])for(const k of[...m.keys()])hush(m,k);
-  const p=V.peer;V.peer=null;V.id='';V.mic=null;V.on=false;V.map={};if(p)try{p.destroy()}catch(e){}drawVoice();
+  const p=V.peer;V.peer=null;V.id='';V.mic=null;V.on=false;V.map={};V.dev='';V.plain=false;V.sig=null;$('devs').hidden=true;if(p)try{p.destroy()}catch(e){}drawVoice();
 }
 function voiceStart(){
   if(V.busy||V.peer)return;V.busy=true;
@@ -1441,25 +1446,89 @@ function syncVoice(){                                                      // ca
 }
 function drawVoice(){
   const on=canVoice();document.querySelectorAll('[data-vc]').forEach(e=>e.hidden=!on);
-  document.querySelectorAll('[data-v]').forEach(b=>{const m=b.dataset.v==='mic',v=m?V.on:V.ear,t=b.querySelector('span');b.setAttribute('aria-pressed',v);if(t)t.textContent=m?(v?'المايك شغال':'المايك مقفول'):(v?'سامع الناس':'صوت الناس مقفول')});
+  document.querySelectorAll('[data-v=dev]').forEach(b=>b.hidden=!V.mic||!V.devs.some(d=>EXTRA.test(d.label)));
+  document.querySelectorAll('[data-v=mic],[data-v=ear]').forEach(b=>{const m=b.dataset.v==='mic',v=m?V.on:V.ear,t=b.querySelector('span');b.setAttribute('aria-pressed',v);if(t)t.textContent=m?(v?'المايك شغال':'المايك مقفول'):(v?'سامع الناس':'صوت الناس مقفول')});
   if(S&&S.phase!=='lobby')for(const p of[1,2,3]){const s=seatAt(p),x=s>=0&&S.seats[s],v=on&&x&&x.k!=='b'&&V.map[x.cid];$('pl'+p).classList.toggle('mic',!!(v&&v.m))}
 }
 async function toggleMic(){
   if(!canVoice())return;
   if(V.mic){V.on=!V.on;liveMic();announce();drawVoice();toast(V.on?'المايك شغال، الكل سامعك':'ميوت، محدش سامعك');return}
   if(window.Droid&&window.Droid.apk()<MICAPK){$('micOld').hidden=false;return}
-  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+  let st;try{st=await grab()}
   catch(e){toast(e&&e.name==='NotAllowedError'?'لازم تسمح للعبة تستخدم المايك':'مش لاقيين مايك شغال');return}
   if(!canVoice()||V.mic){st.getTracks().forEach(t=>t.stop());return}
-  V.mic=st;V.on=true;st.getAudioTracks()[0].onended=()=>{if(V.mic===st){V.mic=null;V.on=false;for(const k of[...V.out.keys()])hush(V.out,k);announce();drawVoice()}};
-  liveMic();announce();syncVoice();toast('المايك شغال، الكل سامعك');
+  V.on=true;useMic(st);announce();syncVoice();toast('المايك شغال، الكل سامعك');
 }
+/* ---- headsets. A phone sends sound to whatever is plugged in, and moves the microphone there too, even when the headset has
+   none or was plugged in mid-game. So: open the microphone again whenever the devices change, check that it really hears
+   something, fall back when it does not, and let the player choose. */
+const EXTRA=/wired|headphone|headset(?! earpiece)|bluetooth|usb|airpod|buds/i;
+const grab=(dev=V.dev,plain=V.plain)=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:!plain,noiseSuppression:!plain,autoGainControl:true,...(dev?{deviceId:{exact:dev}}:{})}});
+const drop=st=>st&&st.getTracks().forEach(t=>{t.onended=t.onmute=null;t.stop()});
+function useMic(st){
+  V.mic=st;const t=st.getAudioTracks()[0];
+  t.onended=()=>{if(V.mic===st)swapMic()};
+  t.onmute=()=>setTimeout(()=>{if(V.mic===st&&t.muted&&!document.hidden)swapMic()},2500);
+  for(const x of V.out.values()){const pc=x.c.peerConnection,q=pc&&pc.getSenders().find(q=>!q.track||q.track.kind==='audio');if(q)q.replaceTrack(t).catch(()=>{})}
+  liveMic();devList().then(()=>testMic(st));
+}
+/* friends' voices follow the sound to the new place only when started again */
+const reEar=()=>V.inn.forEach(x=>{if(!x.a)return;const m=x.a.srcObject;x.a.pause();x.a.srcObject=null;x.a.srcObject=m;x.a.muted=!V.ear;x.a.play().catch(()=>{})});
+async function devList(){
+  try{V.devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'&&d.deviceId)}catch(e){V.devs=[]}
+  const g=V.devs.map(d=>d.label||d.deviceId).sort().join('|'),was=V.sig;V.sig=g;drawVoice();return was!==null&&was!==g;
+}
+let swapping=false;
+async function swapMic(byHand){
+  if(swapping||!V.mic)return;if(!byHand&&Date.now()-V.swap<2500)return;swapping=true;V.swap=Date.now();
+  if(V.dev&&!V.devs.some(d=>d.deviceId===V.dev))V.dev='';
+  drop(V.mic);let st=null;                                                   // a phone opens one microphone at a time: let go first
+  for(const f of[()=>grab(),()=>grab('',false),()=>grab('',true)]){try{st=await f();break}catch(e){}}
+  swapping=false;
+  if(!V.mic||!canVoice()){drop(st);return}
+  if(!st){V.mic=null;V.on=false;for(const k of[...V.out.keys()])hush(V.out,k);announce();drawVoice();toast('المايك وقف، دوس عليه تاني');return}
+  useMic(st);reEar();if(byHand)toast('الصوت اتنقل');
+}
+/* does this microphone deliver anything at all? even a silent room has some noise in it */
+async function hears(st,ms=1800){
+  if(!ac||ac.state!=='running')return true;let c=null;
+  try{const t=st.getAudioTracks()[0].clone();t.enabled=true;c=new MediaStream([t]);const s=ac.createMediaStreamSource(c),n=ac.createAnalyser(),b=new Float32Array(n.fftSize);s.connect(n);const end=performance.now()+ms;
+    while(performance.now()<end){n.getFloatTimeDomainData(b);if(b.some(v=>Math.abs(v)>4e-5))return true;await nap(90)}return false}
+  catch(e){return true}finally{if(c)c.getTracks().forEach(t=>t.stop())}
+}
+async function testMic(st){
+  await nap(700);if(V.mic!==st||swapping||document.hidden||await hears(st)||V.mic!==st||swapping)return;
+  swapping=true;const ext=V.devs.some(d=>EXTRA.test(d.label)),was=V.dev;drop(st);let ok=null;
+  // noise removal can turn a quiet room into pure silence, so listen again without it, then try the other microphones
+  const tries=[[was,true],...V.devs.filter(d=>d.deviceId!==was&&d.deviceId!=='default').sort((a,b)=>EXTRA.test(a.label)-EXTRA.test(b.label)).map(d=>[d.deviceId,true])];
+  for(const[d,p]of tries){let x=null;try{x=await grab(d,p)}catch(e){continue}if(!V.mic){drop(x);swapping=false;return}if(await hears(x,1300)){ok=[d,p,x];break}drop(x)}
+  let nx=null;
+  if(!ok){V.dev=was;V.plain=false;try{nx=await grab()}catch(e){}}
+  else if(ok[0]===was&&!ext){drop(ok[2]);V.plain=false;try{nx=await grab()}catch(e){}}   // only a quiet room
+  else{V.dev=ok[0];V.plain=ok[0]===was;if(V.plain)nx=ok[2];else{drop(ok[2]);try{nx=await grab()}catch(e){}}}
+  swapping=false;if(!V.mic||!canVoice()){drop(nx);return}
+  if(!nx){swapMic(true);return}
+  V.mic=nx;const t=nx.getAudioTracks()[0];t.onended=()=>{if(V.mic===nx)swapMic()};
+  for(const x of V.out.values()){const pc=x.c.peerConnection,q=pc&&pc.getSenders().find(q=>!q.track||q.track.kind==='audio');if(q)q.replaceTrack(t).catch(()=>{})}
+  liveMic();reEar();drawVoice();
+  if(!ok)toast('المايك مش بيلقط صوت. اتأكد منه أو غيّر مصدر الصوت');else if(ok[0]!==was)toast('مايك السماعة مش شغال، حوّلنا على مايك الموبايل');
+}
+const devName=l=>/speaker/i.test(l)?'سبيكر ومايك الموبايل':/earpiece/i.test(l)?'سماعة الودن اللي في الموبايل':/bluetooth|airpod|buds/i.test(l)?'سماعة البلوتوث':/usb/i.test(l)?'سماعة USB':/wired|headphone|headset/i.test(l)?'السماعة السلك':/iphone|ipad/i.test(l)?'مايك الآيفون':l||'مايك تاني';
+async function pickDev(d){for(let i=0;i<60&&swapping;i++)await nap(150);if(!V.mic)return;V.dev=d;V.plain=false;swapMic(true)}
+function openDevs(){
+  const l=V.devs.filter(d=>d.deviceId!=='default');
+  $('dvL').innerHTML=[['','تلقائي'],...l.map(d=>[d.deviceId,devName(d.label)])].map(([d,n])=>`<button class="btn ${V.dev===d?'us':'alt'}" data-d="${esc(d)}">${esc(n)}</button>`).join('');$('devs').hidden=false;
+}
+const devTick=async()=>{if(V.mic&&!swapping&&!document.hidden&&await devList()){V.dev='';V.plain=false;swapMic(true)}else if(!V.mic&&V.inn.size&&V.sig===null)V.sig=null};
+if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener)navigator.mediaDevices.addEventListener('devicechange',()=>setTimeout(()=>{V.mic?devTick():reEar()},600));
+setInterval(()=>{if(V.mic)devTick()},3000);                                // some phones never announce the change
 function toggleEar(){V.ear=!V.ear;store.set('dom-ear',V.ear?'1':'0');V.inn.forEach(x=>{x.a.muted=!V.ear;if(V.ear)x.a.play().catch(()=>{})});drawVoice();toast(V.ear?'رجعت تسمع الناس':'قفلت صوت الناس')}
 /* a ring around whoever is talking */
 setInterval(()=>{if(!S||S.phase==='lobby')return;for(const p of[1,2,3]){const s=seatAt(p),o=s>=0&&V.inn.get(S.seats[s].cid);let l=0;try{l=o?Math.max(0,...o.c.peerConnection.getReceivers().flatMap(r=>r.getSynchronizationSources()).map(x=>x.audioLevel||0)):0}catch(e){}$('pl'+p).classList.toggle('talk',V.ear&&l>.02)}},250);
 document.addEventListener('visibilitychange',liveMic);
 addEventListener('pointerup',()=>V.inn.forEach(x=>{if(V.ear&&x.a&&x.a.paused)x.a.play().catch(()=>{})}),true);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)b.dataset.v==='mic'?toggleMic():toggleEar()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)b.dataset.v==='mic'?toggleMic():b.dataset.v==='dev'?openDevs():toggleEar()});
+$('dvX').onclick=()=>{$('devs').hidden=true};$('dvL').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;$('devs').hidden=true;pickDev(b.dataset.d)};
 $('moNo').onclick=()=>{$('micOld').hidden=true};$('moGet').onclick=()=>{store.set('dom-mic','1');$('micOld').hidden=true;if(S&&S.phase==='play'&&!autoOn)setAuto(true);if(window.Droid)window.Droid.openApk()};
 /* back from installing: straight to the table, with the microphone on */
 let micWant=false;
@@ -2145,7 +2214,7 @@ $('bDraw').onclick=$('pile').onclick=doDraw;
 $('pickBox').onclick=e=>{const b=e.target.closest('[data-w]');if(b&&!b.disabled)sendVote(+b.dataset.w)};
 $('quitNo').onclick=()=>{$('quit').hidden=true};$('quitYes').onclick=()=>{$('quit').hidden=true;leave()};
 /* Android back button: true = handled here */
-window.domBack=()=>{if(!$('rate').hidden){toast('قول رأيك الأول، مرة واحدة بس');return true}if(pausedAt){pause(false);return true}for(const i of['micOld','inv','who','wch','frs','upd','mch','chat','looks','opts','quit','sheet'])if(!$(i).hidden){$(i).hidden=true;return true}if(!$('game').hidden){askQuit();return true}if(!$('lobby').hidden){leave();return true}if(!$('search').hidden){$('sCancel').click();return true}if(!$('home').hidden){show('gsel');return true}if(!$('gsel').hidden||(!$('prof').hidden&&!isNew())){$('prof').hidden?goStart():$('pBack').click();return true}return false};
+window.domBack=()=>{if(!$('rate').hidden){toast('قول رأيك الأول، مرة واحدة بس');return true}if(pausedAt){pause(false);return true}for(const i of['devs','micOld','inv','who','wch','frs','upd','mch','chat','looks','opts','quit','sheet'])if(!$(i).hidden){$(i).hidden=true;return true}if(!$('game').hidden){askQuit();return true}if(!$('lobby').hidden){leave();return true}if(!$('search').hidden){$('sCancel').click();return true}if(!$('home').hidden){show('gsel');return true}if(!$('gsel').hidden||(!$('prof').hidden&&!isNew())){$('prof').hidden?goStart():$('pBack').click();return true}return false};
 $('gsel').onclick=e=>{const b=e.target.closest('[data-g]');if(b){setGame(b.dataset.g);show('home');drawMe();homeResume();checkUpdate()}};$('gName').onclick=()=>show('gsel');
 $('bMatch').onclick=()=>{$('mch').hidden=false};$('mchNo').onclick=()=>{$('mch').hidden=true};
 $('mch').onclick=e=>{const b=e.target.closest('[data-n]');if(b)startMatch(+b.dataset.n)};
