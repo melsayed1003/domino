@@ -196,6 +196,13 @@ jobs:
             <path android:fillColor="#1B130C" android:pathData="M16.8,10a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0M21.8,15a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0M26.8,20a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0M16.8,29a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0M26.8,29a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0M16.8,37a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0M26.8,37a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0"/>
           </vector>
           EOF
+      # the same page as a website (iPhone home screen, browsers): branch gh-pages
+      - name: Website
+        run: |
+          mkdir site && cp index.html web/* package/dist/peerjs.min.js site/ && touch site/.nojekyll && cd site
+          git init -q -b gh-pages && git add -A
+          git -c user.name=domino -c user.email=domino@users.noreply.github.com commit -qm "Site for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
       - name: Build
         run: gradle assembleDebug --no-daemon
       - name: Rename

@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>دومينو</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#1f1209">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دومينو">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="claude:search" content="لعبة دومينو مصرية لأربعة لاعبين، كل اتنين قصاد بعض شركا. فيها لعب أونلاين بتوصيل تلقائي مع لاعيبة تانيين، وترابيزة خاصة بكود للأصحاب، ولعب مع روبوتات، وإشارات للشريك. ترابيزة خشب وحتت عاج بنقط سودا. Partnership dominoes with matchmaking, bots and private tables.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&display=swap" rel="stylesheet">
@@ -275,6 +283,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 .lvc .vb{flex:1;width:auto;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px}
 .pl.mic .av::after{content:"🎤";position:absolute;top:-5px;inset-inline-start:-6px;width:20px;height:20px;border-radius:50%;background:var(--us);font-size:11px;line-height:20px;text-shadow:none}.pl.talk .av{box-shadow:inset 0 0 0 3px var(--c),0 0 0 4px var(--us),0 0 16px var(--us)}
 section:not([hidden])>.hw,section:not([hidden])>.lw,.ov:not([hidden])>.card{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}.btn,.socb,.tb,.vb,.gc,.mecard,.seat{transition:transform .1s,background .2s,opacity .2s}.btn:active,.socb:active,.tb:active,.vb:active,.gc:active,.mecard:active{transform:scale(.97)}.dragt{will-change:transform}
+#a2h{z-index:14;background:#24140a}#a2L svg{width:22px;height:22px;vertical-align:-5px;color:#5aa9ff}
 /* landing and profile */
 #start,#prof{min-height:100dvh;display:grid;place-items:center;padding:24px 16px max(24px,env(safe-area-inset-bottom))}#prof{place-items:start center}
 .dim{opacity:.5}.play{min-height:76px;font-size:32px;font-family:Lalezar,Cairo;font-weight:400;border-radius:22px}
@@ -451,6 +460,13 @@ textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 14px;border-ra
 <button class="btn" id="inY">يلا نلعب</button><button class="btn alt" id="inN">مش دلوقتي</button>
 </div></div>
 
+<div class="ov" id="a2h" hidden><div class="card" role="dialog" aria-label="تثبيت اللعبة">
+<img src="icon-180.png" alt="" width="92" height="92" style="justify-self:center;border-radius:22px">
+<h2 style="font-size:32px" id="a2T"></h2><p id="a2P" style="margin:0;font-weight:700"></p>
+<ol class="stp" id="a2L"></ol>
+<button class="btn" id="a2Go" hidden></button><button class="btn alt" id="a2No">العب من هنا</button>
+</div></div>
+
 <div class="ov" id="mch" hidden><div class="card" role="dialog" aria-label="عدد اللاعيبة">
 <h2 style="font-size:32px">تلعب كام لاعب؟</h2>
 <button class="btn us big" data-n="2">اتنين<small>واحد لواحد، ٧ ورقات وسحب</small></button>
@@ -498,7 +514,7 @@ textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 14px;border-ra
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=29,NEEDAPK=10;
+const APPV=30,NEEDAPK=10;
 const NEWS=[];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
@@ -1373,7 +1389,7 @@ function copyCode(){
 async function pasteCode(){
   let t=null;try{t=window.Droid&&window.Droid.paste?window.Droid.paste():await navigator.clipboard.readText()}catch(e){}
   if(t==null){$('code').focus();toast('دوس مطوّل جوه الخانة واختار لصق');return}
-  const w=latin(t).match(/(?<![a-z0-9])[a-z0-9]{4}(?![a-z0-9])/g)||[],c=w[w.length-1];                // the code alone, or inside a message
+  const w=latin(t).split(/[^a-z0-9]+/).filter(x=>x.length===4),c=w[w.length-1];                // the code alone, or inside a message
   if(!c){toast('مفيش كود منسوخ. انسخ الكود الأول');return}
   $('code').value=c;toast('الكود اتحط، دوس ادخل');
 }
@@ -1442,6 +1458,7 @@ function toggleEar(){V.ear=!V.ear;store.set('dom-ear',V.ear?'1':'0');V.inn.forEa
 /* a ring around whoever is talking */
 setInterval(()=>{if(!S||S.phase==='lobby')return;for(const p of[1,2,3]){const s=seatAt(p),o=s>=0&&V.inn.get(S.seats[s].cid);let l=0;try{l=o?Math.max(0,...o.c.peerConnection.getReceivers().flatMap(r=>r.getSynchronizationSources()).map(x=>x.audioLevel||0)):0}catch(e){}$('pl'+p).classList.toggle('talk',V.ear&&l>.02)}},250);
 document.addEventListener('visibilitychange',liveMic);
+addEventListener('pointerup',()=>V.inn.forEach(x=>{if(V.ear&&x.a&&x.a.paused)x.a.play().catch(()=>{})}),true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)b.dataset.v==='mic'?toggleMic():toggleEar()});
 $('moNo').onclick=()=>{$('micOld').hidden=true};$('moGet').onclick=()=>{store.set('dom-mic','1');$('micOld').hidden=true;if(S&&S.phase==='play'&&!autoOn)setAuto(true);if(window.Droid)window.Droid.openApk()};
 /* back from installing: straight to the table, with the microphone on */
@@ -1874,8 +1891,8 @@ async function socKeys(){
   return{u:await uidOf(k.sp,k.dp),sp:k.sp,dp:k.dp,s:await crypto.subtle.importKey('jwk',k.s,ES,false,['sign']),d:await crypto.subtle.importKey('jwk',k.d,ED,false,['deriveKey'])};
 }
 /* what may be said: no links, no phone numbers, no insults */
-const AL2='[\u0621-\u064a\w]',BADW=new RegExp('(?<!'+AL2+')(?:ال|يا|و|ب|يابن ال)?(?:كس ?ام|كسم|متناك|شرموط|معرص|عرص|منيوك|لبوة|قحب|(?:خول|خولات|نيك|انيك|ينيك|هنيك|اتناك)(?!'+AL2+')|fuck|bitch|porn)'+AL2+'*','gi');
-const clean=x=>String(x||'').replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\u064b-\u065f\u0640]/g,'').replace(/[\u0000-\u001f]/g,' ').replace(/(https?:|www\.|t\.me|wa\.me)\S*|\S+\.(com|net|org|me|io|link|app)\S*/gi,'•••').replace(/[0-9٠-٩](?:[\s\-.]*[0-9٠-٩]){6,}/g,'•••').replace(BADW,'•••').replace(/\s+/g,' ').trim().slice(0,140);
+const AL2='[\u0621-\u064a\w]',BADW=new RegExp('(^|[^'+AL2.slice(1)+')(?:ال|يا|و|ب|يابن ال)?(?:كس ?ام|كسم|متناك|شرموط|معرص|عرص|منيوك|لبوة|قحب|(?:خول|خولات|نيك|انيك|ينيك|هنيك|اتناك)(?!'+AL2+')|fuck|bitch|porn)'+AL2+'*','gi');
+const clean=x=>String(x||'').replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\u064b-\u065f\u0640]/g,'').replace(/[\u0000-\u001f]/g,' ').replace(/(https?:|www\.|t\.me|wa\.me)\S*|\S+\.(com|net|org|me|io|link|app)\S*/gi,'•••').replace(/[0-9٠-٩](?:[\s\-.]*[0-9٠-٩]){6,}/g,'•••').replace(BADW,'$1•••').replace(/\s+/g,' ').trim().slice(0,140);
 const okNm=n=>clean(n).slice(0,14)||'لاعب';
 const socState=()=>S&&S.phase!=='lobby'&&role!=='none'?'g':S?'l':'h';
 const socPub=(t,x,keep)=>soc.q.forEach(q=>q.pub(SB+t,typeof x==='string'?TE.encode(x):TE.encode(JSON.stringify(x)),keep));
@@ -2002,27 +2019,29 @@ document.addEventListener('visibilitychange',()=>document.hidden?socStop():isNew
 const SRC='https://raw.githubusercontent.com/melsayed1003/domino/main/index.html',BANS=window.BANS_URL||SRC.replace('index.html','bans.txt');
 let updHtml='',updAt=0,updLater=0;
 const verOf=(h,k)=>+((h.match(new RegExp('\\b'+k+'=(\\d+)'))||[])[1]||0);
+/* the web copy (iPhone home screen, or any browser): same page, served from the site */
+const WEB=P2P&&!window.Droid&&(location.protocol==='https:'||!!window.WEB_TEST);
 async function checkUpdate(asked){
-  if(!window.Droid)return;
+  if(!window.Droid&&!WEB)return;
   if(asked||Date.now()-updAt>6e5||!updAt){
     updAt=Date.now();
     try{
       const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
-      const r=await fetch(SRC+'?t='+Date.now(),{cache:'no-store',signal:ctl.signal});const h=r.ok?await r.text():'';clearTimeout(t);
+      const r=await fetch((WEB?'index.html':SRC)+'?t='+Date.now(),{cache:'no-store',signal:ctl.signal});const h=r.ok?await r.text():'';clearTimeout(t);
       if(!h.trim().endsWith('</html>'))throw 0;                         // cut-off download
       updHtml=verOf(h,'APPV')>APPV?h:'';
     }catch(e){updAt=0;if(asked)toast('مش عارفين نوصل للتحديثات، اتأكد من النت');return}
   }
   if(!updHtml){if(asked)toast('معاك آخر إصدار');return}
   if(['start','prof','gsel','home'].every(i=>$(i).hidden)||(!asked&&updLater===verOf(updHtml,'APPV')))return; // never interrupt a game
-  const apk=verOf(updHtml,'NEEDAPK')>window.Droid.apk();
+  const apk=!WEB&&verOf(updHtml,'NEEDAPK')>window.Droid.apk();
   $('updTxt').textContent=apk?'الإصدار ده محتاج تنزّل ملف التطبيق الجديد وتوافق على تثبيته.':'هيتحدّث في ثواني من جوه اللعبة، من غير تثبيت.';
   $('verTxt').textContent='فيه تحديث جديد، دوس هنا';$('verTxt').style.color='var(--gold)';
   $('updGo').textContent=apk?'نزّل الإصدار الجديد':'حدّث دلوقتي';$('updGo').dataset.apk=apk?1:'';$('upd').hidden=false;
 }
 $('updGo').onclick=()=>{if($('updGo').dataset.apk){window.Droid.openApk();return}if(!$('updB').hidden)return;
   $('updGo').textContent='بيتحدّث…';$('updB').hidden=false;$('updNo').hidden=true;
-  setTimeout(()=>{if(!window.Droid.save(updHtml)){$('upd').hidden=$('updB').hidden=true;$('updNo').hidden=false;toast('التحديث ما اتحفظش، جرّب تاني')}},1500)};
+  setTimeout(()=>{if(WEB){location.replace(location.pathname+'?v='+verOf(updHtml,'APPV'));return}if(!window.Droid.save(updHtml)){$('upd').hidden=$('updB').hidden=true;$('updNo').hidden=false;toast('التحديث ما اتحفظش، جرّب تاني')}},1500)};
 $('updNo').onclick=()=>{updLater=verOf(updHtml,'APPV');$('upd').hidden=true};
 $('verTxt').onclick=()=>checkUpdate(true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
@@ -2193,6 +2212,26 @@ if(window.claude&&window.claude.use){
 
 const start=d=>{if(d&&d.S&&d.S.up){S=d.S;role='local';me=0;spect=false;render();schedule()}};
 homeResume();socInit();
+/* ---------- in a browser: how to keep the game on the phone ---------- */
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,ALONE=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+function installCard(){
+  if(!WEB||ALONE||store.get('dom-a2h')==='1')return;const sh='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.5L12 3l4 3.5M7 10H5.5v11h13V10H17"/></svg>';
+  if(IOS){const saf=!/CriOS|FxiOS|EdgiOS|FBAN|FBAV|Instagram|Line\//.test(UA);
+    $('a2T').textContent='نزّل الدومينو على الآيفون';$('a2P').textContent=saf?'في ثواني، ومن غير App Store:':'افتح اللينك ده من Safari الأول، وبعدين:';
+    $('a2L').innerHTML='<li>دوس على زرار المشاركة '+sh+' تحت أو فوق في Safari</li><li>انزل واختار «إضافة إلى الشاشة الرئيسية»<br><small dir="ltr">Add to Home Screen</small></li><li>دوس «إضافة»، وافتح اللعبة من الأيقونة</li>'}
+  else if(/Android/.test(UA)){$('a2T').textContent='نزّل الدومينو على موبايلك';$('a2P').textContent='التطبيق أسرع وفيه كل المميزات.';$('a2L').hidden=true;$('a2Go').hidden=false;$('a2Go').textContent='نزّل التطبيق';$('a2Go').onclick=()=>{location.href='https://github.com/melsayed1003/domino/releases/latest/download/Domino.apk'}}
+  else return;
+  $('a2h').hidden=false;
+}
+$('a2No').onclick=()=>{store.set('dom-a2h','1');$('a2h').hidden=true};
+if(WEB){
+  installCard();$('verTxt').hidden=false;$('verTxt').textContent='إصدار '+APPV+' · دوّر على تحديث';checkUpdate();
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+/* the app keeps the screen lit by itself; a browser has to be asked, again after every return */
+let lit=null;
+async function keepLit(){if(window.Droid||!navigator.wakeLock||document.hidden)return;const on=!!S&&S.phase!=='lobby';if(on&&!lit)try{lit=await navigator.wakeLock.request('screen');lit.addEventListener('release',()=>{lit=null})}catch(e){}else if(!on&&lit){lit.release().catch(()=>{});lit=null}}
+if(!window.Droid)setInterval(keepLit,4000);
 if(window.Droid){$('verTxt').hidden=false;$('verTxt').textContent='إصدار '+APPV+' · دوّر على تحديث';window.Droid.ok();micBack();if(!micWant)checkUpdate()}
 window.claude?.hot?.snapshot(()=>role==='local'&&S?{S}:{});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
