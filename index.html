@@ -113,7 +113,8 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 <li>من ساعتها، بعد كل كارت بنجمع الأطراف المفتوحة، والدبل بيتحسب بالوشين. لو المجموع بيقبل على ٥ تاخد نقطة عن كل خمسة: العشرين بـ٤.</li>
 <li>آخر الإيد، كل واحد فاضل معاه ورق يتخصم منه نقطة عن كل خمسة: الـ١٨ تتخصم ٣. والنقط ممكن تنزل تحت الصفر.</li>
 <li>الدور بيتحسم بعد الخصم. لو اتنين وصلوا، الأعلى يكسب، ولو اتساووا نلعب إيد كمان.</li>
-<li>عدد اللاعيبة والسحب والقفلة والوقت زي العربي.</li>
+<li>السحب: لو مفيش معاك لعب تسحب كارتين بالكتير، ولو ما ركبوش تقول جلا واللي بعدك يلعب.</li>
+<li>عدد اللاعيبة والقفلة والوقت زي العربي.</li>
 </ul><ul id="rAr">
 <li>أربعة: كل واحد ٧ كروت ومفيش سحب، وكل اتنين قصاد بعض شركا.</li>
 <li>تلاتة: كل واحد لنفسه. يا إما ٧ لكل واحد و٧ للسحب، يا إما بنشيل بياض-بياض وكل واحد ياخد ٩ من غير سحب.</li>
@@ -449,7 +450,7 @@ textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 14px;border-ra
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=25,NEEDAPK=10;
+const APPV=26,NEEDAPK=10;
 const NEWS=[];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
@@ -553,7 +554,7 @@ function deal(){
   const n=np(),no00=n===3&&S.cfg.three==='no00',each=no00?9:7;
   const d=[...T.keys()].filter(i=>!no00||i!==0);for(let i=d.length-1;i>0;i--){const j=rnd(i+1);[d[i],d[j]]=[d[j],d[i]]}
   S.hands=all().map(s=>d.slice(s*each,s*each+each).sort((x,y)=>x-y));S.stock=d.slice(n*each);
-  S.card=[0,0,0,0];S.chain=[];S.up=[];S.dn=[];S.sp=-1;S.hg=S.score.map(()=>0);S.lc=0;S.miss=[0,0,0,0];S.res=null;S.ev=null;S.hn++;S.sig=[null,null,null,null];S.autoAt=0;S.like=[0,1,2,3].map(()=>[0,0,0,0,0,0,0]);
+  S.card=[0,0,0,0];S.dr=0;S.chain=[];S.up=[];S.dn=[];S.sp=-1;S.hg=S.score.map(()=>0);S.lc=0;S.miss=[0,0,0,0];S.res=null;S.ev=null;S.hn++;S.sig=[null,null,null,null];S.autoAt=0;S.like=[0,1,2,3].map(()=>[0,0,0,0,0,0,0]);
   if(S.last<0){// opener: the highest double anyone holds (6-6 when all tiles are dealt), else the heaviest tile
     const w=i=>T[i][0]+T[i][1]+(T[i][0]===T[i][1]?100:0);S.fid=S.hands.flat().sort((x,y)=>w(y)-w(x))[0];
     S.turn=S.hands.findIndex(h=>h.includes(S.fid));S.first=true}else{S.turn=S.last;S.first=false}
@@ -610,12 +611,14 @@ function legal(s){
 }
 // locked = no tile left in any hand or in the pile fits either end, so nobody draws for nothing
 const blocked=()=>{const e=ends();return!!e&&all().every(s=>!legal(s).length)&&!S.stock.some(i=>e.includes(T[i][0])||e.includes(T[i][1]))};
-const mustDraw=s=>S.phase==='play'&&S.turn===s&&S.stock.length>0&&!legal(s).length;
-const mustPass=s=>S.phase==='play'&&S.turn===s&&!S.stock.length&&!!ends()&&!legal(s).length;
+/* American: two tiles at most in one turn, then the turn moves on. S.dr counts them (absent from tables hosted by older versions) */
+const MAXDR=2,canDraw=()=>S.stock.length>0&&!(US()&&S.dr>=MAXDR);
+const mustDraw=s=>S.phase==='play'&&S.turn===s&&canDraw()&&!legal(s).length;
+const mustPass=s=>S.phase==='play'&&S.turn===s&&!canDraw()&&!!ends()&&!legal(s).length;
 function draw(s){
   if(!mustDraw(s))return;
   const e=ends();S.miss[s]=mask(e);
-  S.hands[s].push(S.stock.pop());S.card[s]=0;S.ev={t:'d',s,k:S.v};S.tt=Date.now();
+  S.hands[s].push(S.stock.pop());S.dr=(S.dr||0)+1;S.card[s]=0;S.ev={t:'d',s,k:S.v};S.tt=Date.now();
   if(blocked())endHand(-1);
   bump();
 }
@@ -626,7 +629,7 @@ function play(s,id,side){
   Object.assign(S,placed(S,id,side));if(e&&side==='L')S.lc++;
   const lk=S.like[s];if(!e){lk[a]+=.5;lk[b]+=.5}else lk[open()[side].v]+=1;if(a===b)lk[a]+=.5;
   let pts=0;if(US()&&sides(S)===4){const n=count(S);if(n%5===0){pts=n/5;S.score[tm(s)]+=pts;S.hg[tm(s)]+=pts}}
-  S.first=false;S.ev={t:'p',s,id,pts,k:S.v};S.tt=Date.now();
+  S.first=false;S.dr=0;S.ev={t:'p',s,id,pts,k:S.v};S.tt=Date.now();
   S.card[s]=S.hands[s].length===1&&isBot(S.seats[s])?1:0;
   if(!S.hands[s].length)endHand(s);
   else{S.turn=(s+1)%np();if(blocked())endHand(-1)}
@@ -635,9 +638,9 @@ function play(s,id,side){
 const canCard=s=>s>=0&&S.phase==='play'&&S.hands[s].length===1&&!S.card[s];
 function sayCard(){if(spect||!S||!canCard(me))return;if(role==='guest'){if(nr)nr.presence({cr:{k:Date.now(),hn:S.hn}}).catch(()=>{});S.card[me]=1;render()}else{S.card[me]=1;bump()}}
 function pass(s){
-  if(S.phase!=='play'||S.turn!==s||legal(s).length||S.stock.length)return;
+  if(S.phase!=='play'||S.turn!==s||legal(s).length||canDraw())return;
   const e=ends();if(e)S.miss[s]|=mask(e);
-  S.ev={t:'x',s,k:S.v};S.turn=(s+1)%np();S.tt=Date.now();bump();
+  S.dr=0;S.ev={t:'x',s,k:S.v};S.turn=(s+1)%np();S.tt=Date.now();bump();
 }
 function endHand(w){
   S.tt=Date.now();
@@ -753,8 +756,8 @@ function simRun(g0,W,s,m){                                                 // va
       if(us&&g.c[0]+g.c[1]+g.c[2]+g.c[3]>=3){const h={v:g.v.slice(),p:g.p.slice(),sp:g.sp,one:g.one,c:g.c.slice()};q+=9*simPut(h,i,d,us)}
       if(q>bs){bs=q;bi=i;bd=d}}};
     for(const i of hd[t])look(i);
-    while(bi<0&&st.length){if(!st.some(i=>[0,1,2,3].some(d=>ok(d)&&has(i,g.v[d])))&&!hd.some(h=>h.some(i=>[0,1,2,3].some(d=>ok(d)&&has(i,g.v[d])))))break;const i=st.pop();hd[t].push(i);look(i)}
-    if(bi<0){if(++idle>=n)break;continue}
+    let dq=0;while(bi<0&&st.length&&!(us&&dq>=MAXDR)){if(!st.some(i=>[0,1,2,3].some(d=>ok(d)&&has(i,g.v[d])))&&!hd.some(h=>h.some(i=>[0,1,2,3].some(d=>ok(d)&&has(i,g.v[d])))))break;const i=st.pop();dq++;hd[t].push(i);look(i)}
+    if(bi<0){if(dq)idle=0;else if(++idle>=n)break;continue}
     idle=0;drop(t,bi,bd);if(!hd[t].length)win=t;
   }
   return worth(hd,sc,win,team(s));
@@ -843,7 +846,7 @@ function schedule(){
   const go=c=>c?play(s,c.id,c.side):pass(s);
   const lv=levelOf(st),job=isBot(st)&&lv===5?ponder(s):null;
   if(isBot(st))arm((()=>go(job?verdict(job.w<40?mullOn(job,150,600):job):choose(s,lv))),(1700+Math.random()*900)*sp+(st.away?Math.max(0,hold-Date.now()):0));
-  else if(!legal(s).length){if(S.cfg.time)arm((()=>pass(s)),T0(S.cfg.time))}
+  else if(!legal(s).length){const au=S.auto===S.hn+'-'+s+'-'+laid();if(au||S.cfg.time)arm((()=>pass(s)),au?700:T0(S.cfg.time))}
   else if(S.auto===S.hn+'-'+s+'-'+laid()||S.cfg.time)arm((()=>go(S.cfg.auto==='best'?choose(s,2):anyOf(legal(s)))),S.auto===S.hn+'-'+s+'-'+laid()?700:T0(S.cfg.time));
 }
 /* whatever goes wrong while drawing or saving, the next turn is always scheduled */
@@ -1054,7 +1057,7 @@ const opName=()=>N[T[S.fid][1]]+'-'+N[T[S.fid][0]];
 function drawPile(){
   const b=$('pile'),n=S.stock.length,my=myGo()&&mustDraw(me),gl=myGo()&&mustPass(me);
   b.hidden=!n||S.phase==='end'||S.phase==='over';b.className='pile '+(np()===2?'side':'top')+(my?' go':'');b.innerHTML='<i></i>'.repeat(n);b.setAttribute('aria-label','ورق السحب: '+n);
-  $('drawBox').hidden=!my&&!gl;$('bDraw').textContent=gl?'جلا':'اسحب كارت · باقي '+n;$('bDraw').classList.toggle('gl',gl);
+  $('drawBox').hidden=!my&&!gl;$('bDraw').textContent=gl?'جلا':US()&&S.dr!=null?`اسحب كارت · ${S.dr+1} من ${Math.min(MAXDR,S.dr+n)}`:'اسحب كارت · باقي '+n;$('bDraw').classList.toggle('gl',gl);
 }
 function doDraw(){
   if(spect||!S)return;
@@ -1070,7 +1073,7 @@ function renderMsg(){
   else if(S.phase==='pick')t=canVote(spect?-1:me)?'كسبتوا، اتفقوا مين يبدأ':'الفريق الكسبان بيتفق مين يبدأ';
   else if(S.phase!=='play')t='';
   else if(spect)t='إنت بتتفرج · دور '+esc(S.seats[S.turn].n);
-  else if(my&&mustDraw(me))t='اسحب لحد ما يجيلك كارت يركب';
+  else if(my&&mustDraw(me))t=US()&&S.dr!=null?(S.dr?'مركبش، اسحب كمان كارت':'مفيش معاك لعب، ليك تسحب كارتين'):'اسحب لحد ما يجيلك كارت يركب';
   else if(my)t=legal(me).length?(S.first?'دورك، ابدأ بـ'+opName():!S.chain.length?'إنت اللي هتبدأ، انزل بأي كارت':'دورك، اختار كارت'):'مفيش معاك لعب، قول جلا';
   else{const ev=S.ev&&S.ev.t==='x'?esc(S.seats[S.ev.s].n)+' قال جلا · ':S.ev&&S.ev.t==='d'?esc(S.seats[S.ev.s].n)+' بيسحب · ':'';t=ev+'دور '+esc(S.seats[S.turn].n)}
   const mine=!spect&&S.sig[me]?`<small>قلت لشريكك: ${esc(S.sig[me].x)}</small>`:'';
@@ -1306,7 +1309,7 @@ function onHostPeers(ch){
     if(fst('m',m)&&S.phase==='play'&&S.turn===s&&m.n===laid()&&m.hn===S.hn&&Number.isInteger(m.id)&&['L','R','U','D'].includes(m.side)){play(s,m.id,m.side);dirty=false}
     const gl=pr.gl;if(fst('l',gl)&&gl.hn===S.hn&&gl.n===laid()&&mustPass(s)){pass(s);dirty=false}
     const cr=pr.cr;if(fst('k',cr)&&cr.hn===S.hn&&canCard(s)){S.card[s]=1;dirty=true}
-    const d=pr.dr;if(fst('d',d)&&d.hn===S.hn&&d.n===S.stock.length&&mustDraw(s)){draw(s);dirty=false}
+    const d=pr.dr;if(fst('d',d)&&d.hn===S.hn&&d.n===S.stock.length&&(mustDraw(s)||mustPass(s))){mustDraw(s)?draw(s):pass(s);dirty=false}
     const w=pr.vt;if(fst('v',w)&&w.hn===S.hn&&S.phase==='pick'){vote(s,w.w);dirty=false}
     const g=pr.sg;
     if(fst('g',g)&&g.hn===S.hn&&S.phase==='play'&&S.cfg.sig){S.sig[s]={n:Number.isInteger(g.n)&&g.n>=0&&g.n<=6?g.n:null,x:String(g.x||'').slice(0,40),k:Date.now()};dirty=true}
