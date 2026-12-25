@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>دومينو</title>
 <meta name="claude:search" content="لعبة دومينو مصرية لأربعة لاعبين، كل اتنين قصاد بعض شركا. فيها لعب أونلاين بتوصيل تلقائي مع لاعيبة تانيين، وترابيزة خاصة بكود للأصحاب، ولعب مع روبوتات، وإشارات للشريك. ترابيزة خشب وحتت عاج بنقط سودا. Partnership dominoes with matchmaking, bots and private tables.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,7 +10,7 @@
 <style>
 :root{--tf:#f7f1e3;--ts:#b5a383;--tl:#8d7c5f;--tp:#1b130c;--td:#c9a25a;--b1:#fffaf0;--b2:#e6dac0;--be:#b9a67f;--bm:rgba(150,115,60,.55);
 --tbl:repeating-linear-gradient(94deg,rgba(0,0,0,.045) 0 3px,transparent 3px 12px),radial-gradient(ellipse at 50% 45%,#b87d47,#8d5932 58%,#69401f);--r1:#3a2010;--r2:#c08a52;--dk1:#4a2c16;--dk2:#311b0c;color-scheme:dark;--bg:#21130a;--wood:#6e4526;--ivory:#f7f1e3;--us:#2ec4b6;--them:#ff6b4a;--third:#b9a1ff;--gold:#f6c44f;--ink:#f7f1e3;--mute:#cbb79a;--panel:rgba(0,0,0,.28)}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y}
 html,body{margin:0;min-height:100%}
 body{background:radial-gradient(130% 90% at 50% 20%,#4a2b16,var(--bg) 60%,#160c05);background-attachment:fixed;color:var(--ink);font:16px/1.5 Cairo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
@@ -448,7 +448,7 @@ textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 14px;border-ra
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=23,NEEDAPK=10;
+const APPV=24,NEEDAPK=10;
 const NEWS=[];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
@@ -1647,6 +1647,9 @@ $('verTxt').onclick=()=>checkUpdate(true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 
 /* ---------- events ---------- */
+/* no zooming, by pinch or double tap */
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+for(const g of['gesturestart','gesturechange','dblclick'])document.addEventListener(g,e=>e.preventDefault(),{passive:false});
 $('nm').value=store.get('dom-name')||'';
 /* ---------- profile and feedback ---------- */
 /* feedback goes to the owner's Google Form, which emails him; only he can read the answers */
