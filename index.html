@@ -47,6 +47,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:8px 14px;border
 <div class="avg" data-avg hidden></div>
 <button class="btn play" id="goPlay">العب</button>
 <div class="socr"><button class="socb" data-soc="l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4c0 3 1.500 4.500 3.500 5M17 6h3c0 3-1.500 4.500-3.500 5M12 14v4M8.500 20.500h7M9.500 18h5"/></svg><span>التصنيف العالمي</span></button><button class="socb" data-soc="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.8a3.5 3.5 0 010 6.5M18 14.5c2.300.7 3.5 2.600 3.5 5.500"/></svg><span>أصحابي</span><i class="bdg" data-bf hidden></i></button></div>
+<button class="socb upbt" id="goUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0112 0c0 5 2 6.500 2 6.500H4S6 15 6 10zM10 20a2.200 2.200 0 004 0"/></svg><span>التحديثات<small id="upS"></small></span><i class="bdg" id="upN" hidden></i></button>
 <button class="mecard" id="goMe"><span class="av mePic"></span><span><b class="meName"></b><small>الملف الشخصي</small></span><span class="meStars"></span></button>
 <div class="soon"><span aria-hidden="true">🏆</span><span><b>بطولات عالمية أونلاين</b><small>قريبًا</small></span></div>
 <button class="tgb" data-tg hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path d="M5.200 11.800l12-4.700c.6-.2 1.100.1.900 1l-2 9.600c-.2.700-.6.900-1.200.5l-3.100-2.300-1.500 1.400c-.2.200-.3.300-.6.300l.2-3.100 5.700-5.200c.2-.2 0-.3-.4-.1l-7 4.400-3-.9c-.7-.2-.7-.7 0-.9z" fill="#fff"/></svg><span>للتواصل ومتابعة آخر التحديثات<small>انضم لينا على تليجرام</small></span></button>
@@ -482,6 +483,8 @@ body{background:radial-gradient(130% 90% at 50% 12%,#74380f,#3a1a08 56%,#1c0b03)
 #cnt{left:28px;bottom:28px;background:var(--lac);box-shadow:inset 0 0 0 1px var(--br)}
 .adds{bottom:auto;top:-5px}
 #pl1 .adds,#pl3 .adds{top:13px;inset-inline-start:-11px}#pl1 .adds{inset-inline-start:auto;inset-inline-end:-11px}
+.upbt{width:100%;justify-content:flex-start;padding:8px 16px;background:linear-gradient(160deg,rgba(255,197,49,.3),rgba(255,197,49,.08));box-shadow:inset 0 0 0 1.5px rgba(255,205,90,.65)}.upbt svg{color:var(--gold);flex:none}.upbt span{flex:1;display:grid;text-align:start;line-height:1.3}.upbt small{font-size:12.5px;font-weight:600;color:var(--mute)}.upbt.new{animation:hotb 1.2s ease-in-out infinite alternate}
+#upB{display:grid;gap:12px;text-align:start}.upc{display:grid;gap:8px;padding:12px 14px;border-radius:18px;background:rgba(0,0,0,.24);box-shadow:inset 0 0 0 1.5px var(--br2)}.upc.hot{background:linear-gradient(160deg,rgba(255,197,49,.24),rgba(255,197,49,.07));box-shadow:inset 0 0 0 1.5px rgba(255,205,90,.65)}.upc p{margin:0;font-size:14.5px;line-height:1.65}.upc b{font-size:16px}.upc ul{margin:0;padding-inline-start:20px;font-size:14.5px;line-height:1.6}.upc li::marker{color:var(--gold)}.uph{display:flex;align-items:center;gap:8px}.uph b{flex:1}.uph time{font-size:12.5px;color:var(--mute);font-weight:600}.uph i{font-style:normal;font-size:12px;font-weight:800;border-radius:99px;padding:2px 11px;background:rgba(18,210,189,.22);color:#7ff5e6}.uph i.no{background:var(--gold);color:#2a1806}.upl2{display:flex;gap:8px;align-items:center}.upl2 a{flex:1;direction:ltr;text-align:left;font-size:12px;color:#ffe3a0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.upl2 button{flex:none;min-height:40px;padding:0 14px;border-radius:12px;font-weight:800;font-size:14px;background:rgba(255,235,200,.14)}#upB h3{margin:4px 2px 0;color:var(--gold);font-size:16px}
 </style>
 <div class="ov" id="modal" hidden><div class="card">
 <div id="mTro" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 24H14c0 22 8 32 22 34M90 24h16c0 22-8 32-22 34" fill="none" stroke="#d99a24" stroke-width="7" stroke-linecap="round"/><path d="M28 14h64v26c0 22-13 36-32 36S28 62 28 40z" fill="#f6c44f"/><path d="M38 14h12v28c0 14 4 24 12 33-20-1-34-14-34-35V14z" fill="#ffe39a" opacity=".75"/><path d="M53 74h14v14H53z" fill="#d99a24"/><path d="M40 88h40v8H40z" fill="#f6c44f"/><path d="M34 96h52v12H34z" fill="#7a4a22"/><path d="M60 26l4.700 9.600 10.600 1.500-7.700 7.500 1.900 10.500L60 50.100l-9.500 5 1.900-10.500-7.700-7.500 10.600-1.500z" fill="#fff6dc"/></svg></div>
@@ -625,6 +628,7 @@ body{background:radial-gradient(130% 90% at 50% 12%,#74380f,#3a1a08 56%,#1c0b03)
 <input id="renI" maxlength="14" autocomplete="off" aria-label="الاسم الجديد" style="text-align:center"><button class="btn" id="renGo">تمام</button>
 </div></div>
 
+<div class="ov" id="upl" hidden><div class="card" role="dialog" aria-label="التحديثات"><h2 style="font-size:30px">التحديثات</h2><div id="upB"></div><button class="btn alt" id="upX">رجوع</button></div></div>
 <div class="ov" id="tgOld" hidden><div class="card" role="dialog" aria-label="تليجرام">
 <h2 style="font-size:30px">افتح تليجرام على طول</h2>
 <p style="margin:0;font-weight:700">نسختك قديمة ومش بتقدر تفتح برامج تانية. ثبّت الجديدة مرة واحدة فوقها، وبعدها الزرار يفتح تليجرام على طول. اسمك وأصحابك زي ما هم.</p>
@@ -643,7 +647,7 @@ body{background:radial-gradient(130% 90% at 50% 12%,#74380f,#3a1a08 56%,#1c0b03)
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=38,NEEDAPK=10;
+const APPV=39,NEEDAPK=10;
 const NEWS=[];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
@@ -2846,6 +2850,30 @@ async function socInit(){
 }
 document.addEventListener('visibilitychange',()=>document.hidden?socStop():socStart());addEventListener('pagehide',socStop);
 
+/* ---------- builds of the Android app that had to be installed again ----------
+   Everything in the page updates itself. What needs the app itself (microphone, vibration…) is listed here: c is the first build that has it.
+   updates.json in the repository is read first, so a new line there reaches every phone without anything else */
+let UPS=[{"c":44,"d":"2026-12-26","t":"الاهتزاز","w":["الموبايل بيهز هزة خفيفة لما تدوس على كارت ملهوش لعب"]},{"c":39,"d":"2026-12-26","t":"تليجرام والمشاركة","w":["زرار التليجرام بيفتح تليجرام على طول","لينك الترابيزة يتبعت لصاحبك على واتساب أو أي تطبيق بدوسة واحدة"]},{"c":36,"d":"2026-12-25","t":"المايك والكلام صوت","w":["تتكلموا صوت على الترابيزة الخاصة وإنتوا بتلعبوا","مكالمة صوت مع صاحبك من الشات"]},{"c":32,"d":"2026-12-25","t":"النسخ واللصق","w":["نسخ كود الترابيزة ولصقه بدوسة"]}];
+const APK='https://github.com/melsayed1003/domino/releases/latest/download/Domino.apk',myApk=()=>window.Droid?+window.Droid.apk()||0:0,upMiss=()=>window.Droid?UPS.filter(u=>u.c>myApk()):[];
+const okUps=l=>Array.isArray(l)&&l.length&&l.every(u=>u&&Number.isInteger(u.c)&&typeof u.t==='string'&&Array.isArray(u.w))?l.slice().sort((a,b)=>b.c-a.c).slice(0,60):null;
+function upDraw(){
+  const m=upMiss(),top=UPS.length?UPS[0].c:0,fresh=m.filter(u=>u.c>(+store.get('dom-upl')||0)).length;
+  $('upN').hidden=!fresh;$('upN').textContent=fresh;$('goUp').classList.toggle('new',!!fresh);
+  $('upS').textContent=m.length?'فيه نسخة أحدث من التطبيق، شوف إيه الجديد':window.Droid?'عندك آخر نسخة من التطبيق':'إيه الجديد في كل نسخة';
+  if($('upl').hidden)return;
+  const day=d=>{const x=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return x?+x[3]+'/'+ +x[2]+'/'+x[1]:''},li=w=>'<ul>'+w.map(x=>'<li>'+esc(String(x).slice(0,200))+'</li>').join('')+'</ul>';
+  const get='<button type="button" class="btn" data-get>نزّل آخر نسخة</button><div class="upl2"><a href="'+APK+'" data-get dir="ltr">'+APK.replace('https://','')+'</a><button type="button" data-cp>نسخ اللينك</button></div>';
+  $('upB').innerHTML=(m.length?'<div class="upc hot"><b>فيه نسخة أحدث من التطبيق</b><p>النسخة اللي معاك شغالة عادي، وكل التحديثات بتوصلها من جوه اللعبة. بس الحاجات دي محتاجة تنزّل التطبيق من جديد مرة واحدة:</p>'+li(m.flatMap(u=>u.w))+get+'<p class="note">نزّلها فوق القديمة من غير ما تمسح اللعبة. اسمك وأصحابك ونتيجتك هيفضلوا زي ما هم.</p></div>'
+    :window.Droid?'<div class="upc"><b>عندك آخر نسخة من التطبيق ✓</b><p>مش محتاج تنزّل حاجة. باقي التحديثات بتوصلك من جوه اللعبة.</p></div>'
+    :'<div class="upc"><b>نسختك بتتحدّث من جوه اللعبة</b><p>على الآيفون والمتصفح مش محتاج تنزّل حاجة. النسخ دي لتطبيق الأندرويد بس.</p>'+(/Android/i.test(navigator.userAgent)?get:'')+'</div>')
+    +'<h3>النسخ اللي احتاجت تنزيل</h3>'+UPS.map(u=>'<div class="upc"><div class="uph"><b>'+esc(u.t.slice(0,60))+'</b><time>'+day(u.d)+'</time>'+(window.Droid?u.c>myApk()?'<i class="no">ناقصك</i>':'<i>عندك</i>':'')+'</div>'+li(u.w)+'</div>').join('');
+}
+function openUps(){$('ntf').hidden=true;$('upl').hidden=false;upDraw();$('upl').querySelector('.card').scrollTop=0;if(UPS.length)store.set('dom-upl',UPS[0].c);const n=$('upN');n.hidden=true;$('goUp').classList.remove('new')}
+/* one notice for each new build, outside a game only */
+function upTell(){const m=upMiss();if(!m.length||isNew()||m[0].c<=(+store.get('dom-upt')||0))return;if(inGame()||!$('ntf').hidden||document.querySelector('.ov:not([hidden])')){setTimeout(upTell,15e3);return}store.set('dom-upt',m[0].c);ntf({c:'e:🔔',n:'!'},'فيه نسخة أحدث من التطبيق','دوس تعرف إيه الجديد وتنزّلها',openUps)}
+$('goUp').onclick=openUps;$('upX').onclick=()=>{$('upl').hidden=true};
+$('upB').onclick=e=>{if(e.target.closest('[data-cp]')){putClip(APK,'اللينك اتنسخ');return}if(e.target.closest('[data-get]')&&window.Droid){e.preventDefault();window.Droid.openApk()}else if(e.target.closest('button[data-get]'))openUrl(APK)};
+setTimeout(async()=>{upDraw();try{const r=await fetch((window.UPS_URL||'https://raw.githubusercontent.com/melsayed1003/domino/main/updates.json')+'?t='+Date.now(),{cache:'no-store'}),l=r.ok&&okUps(await r.json());if(l)UPS=l}catch(e){}upDraw();setTimeout(upTell,2500)},1200);
 /* ---------- in-app update (Android app only; window.Droid is the bridge in MainActivity) ---------- */
 const SRC='https://raw.githubusercontent.com/melsayed1003/domino/main/index.html',BANS=window.BANS_URL||SRC.replace('index.html','bans.txt');
 let updHtml='',updAt=0,updLater=0;
@@ -2993,7 +3021,7 @@ $('bDraw').onclick=$('pile').onclick=doDraw;
 $('pickBox').onclick=e=>{const b=e.target.closest('[data-w]');if(b&&!b.disabled)sendVote(+b.dataset.w)};
 $('quitNo').onclick=()=>{$('quit').hidden=true};$('quitYes').onclick=()=>{$('quit').hidden=true;leave()};
 /* Android back button: true = handled here */
-window.domBack=()=>{for(const i of['swp','sndB'])if(!$(i).hidden){$(i).hidden=true;return true}if(!$('ren').hidden){toast('اختار اسم جديد الأول');return true}if(!$('rate').hidden){toast('قول رأيك الأول، مرة واحدة بس');return true}if(pausedAt){pause(false);return true}for(const i of['tgOld','devs','micOld','inv','who','dm','lbd','tbls','wch','frs','upd','mch','chat','looks','opts','quit','sheet'])if(!$(i).hidden){$(i).hidden=true;return true}if(!$('game').hidden){askQuit();return true}if(!$('lobby').hidden){leave();return true}if(!$('search').hidden){$('sCancel').click();return true}if(!$('home').hidden){show('gsel');return true}if(!$('gsel').hidden||(!$('prof').hidden&&!isNew())){$('prof').hidden?goStart():$('pBack').click();return true}return false};
+window.domBack=()=>{for(const i of['swp','sndB','upl'])if(!$(i).hidden){$(i).hidden=true;return true}if(!$('ren').hidden){toast('اختار اسم جديد الأول');return true}if(!$('rate').hidden){toast('قول رأيك الأول، مرة واحدة بس');return true}if(pausedAt){pause(false);return true}for(const i of['tgOld','devs','micOld','inv','who','dm','lbd','tbls','wch','frs','upd','mch','chat','looks','opts','quit','sheet'])if(!$(i).hidden){$(i).hidden=true;return true}if(!$('game').hidden){askQuit();return true}if(!$('lobby').hidden){leave();return true}if(!$('search').hidden){$('sCancel').click();return true}if(!$('home').hidden){show('gsel');return true}if(!$('gsel').hidden||(!$('prof').hidden&&!isNew())){$('prof').hidden?goStart():$('pBack').click();return true}return false};
 $('gsel').onclick=e=>{const b=e.target.closest('[data-g]');if(b){setGame(b.dataset.g);show('home');drawMe();homeResume();checkUpdate()}};$('gName').onclick=()=>show('gsel');
 $('bMatch').onclick=()=>{$('mch').hidden=false};$('mchNo').onclick=()=>{$('mch').hidden=true};
 $('mch').onclick=e=>{const b=e.target.closest('[data-n]');if(b)startMatch(b.dataset.n)};
