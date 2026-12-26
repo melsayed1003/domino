@@ -347,7 +347,7 @@ textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 14px;border-ra
 .mebar{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px 6px}
 .mebar .av{position:absolute;left:50%;margin-left:-26px;top:-30px;width:52px;height:52px;font-size:18px;z-index:5}.mebar{padding-top:16px!important}.mebar .thk{margin-top:-10px}
 #msg{flex:1;font-weight:800;font-size:15px;line-height:1.3}
-#msg small{display:block;font-weight:600;color:var(--us);font-size:12px}
+#game .mebar{min-height:58px}#game #bCard{min-height:40px;margin:-4px 0}#myT[hidden]{display:block!important;visibility:hidden}#msg small{line-height:1.15;display:block;font-weight:600;color:var(--us);font-size:12px}
 .mebar.on #msg{color:var(--gold)}
 #cd{font-family:Lalezar,Cairo;font-size:28px;line-height:1;min-width:32px;text-align:center;color:var(--gold)}
 #cd.hot{color:var(--them)}
@@ -595,7 +595,7 @@ textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 14px;border-ra
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=35,NEEDAPK=10;
+const APPV=36,NEEDAPK=10;
 const NEWS=[];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
@@ -1386,7 +1386,7 @@ const lnOn=()=>role==='local'&&!!S&&!!S.cfg.learn&&!spect&&!autoOn;
 let lnK='',ln=null,lnT=null,lnSaid='';
 function lnDraw(h,l){const k=h+l.join();const e=$('learn');if(e._k!==k){e._k=k;$('lnH').textContent=h;$('lnW').innerHTML=l.map(x=>'<li>'+esc(x)+'</li>').join('')}}
 function learnTick(){
-  const e=$('learn'),on=lnOn()&&S.phase==='play'&&!washing();e.hidden=!on;if(!on){lnK='';ln=null;clearTimeout(lnT);return}
+  const e=$('learn'),on=lnOn()&&S.phase==='play'&&!washing();e.hidden=!lnOn();e.style.visibility=on?'':'hidden';if(!on){lnK='';ln=null;clearTimeout(lnT);return}
   const k=S.hn+'-'+laid()+'-'+S.hands[me].length+'-'+S.turn;
   if(!myGo()){if(lnK!==k){lnK=k;ln=null;clearTimeout(lnT)}lnDraw(lnSaid||'دور '+S.seats[S.turn].n,lnSaid?[]:['بص الناس بتلعب على إيه، ومين بيقول جلا وعلى أنهي رقم.']);return}
   if(lnK===k)return;lnK=k;lnSaid='';ln=null;clearTimeout(lnT);const l=legal(me),en=[...new Set(ends()||[])];
@@ -1445,7 +1445,7 @@ const snPut=(st,e,id,ov,tv,turn)=>{                                         // t
   const len=dd?1:2,ac=dd?2:1,cx=x+dx*len/2,cy=y+dy*len/2,w=dx?len:ac,h=dx?ac:len,X=cx-w/2,Y=cy-h/2;
   if(snB&&(X<snB[0]||Y<snB[1]||X+w>snB[2]||Y+h>snB[3]))return null;
   let touch=0,p=st.last;
-  for(;p;p=p.up){if(p.id===e.from)continue;const gx=Math.max(X-p.x-p.w,p.x-X-w),gy=Math.max(Y-p.y-p.h,p.y-Y-h),g=Math.max(gx,gy);if(g<.49)return null;if(g<1.1)touch++}
+  for(;p;p=p.up){if(p.id===e.from)continue;const gx=Math.max(X-p.x-p.w,p.x-X-w),gy=Math.max(Y-p.y-p.h,p.y-Y-h),g=Math.max(gx,gy);if(g<(dd&&dbl(p.id)&&p.id!==S.sp?-.01:.49))return null;if(g<1.1)touch++}
   const fw=dx+dy>0,t={id,x:X,y:Y,w,h,hz:w>h,a:dd||fw?ov:tv,b:dd?ov:fw?tv:ov,up:st.last,k:e.k,z:turn,ov,tv};
   return{last:t,n:st.n+1,x0:Math.min(st.x0,X),y0:Math.min(st.y0,Y),x1:Math.max(st.x1,X+w),y1:Math.max(st.y1,Y+h),bend:st.bend+(turn?1:0),touch:st.touch+touch,
     e:{...st.e,[e.k]:{k:e.k,x:x+dx*len,y:y+dy*len,dx,dy,pd:dd,from:id}}};
@@ -1483,8 +1483,8 @@ const snRay=(st,e)=>{                                                       // t
   return d};
 function snTaste(st,k,n){                                                   // how well the step from st to n keeps the lanes
   const a=SNW[k],e=st.e[k],f=n.e[k],lane=(e.dx?1:0)===a[0],go=(f.dx?1:0)===a[0],on=f.dx*a[2]+f.dy*a[3],r=snRay(n,f);
-  let c=lane?go?2.7:on>0?1.3:-4:go?Math.min(4,r*.6):on>0?-1:-6;
-  if(r<1&&!(snPut(n,f,1,0,1,1)||snPut(n,f,1,0,1,-1)))c-=12;else if(r<1)c-=3.8;
+  let c=lane?go?9:on>0?1.3:-9:go?6+Math.min(4,r*.6):on>0?-1:-9;
+  if(r<1&&!(snPut(n,f,1,0,1,1)||snPut(n,f,1,0,1,-1)))c-=12;else if(r<1)c-=12;
   else if(r<2&&!(snPut(n,f,1,0,1,1)||snPut(n,f,1,0,1,-1)))c-=5;
   return c}
 /* how many more tiles find room after this, over some made-up endings */
@@ -1505,10 +1505,10 @@ function snLay(c,o,X,W,H,u){
     for(const[,k,t]of q){s=snStep(s,k,t[0],t[1],t[2],rnd);if(!s)break}
     if(s)g.push([snRoom(s,i*31+5)-snFree(s)*14,s,[(snB[0]+snB[2])/2,(snB[1]+snB[3])/2]])}
   snB=null;if(!g.length)return null;g.sort((a,b)=>b[0]-a[0]);return g[0]}
-let SNG=30;
+let SNG=30;const SNW_T=1,SNW_M=3;                                           // straight on comes first; the room left only decides when it is nearly gone
 
 let sn={k:'',st:null,v:null};
-const SNK=165;                                                              // the table is this many squares of a tile's width
+const SNK=180;                                                              // the table is this many squares of a tile's width
 /* the first double has come: its two free sides open too */
 function snOpen(st){if(S.sp<0||st.e.U)return st;let p=st.last;while(p&&p.id!==S.sp)p=p.up;if(!p)return st;
   const cx=p.x+p.w/2,cy=p.y+p.h/2,g0=p.hz?[1,0]:[0,1],mk=(k,g)=>({k,x:cx+g0[0]*g,y:cy+g0[1]*g,dx:g0[0]*g,dy:g0[1]*g,pd:true,from:p.id});return{...st,e:{...st.e,U:mk('U',-1),D:mk('D',1)}}}
@@ -1535,7 +1535,7 @@ function fold(W,H){
   if(!st&&laid()===1){snB=null;st=snRoot(c[o1][0],c[o1][1],c[o1][2],false,X);const m=snMid(st);v={u:v.u,x:m[0],y:m[1]}}
   else{
     for(const[q,t]of st?news:[]){snB=snBox(st,W,H,v);let best=null,bv=-1;
-      for(const z of[0,1,-1]){const n=st.e[q]&&snPut(st,st.e[q],t[0],t[1],t[2],z);if(!n)continue;const f=snRoom(n,t[0]*977+n.n*31+7)-snFree(n)*14-n.bend*.02;if(f>bv||!best){bv=f;best=n}}
+      for(const z of[0,1,-1]){const n=st.e[q]&&snPut(st,st.e[q],t[0],t[1],t[2],z);if(!n)continue;const f=snTaste(st,q,n)*SNW_T+Math.min(SNW_M,snRoom(n,t[0]*977+n.n*31+7))-snFree(n)*14;if(f>bv||!best){bv=f;best=n}}
       if(!best&&st.e[q])best=snBend(st,q,t[0],t[1],t[2]);
       st=best;if(!st)break;st=snOpen(st)}
     if(!st)st=again()}
@@ -1544,7 +1544,7 @@ function fold(W,H){
   return{L,E,v};
 }
 let dkK='',dkH=0;
-function dockPin(){const d=document.querySelector('#game .dock'),k=[code,S.hn,innerWidth,innerHeight,S.cfg.learn?1:0].join();if(dkK!==k){dkK=k;dkH=0;d.style.minHeight=''}const h=d.offsetHeight;if(h>dkH){dkH=h;d.style.minHeight=h+'px'}}
+function dockPin(){const d=document.querySelector('#game .dock'),k=[code,role,innerWidth,innerHeight,S.cfg.learn?1:0].join();if(dkK!==k){dkK=k;dkH=0;d.style.minHeight=''}const h=d.offsetHeight;if(h>dkH){dkH=h;d.style.minHeight=h+'px'}}
 function drawBoard(anim){
   dockPin();
   const svg=$('board'),c=S.chain,two=np()===2,pl=two;svg.classList.toggle('wide',two);svg.classList.toggle('pl',pl);
