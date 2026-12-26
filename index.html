@@ -235,7 +235,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 /* first-person scene: the table tilts away from you, the others' tiles stand on it with their backs to you */
 .scene{position:relative;min-height:0;perspective:900px;perspective-origin:50% 0}
 .table{position:absolute;inset:46px 0 0;transform-origin:50% 100%;transform:rotateX(12deg);transform-style:preserve-3d;border-radius:46px 46px 0 0;background:var(--tbl);box-shadow:inset 0 0 0 7px var(--r1),inset 0 0 0 10px var(--r2),inset 0 0 0 13px var(--r1),inset 0 0 80px rgba(0,0,0,.4),0 0 60px rgba(0,0,0,.6)}
-#board{position:absolute;left:6%;top:28px;width:88%;height:calc(100% - 48px);display:block}#board.wide.pl{left:5%;width:80%}#board.pt{top:58px;height:calc(100% - 78px)}
+#board{position:absolute;left:6%;top:22px;width:88%;height:calc(100% - 36px);display:block}#board.wide.pl{left:5%;width:80%}#board.pt{top:56px;height:calc(100% - 70px)}
 #board .lp .fc{stroke:var(--gold);stroke-width:.12}
 #board .win .fc{stroke-width:.16;animation:glow .8s ease-in-out infinite alternate}@keyframes glow{to{stroke:#fff}}
 #board .new{animation:fly .42s cubic-bezier(.2,.9,.3,1)}
@@ -688,7 +688,7 @@ body.xm{background:#061238}
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=43,NEEDAPK=10;
+const APPV=44,NEEDAPK=10;
 const NEWS=[];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
@@ -1645,17 +1645,18 @@ const twWay=(st,k,dd,z0,X)=>{                                               // 0
   const g=X&&e.y*v<3.6&&(k==='U'||k==='D')?k==='U'?1:-1:e.x>(lo+hi)/2?-1:1;return-g*e.dy};
 const twStep=(st,k,id,a,b,z0,X)=>{const e=st.e[k],dd=dbl(id),z=twWay(st,k,dd,z0,X);return snPut(st,e,id,a,b,dd?z*(e.dx?2:3):z)};
 function twLay(c,o,z0,X){const arms=snArms(c,o,X&&S);let s=snRoot(c[o][0],c[o][1],c[o][2],false,X);for(const k in arms)for(const t of arms[k])if(!(s=twStep(s,k,t[0],t[1],t[2],z0,X)))return null;return s}
-const twZ=(W,u,x)=>[x-(W/u-.4)/2,x+(W/u-.4)/2],twOk=(s,H,u)=>s&&s.y1-s.y0<=H/u-.3;
+const twZ=(W,u,x)=>[x-(W/u-.4)/2,x+(W/u-.4)/2],twOk=(s,H,u)=>s&&s.y1-s.y0<=H/u-.1;
 /* the biggest tile whose lanes still hold a whole hand, but for a rare one */
 const twSize=(W,H,n)=>{let u=50;while(u>12&&(H/u-1.3)/2*(W/u-.4)<n)u-=.25;return u};
 function fold2(W,H){
-  const c=S.chain,X=S.sp>=0&&US(),o=X?c.findIndex(t=>t[0]===S.sp):S.lc,k=code+'-'+S.hn+'w',m=sn.k===k?sn:null;let v=m?m.v:{u:twSize(W,H,US()?TWU:TWA),x:0,y:0},at=c[o][0];
-  if(m&&m.at!==at){let q=null;for(let p=m.st.last;p;p=p.up)if(p.id===at)q=p;if(q){v={u:v.u,x:v.x-q.x-q.w/2,y:v.y-q.y-q.h/2};v.x=Math.max(-2,Math.min(2,v.x))}}   // the first double takes the middle of things from now on
-  snB=null;let u=v.u,s=twLay(c,o,twZ(W,u,v.x),X);while(!twOk(s,H,u)&&u>9){u*=.9;s=twLay(c,o,twZ(W,u,v.x),X)}if(!s)return null;
-  const h=(H/u-.3)/2;v={u,x:v.x,y:Math.min(s.y0+h,Math.max(s.y1-h,v.y))};BIGT=u;sn={k,st:s,v,at};
+  const c=S.chain,X=S.sp>=0&&US(),o=X?c.findIndex(t=>t[0]===S.sp):S.lc,k=code+'-'+S.hn+'w',m=sn.k===k?sn:null;let v=m?m.v:{x:0,y:0},at=c[o][0];
+  if(m&&m.at!==at){let q=null;for(let p=m.st.last;p;p=p.up)if(p.id===at)q=p;if(q){v={x:v.x-q.x-q.w/2,y:v.y-q.y-q.h/2};v.x=Math.max(-2,Math.min(2,v.x))}}   // the first double takes the middle of things from now on
+  const b0=twSize(W,H,US()?TWU:TWA),b=Math.max(b0,m?m.b:0);   // the size of this hand; a bigger table may raise it, nothing lowers it
+  snB=null;let u=b,s=twLay(c,o,twZ(W,u,v.x),X);while(!twOk(s,H,u)&&u>9){u*=.9;s=twLay(c,o,twZ(W,u,v.x),X)}if(!s)return null;
+  const h=(H/u-.1)/2;v={u,x:v.x,y:Math.min(s.y0+h,Math.max(s.y1-h,v.y))};BIGT=u;sn={k,st:s,v,at,b};
   const L=[],E={};for(let p=s.last;p;p=p.up)L.unshift(p);for(const q in s.e){const e=s.e[q],z=twWay(s,q,pick!=null&&dbl(pick),twZ(W,u,v.x),X);E[q]=z?[e.x-e.dx*.5-e.dy*z*1.1,e.y-e.dy*.5+e.dx*z*1.1]:[e.x+e.dx*.6,e.y+e.dy*.6]}
   return{L,E,v}}
-const TWA=58,TWU=91;
+const TWA=74,TWU=91;
 function fold(W,H){
   {const f=fold2(W,H);if(f)return f}
   const c=S.chain,k=code+'-'+S.hn;let st=sn.k===k?sn.st:null,v=sn.k===k?sn.v:null;
@@ -1680,10 +1681,22 @@ function fold(W,H){
 }
 let dkK='',dkH=0;
 function dockPin(){$('game').classList.toggle('noP',document.querySelector('#game .scene').clientHeight<400);$('game').classList.toggle('p2',np()===2||!$('pile').hidden);$('game').classList.toggle('xmTwo',np()===2);const d=document.querySelector('#game .dock'),k=[code,role,innerWidth,innerHeight,S.cfg.learn?1:0].join();if(dkK!==k){dkK=k;dkH=0;d.style.minHeight=''}const h=d.offsetHeight;if(h>dkH){dkH=h;d.style.minHeight=h+'px'}}
+/* the table as it is when nothing covers it. An open keyboard, or a page not laid out yet, squeezes it for a moment: that moment is not looked at */
+const tall={};let full=null,tyAt=0;
+const typing=()=>{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))tyAt=Date.now();return Date.now()-tyAt<1500};
+/* while something is being typed the game keeps its whole height behind the keyboard */
+function holdUp(){
+  const ih=innerHeight,iw=innerWidth,ty=typing();if(!ty||!tall[iw]||ih>tall[iw])tall[iw]=ih;
+  const g=$('game'),h=ty&&ih<tall[iw]*.85?tall[iw]+'px':'';if(g.style.height!==h){g.style.height=h;if(!h&&!g.hidden)scrollTo(0,0)}}
+addEventListener('resize',holdUp);addEventListener('focusin',holdUp);setInterval(holdUp,700);
+function tbSize(svg){
+  holdUp();const W=svg.clientWidth,H=svg.clientHeight,k=innerWidth+'/'+np()+(S.cfg.learn?1:0),bad=W<120||H<90;
+  if(!bad){if(!typing()||!full||full.k!==k)full={k,W,H};return[W,H]}
+  if(full&&full.k===k)return[full.W,full.H];return[Math.max(200,innerWidth*.86),300]}
 function drawBoard(anim){
   dockPin();
   const svg=$('board'),c=S.chain,two=np()===2,pl=two;svg.classList.toggle('wide',two);svg.classList.toggle('pl',pl);svg.classList.toggle('pt',np()===3&&S.cfg.three!=='no00');
-  const W=svg.clientWidth||300,H=svg.clientHeight||300,{L,E,v}=c.length&&fold(W,H)||{L:[],E:{R:[.6,0],L:[-.6,0]},v:{u:30,x:0,y:0}};
+  const[W,H]=tbSize(svg),{L,E,v}=c.length&&fold(W,H)||{L:[],E:{R:[.6,0],L:[-.6,0]},v:{u:30,x:0,y:0}};
   const my=myGo();
   const tg=pick!=null&&my?legal(me).filter(m=>m.id===pick):[];
   const showT=tg.length>1||!!drag&&tg.length>0&&c.length>0;
