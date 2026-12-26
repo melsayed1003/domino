@@ -648,7 +648,7 @@ body{background:radial-gradient(130% 90% at 50% 12%,#74380f,#3a1a08 56%,#1c0b03)
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=40,NEEDAPK=10;
+const APPV=41,NEEDAPK=10;
 const NEWS=[];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
@@ -1086,7 +1086,7 @@ function advertise(){
 }
 
 /* ---------- sound ---------- */
-addEventListener('pointerdown',()=>{try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();sfLoad()}else if(ac.state==='suspended')ac.resume()}catch(e){}},true);
+addEventListener('pointerdown',()=>{try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();sfLoad()}else if(ac.state!=='running'&&ac.state!=='closed')ac.resume()}catch(e){}},true);
 /* everything is synthesised quietly: a tile landing is two short bone-on-wood knocks, the second against its neighbour */
 let hiss=null,room3=null;
 /* a short echo of a coffee-house room; every sound goes through it, so tiles sound laid on a real table */
@@ -1838,7 +1838,7 @@ const myVp=()=>V.id?{id:V.id,m:V.on?1:0}:null,okVp=v=>!!v&&typeof v.id==='string
 const hello=()=>({nm:myName(),j:1,cid:CID,pic:myPic,ap:autoOn?1:0,vp:myVp(),hid:document.hidden?1:0,uid:soc.me?soc.me.u:''});
 function announce(){if(!nr)return;if(role==='host'){V.map[CID]=myVp();nr.presence({vps:V.map}).catch(()=>{})}else if(role==='guest')nr.presence({vp:myVp()}).catch(()=>{})}
 const liveMic=()=>{if(V.mic)V.mic.getAudioTracks().forEach(t=>t.enabled=V.on&&!document.hidden)};
-const hush=(m,k)=>{const x=m.get(k);if(!x)return;m.delete(k);try{x.c.close()}catch(e){}if(x.a){x.a.pause();x.a.srcObject=null}};
+const hush=(m,k)=>{const x=m.get(k);if(!x)return;m.delete(k);try{x.c.close()}catch(e){}if(x.a){x.a._q=1;x.a.pause();x.a.srcObject=null}};
 function voiceStop(){
   if(V.mic)V.mic.getTracks().forEach(t=>t.stop());for(const m of[V.out,V.inn])for(const k of[...m.keys()])hush(m,k);
   const p=V.peer;V.peer=null;V.id='';V.mic=null;V.on=false;V.map={};V.dev='';V.plain=false;V.sig=null;V.want=false;V.bad=0;$('devs').hidden=true;if(p)try{p.destroy()}catch(e){}drawVoice();
@@ -1853,7 +1853,7 @@ function voiceStart(){
     p.on('call',c=>{let n=0;const wait=()=>{                                 // the list may arrive a moment after the call
       const who=Object.keys(V.map).find(k=>k!==CID&&V.map[k]&&V.map[k].id===c.peer);
       if(V.peer!==p||!who&&++n>12){try{c.close()}catch(e){}return}if(!who){setTimeout(wait,500);return}
-      c.on('stream',st=>{const o=V.inn.get(who);if(o&&o.c===c)return;hush(V.inn,who);const a=new Audio();a.srcObject=st;a.muted=!V.ear;a.play().catch(()=>{});V.inn.set(who,{c,a})});
+      c.on('stream',st=>{const o=V.inn.get(who);if(o&&o.c===c)return;hush(V.inn,who);const a=new Audio();a.srcObject=st;a.muted=!V.ear;a.onpause=()=>{if(!a._q&&!document.hidden&&V.inn.get(who)&&V.inn.get(who).a===a)V.hit=Date.now()};a.play().catch(()=>{});V.inn.set(who,{c,a})});
       c.on('close',()=>{const o=V.inn.get(who);if(o&&o.c===c)hush(V.inn,who)});c.answer()};wait()});
   }).catch(()=>{V.busy=false});
 }
@@ -1889,9 +1889,11 @@ function drawVoice(){
 }
 async function toggleMic(){
   if(!canVoice())return;
-  if(V.mic){V.on=!V.on;liveMic();announce();drawVoice();toast(V.on?'المايك شغال، الكل سامعك':'ميوت، محدش سامعك');return}
+  if(vFr){V.on=!V.on;liveMic();drawVoice();return}
+  if(V.mic&&V.on){V.on=false;liveMic();announce();drawVoice();toast('ميوت، محدش سامعك');return}
+  if(V.mic){V.on=true;drawVoice();toast('المايك شغال، الكل سامعك');voiceFresh();return}
   if(window.Droid&&window.Droid.apk()<MICAPK){$('micOld').hidden=false;return}
-  V.want=false;let st;try{st=await grab()}
+  V.want=false;let st;await devList();try{st=await grab()}
   catch(e){toast(e&&e.name==='NotAllowedError'?'لازم تسمح للعبة تستخدم المايك':'مش لاقيين مايك شغال');return}
   if(!canVoice()||V.mic){st.getTracks().forEach(t=>t.stop());return}
   V.on=true;useMic(st);announce();syncVoice();toast('المايك شغال، الكل سامعك');
@@ -1902,17 +1904,18 @@ async function toggleMic(){
 const EXTRA=/wired|headphone|headset(?! earpiece)|bluetooth|usb|airpod|buds/i;
 /* some phones never answer when the microphone is busy: give up after a while, and let go of it if it comes late */
 const inTime=p=>new Promise((res,rej)=>{let late=false;const t=setTimeout(()=>{late=true;rej(new Error('late'))},9000);p.then(s=>{clearTimeout(t);if(late)s.getTracks().forEach(t=>t.stop());else res(s)},e=>{clearTimeout(t);rej(e)})});
-const grab=(dev=V.dev,plain=V.plain)=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:!plain,noiseSuppression:!plain,autoGainControl:true,...(dev?{deviceId:{exact:dev}}:{})}});
-const drop=st=>st&&st.getTracks().forEach(t=>{t.onended=t.onmute=null;t.stop()});
+const loud=()=>{if(V.devs.some(d=>EXTRA.test(d.label)))return'';const d=V.devs.find(d=>/speakerphone/i.test(d.label));return d?d.deviceId:''};
+const grab=(dev=V.dev,plain=V.plain)=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:!plain,noiseSuppression:!plain,autoGainControl:true,...(dev?{deviceId:{exact:dev}}:loud()?{deviceId:{ideal:loud()}}:{})}});
+const drop=st=>st&&st.getTracks().forEach(t=>{t.onended=t.onmute=t.onunmute=null;t.stop()});
 function useMic(st){
   V.mic=st;const t=st.getAudioTracks()[0];
   t.onended=()=>{if(V.mic===st)swapMic()};
-  t.onmute=()=>setTimeout(()=>{if(V.mic===st&&t.muted&&!document.hidden)swapMic()},2500);
+  t.onmute=()=>{const at=Date.now();t.onunmute=()=>{if(V.mic===st&&Date.now()-at>800)voiceFresh(true)};setTimeout(()=>{if(V.mic===st&&t.muted&&!document.hidden)swapMic()},2500)};
   for(const x of V.out.values()){const pc=x.c.peerConnection,q=pc&&pc.getSenders().find(q=>!q.track||q.track.kind==='audio');if(q)q.replaceTrack(t).catch(()=>{})}
   liveMic();devList().then(()=>testMic(st));
 }
 /* friends' voices follow the sound to the new place only when started again */
-const reEar=()=>V.inn.forEach(x=>{if(!x.a)return;const m=x.a.srcObject;x.a.pause();x.a.srcObject=null;x.a.srcObject=m;x.a.muted=!V.ear;x.a.play().catch(()=>{})});
+const reEar=()=>V.inn.forEach(x=>{if(!x.a)return;const m=x.a.srcObject,a=x.a;a._q=1;a.pause();a.srcObject=null;a.srcObject=m;a.muted=!V.ear;a.play().catch(()=>{});setTimeout(()=>{a._q=0},600)});
 async function devList(){
   try{V.devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'&&d.deviceId)}catch(e){V.devs=[]}
   const g=V.devs.map(d=>d.label||d.deviceId).sort().join('|'),was=V.sig;V.sig=g;drawVoice();return was!==null&&was!==g;
@@ -1970,7 +1973,29 @@ function openDevs(){
 const devTick=async()=>{if(V.mic&&!swapping&&!document.hidden&&await devList()){V.dev='';V.plain=false;swapMic(true)}else if(!V.mic&&V.inn.size&&V.sig===null)V.sig=null};
 if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener)navigator.mediaDevices.addEventListener('devicechange',()=>setTimeout(()=>{V.mic?devTick():reEar()},600));
 setInterval(()=>{if(V.mic)devTick()},3000);                                // some phones never announce the change
-function toggleEar(){V.ear=!V.ear;store.set('dom-ear',V.ear?'1':'0');V.inn.forEach(x=>{x.a.muted=!V.ear;if(V.ear)x.a.play().catch(()=>{})});drawVoice();toast(V.ear?'رجعت تسمع الناس':'قفلت صوت الناس')}
+/* the whole voice from the start: let go of the microphone and of every line, give the phone a moment to leave the state a call or a
+   ringtone left it in, then open all of it again. The others call back by themselves when they see the new line */
+let vFr=false,vFrAt=0;
+async function voiceFresh(auto){
+  if(vFr||!canVoice()||auto&&(document.hidden||Date.now()-vFrAt<12e3))return;vFr=true;vFrAt=Date.now();V.hit=0;
+  try{
+    for(let i=0;i<40&&(swapping||V.busy);i++)await nap(150);
+    const had=!!V.mic||V.want;swapping=true;V.want=false;drop(V.mic);V.mic=null;V.dev='';V.plain=false;V.bad=0;for(const m of[V.out,V.inn])for(const k of[...m.keys()])hush(m,k);
+    const p=V.peer;V.peer=null;V.id='';if(p)try{p.destroy()}catch(e){}quiet.clear();drawVoice();
+    if(ac&&ac.state!=='running'&&ac.state!=='closed')ac.resume().catch(()=>{});
+    await nap(500);swapping=false;if(!canVoice())return;
+    voiceStart();if(!had){V.on=false;return}
+    await devList();let st=null;for(const f of[()=>grab(),()=>grab('',true)]){try{st=await inTime(f());break}catch(e){}}
+    if(!canVoice()||V.mic){drop(st);return}
+    if(st){useMic(st);announce();syncVoice()}else{V.want=V.on;V.on=false;announce();drawVoice();if(V.want){reN=0;setTimeout(reMic,3000)}}
+  }finally{swapping=false;vFr=false;drawVoice()}
+}
+/* signs that something took the sound for a while: the app was left, a friend's voice was paused by the phone, the sound engine was cut */
+let vHid=0,acCut=false;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){vHid=Date.now();return}const w=vHid?Date.now()-vHid:0;vHid=0;if(w>2500&&(V.mic||V.want||V.inn.size))setTimeout(()=>voiceFresh(true),900)});
+setInterval(()=>{if(document.hidden||!canVoice())return;if(ac&&ac.state==='interrupted')acCut=true;else if(acCut&&ac&&ac.state==='running'){acCut=false;V.hit=Date.now()}
+  if(V.hit&&Date.now()-V.hit>1500&&(V.mic||V.inn.size))voiceFresh(true)},1000);
+function toggleEar(){V.ear=!V.ear;store.set('dom-ear',V.ear?'1':'0');V.inn.forEach(x=>{x.a.muted=!V.ear;if(V.ear)x.a.play().catch(()=>{})});drawVoice();if(V.ear&&canVoice())voiceFresh();toast(V.ear?'رجعت تسمع الناس':'قفلت صوت الناس')}
 /* a ring around whoever is talking */
 setInterval(()=>{if(!S||S.phase==='lobby')return;for(const p of[1,2,3]){const s=seatAt(p),o=s>=0&&V.inn.get(S.seats[s].cid);let l=0;try{l=o?Math.max(0,...o.c.peerConnection.getReceivers().flatMap(r=>r.getSynchronizationSources()).map(x=>x.audioLevel||0)):0}catch(e){}$('pl'+p).classList.toggle('talk',V.ear&&l>.02)}},250);
 document.addEventListener('visibilitychange',()=>{liveMic();if(document.hidden)return;reN=0;setTimeout(()=>{if(document.hidden)return;if(V.want)reMic();else if(V.mic){const t=V.mic.getAudioTracks()[0];if(!t||t.readyState==='ended'||t.muted)swapMic()}reEar()},700)});
@@ -2602,7 +2627,12 @@ async function callStart(u,inc){
   p.on('call',c=>{if(inc||C.p!==p||C.c||!c.metadata||c.metadata.k!==C.k){try{c.close()}catch(e){}return}c.answer(C.st);take(c)});
   p.on('error',()=>{if(C.p===p&&!C.live){toast('الصوت ما وصلش، جرّب تاني');callEnd(true)}});
 }
-$('dmC').onclick=()=>callStart(dmU);$('dmE').onclick=()=>callEnd(true);$('dmM').onclick=()=>{C.mute=!C.mute;if(C.st)C.st.getAudioTracks().forEach(t=>t.enabled=!C.mute);drawDm()};
+$('dmC').onclick=()=>callStart(dmU);$('dmE').onclick=()=>callEnd(true);$('dmM').onclick=async()=>{
+  C.mute=!C.mute;if(C.st)C.st.getAudioTracks().forEach(t=>t.enabled=!C.mute);drawDm();if(C.mute||!C.st||!C.live)return;
+  const k=C.p,old=C.st;drop(old);if(C.a){C.a.pause()}await nap(400);let st=null;await devList();for(const f of[()=>grab('',false),()=>grab('',true)]){try{st=await inTime(f());break}catch(e){}}
+  if(C.p!==k||!C.p){drop(st);return}if(C.a){const m=C.a.srcObject;C.a.srcObject=null;C.a.srcObject=m;C.a.play().catch(()=>{})}
+  if(!st){C.mute=true;drawDm();toast('المايك مشغول، جرّب تاني');return}
+  C.st=st;const t=st.getAudioTracks()[0];t.enabled=!C.mute;const pc=C.c&&C.c.peerConnection,q=pc&&pc.getSenders().find(q=>!q.track||q.track.kind==='audio');if(q)q.replaceTrack(t).catch(()=>{});drawDm()};
 $('dmX').onclick=()=>{$('dm').hidden=true};$('dmP').onclick=()=>{const f=pal(dmU);if(f)openWho(f)};$('dmA').onclick=e=>{if(e.target.closest('button')){askFriend(pal(dmU));drawDm()}};
 $('dmF').onsubmit=e=>{e.preventDefault();const x=$('dmI').value;if(dmSend(x))$('dmI').value=''};
 addEventListener('pagehide',()=>{if(C.u)callEnd(true)});
