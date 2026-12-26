@@ -232,7 +232,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 /* first-person scene: the table tilts away from you, the others' tiles stand on it with their backs to you */
 .scene{position:relative;min-height:0;perspective:900px;perspective-origin:50% 0}
 .table{position:absolute;inset:46px 0 0;transform-origin:50% 100%;transform:rotateX(12deg);transform-style:preserve-3d;border-radius:46px 46px 0 0;background:var(--tbl);box-shadow:inset 0 0 0 7px var(--r1),inset 0 0 0 10px var(--r2),inset 0 0 0 13px var(--r1),inset 0 0 80px rgba(0,0,0,.4),0 0 60px rgba(0,0,0,.6)}
-#board{position:absolute;left:14%;top:50px;width:72%;height:calc(100% - 74px);display:block}#board.wide{left:4.5%;width:91%}#board.wide.pl{width:79%}
+#board{position:absolute;left:6%;top:28px;width:88%;height:calc(100% - 48px);display:block}#board.wide.pl{left:5%;width:80%}#board.pt{top:58px;height:calc(100% - 78px)}
 #board .lp .fc{stroke:var(--gold);stroke-width:.12}
 #board .win .fc{stroke-width:.16;animation:glow .8s ease-in-out infinite alternate}@keyframes glow{to{stroke:#fff}}
 #board .new{animation:fly .42s cubic-bezier(.2,.9,.3,1)}
@@ -244,29 +244,29 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 .pile i{display:block;width:clamp(15px,4.4vw,22px);aspect-ratio:1/1.9;border-radius:4px;background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 3px 0 var(--be),0 0 0 1px var(--ts)}
 .pile.top{top:10px;left:0;right:0;margin:auto;width:max-content;grid-auto-flow:column}
 .pile.top i{width:clamp(18px,5vw,28px)}
-.pile.side{right:4%;top:20%;grid-template-columns:auto auto}
+.pile.side i{width:clamp(13px,3.7vw,22px)}.pile.side{right:4%;top:9%;grid-template-columns:auto auto}
 .pile.go{cursor:pointer}.pile.go i{box-shadow:0 3px 0 var(--be),0 0 0 2px var(--gold),0 0 12px rgba(246,196,79,.8)}
 #revBox{min-height:48px;padding:0 4px 6px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;line-height:1.3}#revBox span{display:flex;align-items:center;gap:8px}#revBox svg{width:52px;height:26px;flex:none}#revBox .btn{font-size:15px;min-height:46px;padding:6px 14px;flex:none}
 .rk.rev{z-index:1}.rk.rev i{background:none!important;box-shadow:none!important;animation:pop .35s}.rk.rev i::after{display:none}.rk.rev svg{display:block;width:100%;height:100%}
-#rk2.rev{top:-14px}#rk2.rev i{transform:none;width:calc(clamp(24px,7vw,38px)*var(--k,1));height:calc(clamp(24px,7vw,38px)*2*var(--k,1))}#rk1.rev i,#rk3.rev i{transform:none;height:min(clamp(24px,6.800vw,38px),calc(100%/var(--n,7) - 3px));width:auto;aspect-ratio:2}#rk1.rev{right:3.500%}#rk3.rev{left:3.500%}
+#rk2.rev{top:-22px}#rk2.rev i{transform:none;width:calc(clamp(24px,7vw,38px)*var(--k,1));height:calc(clamp(24px,7vw,38px)*2*var(--k,1))}#rk1.rev i,#rk3.rev i{transform:none;height:min(clamp(24px,6.800vw,38px),calc(100%/var(--n,7) - 3px));width:auto;aspect-ratio:2}#rk1.rev{right:.4%}#rk3.rev{left:.4%}
 #drawBox{bottom:30px;background:#2d1a0c;border-radius:18px;padding:10px 14px;text-align:center;font-weight:800;display:grid;gap:8px;box-shadow:0 0 0 2px var(--gold),0 14px 34px rgba(0,0,0,.6)}
 .rk i{display:block;border-radius:6px;background:linear-gradient(135deg,var(--b1),var(--b2));position:relative;flex:none;transition:opacity .2s}
 .rk i::after{content:"";position:absolute;inset:22%;border:1.5px solid var(--bm);border-radius:4px}
-#rk2{top:12px;left:0;right:0;justify-content:center}
+#rk2{top:-9px;left:0;right:0;justify-content:center}
 #rk2 i{width:calc(clamp(22px,6.6vw,34px)*var(--k,1));height:calc(clamp(22px,6.6vw,34px)*1.25);transform-origin:50% 100%;transform:rotateX(-26deg);box-shadow:inset 0 -4px 0 var(--be),0 0 0 1px var(--ts)}
-#rk1,#rk3{top:56%;bottom:3%;flex-direction:column;justify-content:flex-start;align-items:center;gap:0!important}
-#rk1{right:3.6%}#rk3{left:3.6%}
-#rk1 i,#rk3 i{height:min(clamp(22px,6.4vw,36px),calc(100%/var(--n,7) - 3px));margin:1.5px 0;width:clamp(32px,9vw,52px)}
+#rk1,#rk3{top:9%;bottom:22%;flex-direction:column;justify-content:flex-start;align-items:center;gap:0!important}
+#rk1{right:.4%}#rk3{left:.4%}
+#rk1 i,#rk3 i{height:min(clamp(22px,6.4vw,36px),calc(100%/var(--n,7) - 3px));margin:1.5px 0;width:clamp(15px,4.3vw,26px)}
 #rk1 i{transform-origin:0 50%;transform:rotateY(-38deg);box-shadow:inset 4px 0 0 var(--be),0 0 0 1px var(--ts)}
 #rk3 i{transform-origin:100% 50%;transform:rotateY(38deg);box-shadow:inset -4px 0 0 var(--be),0 0 0 1px var(--ts)}
 .pl{position:absolute;z-index:2;display:grid;justify-items:center;gap:1px;text-align:center;pointer-events:none}
 #pl2{top:0;left:0;right:0;margin:auto;width:max-content;max-width:80%;grid-template-columns:auto auto;align-items:center;column-gap:8px;justify-items:start;text-align:start}
-#pl1,#pl3{top:34%;width:76px}#pl1{right:1px}#pl3{left:1px}#pl1 .nm,#pl3 .nm{order:-1;font-size:12.5px}#pl1 .av,#pl3 .av{width:46px;height:46px}#pl1{justify-items:start!important;right:3px!important}#pl3{justify-items:end!important;left:3px!important}#pl1 .thk{left:auto;right:-1px;transform:none}#pl3 .thk{left:-1px;transform:none}#pl1 .nm{text-align:start}#pl3 .nm{text-align:end}
+#pl1,#pl3{top:1px;width:92px}#pl1{right:1px}#pl3{left:1px}#pl1 .nm,#pl3 .nm{order:-1;font-size:12.5px}#pl1 .av,#pl3 .av{width:46px;height:46px}#pl1{justify-items:start!important;right:3px!important}#pl3{justify-items:end!important;left:3px!important}#pl1 .thk{left:auto;right:-1px;transform:none}#pl3 .thk{left:-1px;transform:none}#pl1 .nm{text-align:start}#pl3 .nm{text-align:end}
 .av{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;background:#3a2414;color:var(--ink);box-shadow:inset 0 0 0 3px var(--c);transition:box-shadow .2s,transform .2s}
 .pl.on .av,.mebar.on .av{box-shadow:inset 0 0 0 3px #37e07f,0 0 0 3px #37e07f,0 0 20px 4px rgba(55,224,127,.75);animation:turn 1.1s ease-in-out infinite alternate}@keyframes turn{to{box-shadow:inset 0 0 0 3px #37e07f,0 0 0 5px #37e07f,0 0 30px 10px rgba(55,224,127,.85);transform:scale(1.07)}}
 .thk{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:-9px;background:#37e07f;color:#062a14;border-radius:99px;padding:0 9px;font-size:11.5px;line-height:19px;font-weight:800;white-space:nowrap;z-index:2;text-shadow:none}.thk i{display:inline-block;width:4px;height:4px;border-radius:50%;background:#062a14;margin-inline-start:2px;animation:dots 1s infinite}.thk i:nth-of-type(2){animation-delay:.2s}.thk i:nth-of-type(3){animation-delay:.4s}@keyframes dots{0%,60%{opacity:.2}30%{opacity:1}}
 .od{position:absolute;top:-2px;inset-inline-end:-3px;width:14px;height:14px;border-radius:50%;background:#37d67a;box-shadow:0 0 0 2px #160c05;z-index:3}.od.r{background:#f0382e}
-.abv{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:2px;width:max-content;max-width:110px}#pl1 .abv{left:auto;right:2px;transform:none}#pl3 .abv{left:2px;transform:none}
+.abv{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:2px;width:max-content;max-width:110px}#pl1 .abv,#pl3 .abv{bottom:auto;top:calc(100% + 9px)}#pl1 .abv{left:auto;right:2px;transform:none}#pl3 .abv{left:2px;transform:none}
 #wash{position:absolute;inset:40px 0 0;z-index:3;overflow:hidden;pointer-events:none}.wt,.wh{position:absolute;left:50%;top:50%;width:0;height:0}.wt i{position:absolute;left:-13px;top:-25px;width:26px;height:50px;border-radius:6px;background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 3px 0 var(--be),0 0 0 1px var(--ts),0 6px 12px rgba(0,0,0,.4)}.wt i::after{content:"";position:absolute;inset:22%;border:1.5px solid var(--bm);border-radius:4px}
 .wh b{position:absolute;left:-34px;top:-36px;width:68px;height:136px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45))}.wh svg{width:100%;height:100%;display:block}.wn{position:absolute;left:0;right:0;bottom:44px;margin:auto;width:max-content;max-width:90%;background:var(--gold);color:#2a1806;border-radius:99px;padding:4px 18px;font-weight:800;font-size:15px}
 #game.wsh #board,#game.wsh .rk,#game.wsh .pile{opacity:0!important}#game.wsh #hand .t{transform:translateY(60px);opacity:0!important}#hand .t{transition:transform .28s cubic-bezier(.2,.9,.3,1),opacity .2s,filter .15s}#board,.rk,.pile{transition:opacity .25s}
@@ -285,7 +285,7 @@ details li{margin:4px 0;color:var(--mute);font-size:15px}
 @keyframes pop{from{transform:scale(.5);opacity:0}}
 .float{position:absolute;z-index:3;inset-inline:0;margin:auto;width:max-content;max-width:94%}
 #bHintTxt{bottom:30px;pointer-events:none;font-weight:800;font-size:14px;background:var(--gold);color:#1b130c;padding:4px 12px;border-radius:99px}
-.sc b{direction:ltr}#cnt{position:absolute;z-index:2;left:8px;bottom:8px;background:rgba(0,0,0,.55);border-radius:99px;padding:3px 12px;font-weight:800;font-size:14px;pointer-events:none}
+.sc b{direction:ltr}#cnt{position:absolute;z-index:2;left:6px;bottom:1px;background:rgba(0,0,0,.55);border-radius:99px;padding:3px 12px;font-weight:800;font-size:14px;pointer-events:none}
 #gain{top:34%;font-family:Lalezar,Cairo;font-size:84px;line-height:1;direction:ltr;color:var(--c);-webkit-text-stroke:6px #160c05;paint-order:stroke;pointer-events:none;animation:gain 1.7s both}@keyframes gain{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.15);opacity:1}70%{transform:none;opacity:1}100%{transform:translateY(-60px);opacity:0}}
 #gsel{min-height:100dvh;display:grid;place-items:center;padding:24px 16px}#gsel h1{font-size:60px;color:var(--gold)}
 .onb{position:absolute;top:12px;left:12px;min-width:40px;height:34px;padding:0 12px;border-radius:99px;background:#2a1806;color:#ffd97a;font-size:19px;line-height:34px;direction:ltr}.onb::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#37d67a;margin-right:7px;vertical-align:2px}#bMatch{position:relative}
@@ -345,7 +345,7 @@ textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 14px;border-ra
 #pickBox .btn{font-size:16px;padding:8px 10px}
 #netBox{top:38%;background:#2d1a0c;border-radius:18px;padding:12px 16px;text-align:center;font-weight:800;box-shadow:0 0 0 2px var(--them),0 14px 34px rgba(0,0,0,.6);z-index:5}
 #netBox small{display:block;font-weight:600;color:var(--mute)}
-.dock{position:relative;z-index:4;background:linear-gradient(var(--dk1),var(--dk2));border-radius:22px 22px 0 0;padding:8px 8px calc(clamp(16px,5.500vh,56px) + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.dock{position:relative;z-index:4;background:linear-gradient(var(--dk1),var(--dk2));border-radius:22px 22px 0 0;padding:6px 8px calc(clamp(12px,3.600vh,40px) + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
 .mebar{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px 6px}
 .mebar .av{position:absolute;left:50%;margin-left:-26px;top:-30px;width:52px;height:52px;font-size:18px;z-index:5}.mebar{padding-top:16px!important}.mebar .thk{margin-top:-10px}
 #msg{flex:1;font-weight:800;font-size:15px;line-height:1.3}
@@ -648,7 +648,7 @@ body{background:radial-gradient(130% 90% at 50% 12%,#74380f,#3a1a08 56%,#1c0b03)
 {
 /* Bump APPV with every change: installed apps compare it with the copy on GitHub and offer the update.
    Raise NEEDAPK only when the Android side (build.yml) changes and people must install a new APK. */
-const APPV=41,NEEDAPK=10;
+const APPV=42,NEEDAPK=10;
 const NEWS=[];
 const N=['بياض','واحد','اتنين','تلاتة','أربعة','خمسة','ستة'];
 const AL=n=>'ال'+N[n];
@@ -1382,8 +1382,8 @@ function render(){
 /* green: in the game now; red: out of it. Only for people, at an online table */
 const dotOf=x=>!online()||!x||x.k==='b'&&!x.away?'':`<i class="od${x.away||x.hd?' r':''}" role="img" aria-label="${x.away||x.hd?'خارج اللعبة':'موجود'}"></i>`;
 const thinks=s=>washing()?'':S.phase==='play'&&S.turn===s?`<span class="thk">${sweeping()||mustDraw(s)?'بيسحب':'بيفكر'}<i></i><i></i><i></i></span>`:S.phase==='pick'&&canVote(s)?'<span class="thk">بيختار<i></i><i></i><i></i></span>':'';
-/* the side players sit just above their line of tiles, whatever the tilt of the table does to it */
-function seatSides(){for(const p of[1,3]){const g=$('rk'+p),e=$('pl'+p);if(e.hidden)continue;const a=g.getBoundingClientRect(),b=e.offsetParent&&e.offsetParent.getBoundingClientRect();if(b&&a.height){const y=(a.top-b.top-e.offsetHeight-6).toFixed(0)+'px';if(e.style.top!==y)e.style.top=y;$('sy'+p).style.top=(a.top-b.top-e.offsetHeight-44).toFixed(0)+'px'}}}
+/* what a side player says hangs under his picture */
+function seatSides(){for(const p of[1,3]){const e=$('pl'+p);if(!e.hidden)$('sy'+p).style.top=e.offsetTop+e.offsetHeight+8+'px'}}
 /* a drawn tile travels from the pile to whoever took it */
 function flyDraw(s){
   const p=$('pile').getBoundingClientRect(),sc=$('pile').closest('.scene'),o=sc.getBoundingClientRect(),pos=place(s),t=(pos?$('rk'+pos):$('hand')).getBoundingClientRect();if(!t.width||!sc.animate)return;
@@ -1512,13 +1512,13 @@ function askQuit(){
    made-up endings of the hand still find room inside what is seen. */
 let BIGT=30,snB=null;                                                       // the width of a tile in this hand, and the part of the table that is seen
 const snPut=(st,e,id,ov,tv,turn)=>{                                         // turn 0 straight, 1 or -1 to a side; null when there is no room
-  const dd=dbl(id);let{x,y,dx,dy}=e;
-  if(turn){if(dd||e.pd&&e.from===S.sp)return null;x-=dx*.5;y-=dy*.5;const nx=-dy*turn,ny=dx*turn,k=e.pd?1:.5;dx=nx;dy=ny;x+=dx*k;y+=dy*k}
+  const same=dbl(id),dd=same&&Math.abs(turn)!==2;let{x,y,dx,dy}=e;
+  if(turn){const far=Math.abs(turn)>1;turn=Math.sign(turn);if(dd&&!far||e.pd&&e.from===S.sp)return null;x-=dx*.5;y-=dy*.5;const nx=-dy*turn,ny=dx*turn,k=e.pd?1:.5;dx=nx;dy=ny;x+=dx*k;y+=dy*k}
   const len=dd?1:2,ac=dd?2:1,cx=x+dx*len/2,cy=y+dy*len/2,w=dx?len:ac,h=dx?ac:len,X=cx-w/2,Y=cy-h/2;
   if(snB&&(X<snB[0]||Y<snB[1]||X+w>snB[2]||Y+h>snB[3]))return null;
   let touch=0,p=st.last;
   for(;p;p=p.up){if(p.id===e.from)continue;const gx=Math.max(X-p.x-p.w,p.x-X-w),gy=Math.max(Y-p.y-p.h,p.y-Y-h),g=Math.max(gx,gy);if(g<(dd&&dbl(p.id)&&p.id!==S.sp?-.01:.49))return null;if(g<1.1)touch++}
-  const fw=dx+dy>0,t={id,x:X,y:Y,w,h,hz:w>h,a:dd||fw?ov:tv,b:dd?ov:fw?tv:ov,up:st.last,k:e.k,z:turn,ov,tv};
+  const fw=dx+dy>0,t={id,x:X,y:Y,w,h,hz:w>h,a:same||fw?ov:tv,b:same?ov:fw?tv:ov,up:st.last,k:e.k,z:turn,ov,tv};
   return{last:t,n:st.n+1,x0:Math.min(st.x0,X),y0:Math.min(st.y0,Y),x1:Math.max(st.x1,X+w),y1:Math.max(st.y1,Y+h),bend:st.bend+(turn?1:0),touch:st.touch+touch,
     e:{...st.e,[e.k]:{k:e.k,x:x+dx*len,y:y+dy*len,dx,dy,pd:dd,from:id}}};
 };
@@ -1594,7 +1594,30 @@ function snBend(st,k,id,a,b){
     let B=[[0,s]];for(const t of tail.concat({id,ov:a,tv:b,k})){const N=[];for(const[c,q]of B)for(const z of[0,1,-1]){const n=snPut(q,q.e[t.k],t.id,t.ov,t.tv,z);if(n)N.push([c+snTaste(q,t.k,n)+rnd()*.5,n])}B=N.sort((x,y)=>y[0]-x[0]).slice(0,120)}
     const g=B.filter(q=>!snFree(q[1])).slice(0,16).map(q=>[snRoom(q[1],id*977+j),q[1]]).sort((x,y)=>y[0]-x[0]);if(g.length&&(g[0][0]>=2||j>=6||laid()>21))return g[0][1]}
   return null}
+/* Lanes ready for every end. The first tile sits in the middle: one end goes to the wall, down a lane and back, the other the same way up. The
+   American first double has four ends, each with a quarter of the table: right goes down, left goes up, the lower one turns left, the upper one
+   right. A tile that is down stays where it is; when one end needs more lanes than its side has, the table slides by a lane */
+const TWV={R:1,D:1,L:-1,U:-1};
+const twWay=(st,k,dd,z0,X)=>{                                               // 0 straight on, else the side to turn to; z0: the walls on the left and right, measured from the first tile
+  const e=st.e[k],v=TWV[k],r=e.y*v>1,lo=X&&(k==='U'&&-.5||k==='R'&&r&&1)||z0[0],hi=X&&(k==='D'&&.5||k==='L'&&r&&-1)||z0[1];
+  if(e.dx)return(e.dx>0?hi-e.x:e.x-lo)>=(dd?3:2)-1e-6?0:v*e.dx;
+  if(e.pd)return 0;
+  const g=X&&e.y*v<3.6&&(k==='U'||k==='D')?k==='U'?1:-1:e.x>(lo+hi)/2?-1:1;return-g*e.dy};
+const twStep=(st,k,id,a,b,z0,X)=>{const e=st.e[k],dd=dbl(id),z=twWay(st,k,dd,z0,X);return snPut(st,e,id,a,b,dd?z*(e.dx?2:3):z)};
+function twLay(c,o,z0,X){const arms=snArms(c,o,X&&S);let s=snRoot(c[o][0],c[o][1],c[o][2],false,X);for(const k in arms)for(const t of arms[k])if(!(s=twStep(s,k,t[0],t[1],t[2],z0,X)))return null;return s}
+const twZ=(W,u,x)=>[x-(W/u-.4)/2,x+(W/u-.4)/2],twOk=(s,H,u)=>s&&s.y1-s.y0<=H/u-.3;
+/* the biggest tile whose lanes still hold a whole hand, but for a rare one */
+const twSize=(W,H,n)=>{let u=50;while(u>12&&(H/u-1.3)/2*(W/u-.4)<n)u-=.25;return u};
+function fold2(W,H){
+  const c=S.chain,X=S.sp>=0&&US(),o=X?c.findIndex(t=>t[0]===S.sp):S.lc,k=code+'-'+S.hn+'w',m=sn.k===k?sn:null;let v=m?m.v:{u:twSize(W,H,US()?TWU:TWA),x:0,y:0},at=c[o][0];
+  if(m&&m.at!==at){let q=null;for(let p=m.st.last;p;p=p.up)if(p.id===at)q=p;if(q){v={u:v.u,x:v.x-q.x-q.w/2,y:v.y-q.y-q.h/2};v.x=Math.max(-2,Math.min(2,v.x))}}   // the first double takes the middle of things from now on
+  snB=null;let u=v.u,s=twLay(c,o,twZ(W,u,v.x),X);while(!twOk(s,H,u)&&u>9){u*=.9;s=twLay(c,o,twZ(W,u,v.x),X)}if(!s)return null;
+  const h=(H/u-.3)/2;v={u,x:v.x,y:Math.min(s.y0+h,Math.max(s.y1-h,v.y))};BIGT=u;sn={k,st:s,v,at};
+  const L=[],E={};for(let p=s.last;p;p=p.up)L.unshift(p);for(const q in s.e){const e=s.e[q],z=twWay(s,q,pick!=null&&dbl(pick),twZ(W,u,v.x),X);E[q]=z?[e.x-e.dx*.5-e.dy*z*1.1,e.y-e.dy*.5+e.dx*z*1.1]:[e.x+e.dx*.6,e.y+e.dy*.6]}
+  return{L,E,v}}
+const TWA=58,TWU=91;
 function fold(W,H){
+  {const f=fold2(W,H);if(f)return f}
   const c=S.chain,k=code+'-'+S.hn;let st=sn.k===k?sn.st:null,v=sn.k===k?sn.v:null;
   const has=st&&new Set();if(st)for(let p=st.last;p;p=p.up)has.add(p.id);
   const X=S.sp>=0,late=X&&st&&!has.has(S.sp)&&!S.up.length&&!S.dn.length,o=X&&!late?c.findIndex(t=>t[0]===S.sp):S.lc,arms=snArms(c,o,X&&!late&&S);
@@ -1619,7 +1642,7 @@ let dkK='',dkH=0;
 function dockPin(){const d=document.querySelector('#game .dock'),k=[code,role,innerWidth,innerHeight,S.cfg.learn?1:0].join();if(dkK!==k){dkK=k;dkH=0;d.style.minHeight=''}const h=d.offsetHeight;if(h>dkH){dkH=h;d.style.minHeight=h+'px'}}
 function drawBoard(anim){
   dockPin();
-  const svg=$('board'),c=S.chain,two=np()===2,pl=two;svg.classList.toggle('wide',two);svg.classList.toggle('pl',pl);
+  const svg=$('board'),c=S.chain,two=np()===2,pl=two;svg.classList.toggle('wide',two);svg.classList.toggle('pl',pl);svg.classList.toggle('pt',np()===3&&S.cfg.three!=='no00');
   const W=svg.clientWidth||300,H=svg.clientHeight||300,{L,E,v}=c.length&&fold(W,H)||{L:[],E:{R:[.6,0],L:[-.6,0]},v:{u:30,x:0,y:0}};
   const my=myGo();
   const tg=pick!=null&&my?legal(me).filter(m=>m.id===pick):[];
@@ -1837,7 +1860,7 @@ const canVoice=()=>P2P&&!!S&&online()&&!S.pub&&!spect;
 const myVp=()=>V.id?{id:V.id,m:V.on?1:0}:null,okVp=v=>!!v&&typeof v.id==='string'&&/^[\w-]{8,64}$/.test(v.id);
 const hello=()=>({nm:myName(),j:1,cid:CID,pic:myPic,ap:autoOn?1:0,vp:myVp(),hid:document.hidden?1:0,uid:soc.me?soc.me.u:''});
 function announce(){if(!nr)return;if(role==='host'){V.map[CID]=myVp();nr.presence({vps:V.map}).catch(()=>{})}else if(role==='guest')nr.presence({vp:myVp()}).catch(()=>{})}
-const liveMic=()=>{if(V.mic)V.mic.getAudioTracks().forEach(t=>t.enabled=V.on&&!document.hidden)};
+const liveMic=()=>{if(V.mic)V.mic.getAudioTracks().forEach(t=>t.enabled=V.on&&!rest&&!document.hidden)};
 const hush=(m,k)=>{const x=m.get(k);if(!x)return;m.delete(k);try{x.c.close()}catch(e){}if(x.a){x.a._q=1;x.a.pause();x.a.srcObject=null}};
 function voiceStop(){
   if(V.mic)V.mic.getTracks().forEach(t=>t.stop());for(const m of[V.out,V.inn])for(const k of[...m.keys()])hush(m,k);
@@ -1904,8 +1927,23 @@ async function toggleMic(){
 const EXTRA=/wired|headphone|headset(?! earpiece)|bluetooth|usb|airpod|buds/i;
 /* some phones never answer when the microphone is busy: give up after a while, and let go of it if it comes late */
 const inTime=p=>new Promise((res,rej)=>{let late=false;const t=setTimeout(()=>{late=true;rej(new Error('late'))},9000);p.then(s=>{clearTimeout(t);if(late)s.getTracks().forEach(t=>t.stop());else res(s)},e=>{clearTimeout(t);rej(e)})});
-const loud=()=>{if(V.devs.some(d=>EXTRA.test(d.label)))return'';const d=V.devs.find(d=>/speakerphone/i.test(d.label));return d?d.deviceId:''};
-const grab=(dev=V.dev,plain=V.plain)=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:!plain,noiseSuppression:!plain,autoGainControl:true,...(dev?{deviceId:{exact:dev}}:loud()?{deviceId:{ideal:loud()}}:{})}});
+/* On Android, asking for the phone's own echo removal turns the whole phone to "in a call": the voices leave by the earpiece, at the call's
+   volume, and a ringtone mutes them. So there the browser's own canceller is asked for by name (it takes our friends' voices out of the
+   microphone by itself), and the phone stays where a game belongs: loudspeaker, media volume. A browser too old to have it gets a bare
+   microphone, which rests while a friend is talking */
+const ANDR=/Android/i.test(navigator.userAgent)&&/Chrom(e|ium)\//.test(navigator.userAgent);
+let soft=ANDR&&+(/Chrom(?:e|ium)\/(\d+)/.exec(navigator.userAgent)||[])[1]>=141,walkie=false,rest=false,restT=0;
+async function grab(dev=V.dev,plain=V.plain){
+  const open=ec=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:ec,noiseSuppression:!plain,autoGainControl:true,...(dev?{deviceId:{exact:dev}}:{})}});
+  if(!ANDR)return open(!plain);
+  if(soft)try{const st=await open({exact:'remote-only'});walkie=false;return st}catch(e){if(!e||e.name!=='OverconstrainedError'||e.constraint==='deviceId')throw e;soft=false}
+  const st=await open({exact:false});walkie=true;return st;
+}
+const lineLv=c=>{try{return Math.max(0,...c.peerConnection.getReceivers().flatMap(r=>r.getSynchronizationSources()).map(x=>x.audioLevel||0))}catch(e){return 0}};
+setInterval(()=>{
+  if(!walkie||!V.mic&&!C.st){if(rest){rest=false;liveMic()}return}
+  const now=Date.now();if(V.ear&&[...V.inn.values()].some(x=>lineLv(x.c)>.012)||C.live&&C.c&&lineLv(C.c)>.012)restT=now;
+  const r=now-restT<380;if(r!==rest){rest=r;liveMic();if(C.st)C.st.getAudioTracks().forEach(t=>t.enabled=!C.mute&&!rest)}},60);
 const drop=st=>st&&st.getTracks().forEach(t=>{t.onended=t.onmute=t.onunmute=null;t.stop()});
 function useMic(st){
   V.mic=st;const t=st.getAudioTracks()[0];
@@ -1938,7 +1976,7 @@ async function reMic(){
   swapping=true;let st=null;try{st=await inTime(grab('',false))}catch(e){}swapping=false;
   if(!V.want||V.mic||!canVoice()){drop(st);return}
   if(st){V.want=false;reN=0;V.on=true;useMic(st);announce();syncVoice();reEar();toast('المايك رجع شغال')}
-  else if(++reN<8)setTimeout(reMic,6000);else{V.want=false;reN=0;toast('المايك وقف، دوس عليه تاني')}
+  else setTimeout(reMic,++reN<8?5000:12e3);               // a long phone call: keep waiting for it to end
 }
 /* does this microphone deliver anything at all? even a silent room has some noise in it */
 async function hears(st,ms=1800){
@@ -1964,10 +2002,10 @@ async function testMic(st){
   liveMic();reEar();drawVoice();
   if(!ok)toast('المايك مش بيلقط صوت. اتأكد منه أو غيّر مصدر الصوت');else if(ok[0]!==was)toast('مايك السماعة مش شغال، حوّلنا على مايك الموبايل');
 }
-const devName=l=>/speaker/i.test(l)?'سبيكر ومايك الموبايل':/earpiece/i.test(l)?'سماعة الودن اللي في الموبايل':/bluetooth|airpod|buds/i.test(l)?'سماعة البلوتوث':/usb/i.test(l)?'سماعة USB':/wired|headphone|headset/i.test(l)?'السماعة السلك':/iphone|ipad/i.test(l)?'مايك الآيفون':l||'مايك تاني';
+const devName=l=>/speaker/i.test(l)?ANDR?'مايك الموبايل':'سبيكر ومايك الموبايل':/earpiece/i.test(l)?'سماعة الودن اللي في الموبايل':/bluetooth|airpod|buds/i.test(l)?'سماعة البلوتوث':/usb/i.test(l)?'سماعة USB':/wired|headphone|headset/i.test(l)?'السماعة السلك':/iphone|ipad/i.test(l)?'مايك الآيفون':l||'مايك تاني';
 async function pickDev(d){for(let i=0;i<60&&swapping;i++)await nap(150);if(!V.mic)return;V.dev=d;V.plain=false;swapMic(true)}
 function openDevs(){
-  const l=V.devs.filter(d=>d.deviceId!=='default');
+  const l=V.devs.filter(d=>d.deviceId!=='default'&&!(ANDR&&/earpiece/i.test(d.label)));
   $('dvL').innerHTML=[['','تلقائي'],...l.map(d=>[d.deviceId,devName(d.label)])].map(([d,n])=>`<button class="btn ${V.dev===d?'us':'alt'}" data-d="${esc(d)}">${esc(n)}</button>`).join('');$('devs').hidden=false;
 }
 const devTick=async()=>{if(V.mic&&!swapping&&!document.hidden&&await devList()){V.dev='';V.plain=false;swapMic(true)}else if(!V.mic&&V.inn.size&&V.sig===null)V.sig=null};
@@ -1980,7 +2018,7 @@ async function voiceFresh(auto){
   if(vFr||!canVoice()||auto&&(document.hidden||Date.now()-vFrAt<12e3))return;vFr=true;vFrAt=Date.now();V.hit=0;
   try{
     for(let i=0;i<40&&(swapping||V.busy);i++)await nap(150);
-    const had=!!V.mic||V.want;swapping=true;V.want=false;drop(V.mic);V.mic=null;V.dev='';V.plain=false;V.bad=0;for(const m of[V.out,V.inn])for(const k of[...m.keys()])hush(m,k);
+    const had=!!V.mic||V.want;if(V.want)V.on=true;swapping=true;V.want=false;drop(V.mic);V.mic=null;V.dev='';V.plain=false;V.bad=0;for(const m of[V.out,V.inn])for(const k of[...m.keys()])hush(m,k);
     const p=V.peer;V.peer=null;V.id='';if(p)try{p.destroy()}catch(e){}quiet.clear();drawVoice();
     if(ac&&ac.state!=='running'&&ac.state!=='closed')ac.resume().catch(()=>{});
     await nap(500);swapping=false;if(!canVoice())return;
