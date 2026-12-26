@@ -168,6 +168,11 @@ jobs:
               }
               @JavascriptInterface public void ok() { p.edit().putBoolean("trying", false).commit(); }
               @JavascriptInterface public void openApk() { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(APK))); }
+              // links the page may open outside the app, and sending the table's link to a friend
+              @JavascriptInterface public void open(String u) { try { if (u != null && u.startsWith("https://")) startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); } catch (Exception e) { } }
+              @JavascriptInterface public void share(String t) {
+                try { Intent i = new Intent(Intent.ACTION_SEND); i.setType("text/plain"); i.putExtra(Intent.EXTRA_TEXT, t); startActivity(Intent.createChooser(i, null)); } catch (Exception e) { }
+              }
               @JavascriptInterface public boolean save(String html) {
                 try {
                   File t = new File(getFilesDir(), "index.tmp");
